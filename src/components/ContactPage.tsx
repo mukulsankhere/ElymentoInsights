@@ -8,7 +8,14 @@ import {
   CheckCircle2,
   Copy,
   Check,
+  Loader2,
 } from 'lucide-react';
+import { validateContactForm } from '../lib/validation';
+
+type ContactDetailTab = 'phone' | 'email' | 'location';
+
+const SUPPORT_PHONE = '+918962750260';
+const SUPPORT_EMAIL = 'info@elymento.ai';
 
 export const ContactPage: React.FC = () => {
   const [fullName, setFullName] = useState('');
@@ -16,43 +23,56 @@ export const ContactPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [referenceId, setReferenceId] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [activeDetail, setActiveDetail] = useState<'phone' | 'email' | 'location'>('location');
+  const [activeDetail, setActiveDetail] = useState<ContactDetailTab>('location');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim()) {
-      setError('Please enter your full name.');
+    if (isSubmitting) return;
+
+    const validationError = validateContactForm({ fullName, email, phone });
+    if (validationError) {
+      setError(validationError);
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-    if (phone.trim().length < 7) {
-      setError('Please enter a valid phone number.');
-      return;
-    }
+
     setError('');
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        referenceId?: string;
+      };
+      if (!res.ok) {
+        setError(data.error || 'Could not submit inquiry. Please try again.');
+        return;
+      }
+      setReferenceId(data.referenceId || '');
+      setSubmitted(true);
+    } catch {
+      setError('Network error while sending message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCopyPhone = async () => {
-    const phoneText = '+918962750260';
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(phoneText);
-      } else {
-        const el = document.createElement('textarea');
-        el.value = phoneText;
-        el.setAttribute('readonly', '');
-        el.style.position = 'absolute';
-        el.style.left = '-9999px';
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
+        await navigator.clipboard.writeText(SUPPORT_PHONE);
       }
     } catch {
       // ignore clipboard permissions error
@@ -67,8 +87,55 @@ export const ContactPage: React.FC = () => {
     setPhone('');
     setMessage('');
     setError('');
+    setReferenceId('');
     setSubmitted(false);
   };
+
+  const contactCards: {
+    id: ContactDetailTab;
+    icon: typeof PhoneCall;
+    title: string;
+    primary: React.ReactNode;
+    secondary: string;
+  }[] = [
+    {
+      id: 'phone',
+      icon: PhoneCall,
+      title: 'Phone number',
+      primary: (
+        <a
+          href={`tel:${SUPPORT_PHONE}`}
+          onClick={(e) => e.stopPropagation()}
+          className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors tabular-nums"
+        >
+          {SUPPORT_PHONE}
+        </a>
+      ),
+      secondary: 'Mon–Sat · Direct Support',
+    },
+    {
+      id: 'email',
+      icon: Mail,
+      title: 'Send us an email',
+      primary: (
+        <a
+          href={`mailto:${SUPPORT_EMAIL}`}
+          onClick={(e) => e.stopPropagation()}
+          className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors"
+        >
+          {SUPPORT_EMAIL}
+        </a>
+      ),
+      secondary: 'Replies within 4 business hours',
+    },
+    {
+      id: 'location',
+      icon: MapPin,
+      title: 'Location',
+      primary: <div className="mt-1 text-[14.5px] font-medium text-[#091B46]">Global</div>,
+      secondary: 'Remote & On-site Services',
+    },
+  ];
 
   return (
     <div className="bg-white">
@@ -95,7 +162,6 @@ export const ContactPage: React.FC = () => {
             </h1>
           </motion.div>
 
-          {/* Elevated Contact Form Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -109,21 +175,18 @@ export const ContactPage: React.FC = () => {
                     Let&apos;s Connect!
                   </h2>
                   <p className="text-[16px] leading-[1.7] text-[#24395E] mt-4 max-w-[330px]">
-                    Tell us what you&apos;re looking to improve, and our team
-                    will get in touch.
+                    Tell us what you&apos;re looking to improve, and our team will get in touch.
                   </p>
                 </div>
 
                 <div>
-                  <div className="text-[14px] text-[#5C6B84]">
-                    Connect with us for support
-                  </div>
+                  <div className="text-[14px] text-[#5C6B84]">Connect with us for support</div>
                   <div className="mt-1.5 flex items-center gap-3">
                     <a
-                      href="tel:+918962750260"
+                      href={`tel:${SUPPORT_PHONE}`}
                       className="font-display font-semibold text-[24px] sm:text-[26px] text-[#091B46] hover:text-[#2865B0] transition-colors tabular-nums"
                     >
-                      +918962750260
+                      {SUPPORT_PHONE}
                     </a>
                     <button
                       type="button"
@@ -202,7 +265,10 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     {error && (
-                      <p className="text-[13px] font-medium text-rose-600 bg-rose-50 px-3.5 py-2 rounded-xl border border-rose-100">
+                      <p
+                        role="alert"
+                        className="text-[13px] font-medium text-rose-600 bg-rose-50 px-3.5 py-2 rounded-xl border border-rose-100"
+                      >
                         {error}
                       </p>
                     )}
@@ -210,9 +276,11 @@ export const ContactPage: React.FC = () => {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] active:scale-[0.98] cursor-pointer"
+                        disabled={isSubmitting}
+                        className="group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] active:scale-[0.98] cursor-pointer"
                       >
-                        <span>Submit now</span>
+                        {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                        <span>{isSubmitting ? 'Submitting...' : 'Submit now'}</span>
                         <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                         </span>
@@ -232,16 +300,15 @@ export const ContactPage: React.FC = () => {
                       Message Received
                     </h3>
                     <p className="text-[15px] leading-relaxed text-[#5C6B84] max-w-[440px]">
-                      Thank you,{' '}
-                      <span className="font-semibold text-[#091B46]">
-                        {fullName}
-                      </span>
-                      . Our team will contact you shortly at{' '}
-                      <span className="font-medium text-[#091B46]">{email}</span>{' '}
-                      or{' '}
-                      <span className="font-medium text-[#091B46]">{phone}</span>
-                      .
+                      Thank you, <span className="font-semibold text-[#091B46]">{fullName}</span>. Our team will contact you shortly at{' '}
+                      <span className="font-medium text-[#091B46]">{email}</span> or{' '}
+                      <span className="font-medium text-[#091B46]">{phone}</span>.
                     </p>
+                    {referenceId && (
+                      <div className="text-[12.5px] font-semibold text-[#2865B0] tabular-nums">
+                        Reference: {referenceId}
+                      </div>
+                    )}
                     <button
                       type="button"
                       onClick={handleReset}
@@ -276,130 +343,54 @@ export const ContactPage: React.FC = () => {
           </motion.div>
 
           <div className="mt-14 border-t border-[#DCE7FA] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DCE7FA] max-w-[1040px] mx-auto">
-            <motion.div
-              role="button"
-              tabIndex={0}
-              whileTap={{ scale: 0.985 }}
-              onClick={() => setActiveDetail('phone')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveDetail('phone');
-                }
-              }}
-              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
-                activeDetail === 'phone'
-                  ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
-                  : 'hover:bg-[#F2F6FE]'
-              }`}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
-                  activeDetail === 'phone'
-                    ? 'bg-[#091B46] text-white'
-                    : 'bg-[#F2F6FE] text-[#091B46]'
-                }`}
-              >
-                <PhoneCall className="w-5 h-5 stroke-[1.8]" />
-              </div>
-              <div>
-                <h3 className="font-display font-semibold text-[21px] text-[#091B46]">
-                  Phone number
-                </h3>
-                <a
-                  href="tel:+918962750260"
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors tabular-nums"
+            {contactCards.map((card) => {
+              const Icon = card.icon;
+              const isSelected = activeDetail === card.id;
+              return (
+                <motion.div
+                  key={card.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  whileTap={{ scale: 0.985 }}
+                  onClick={() => setActiveDetail(card.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveDetail(card.id);
+                    }
+                  }}
+                  className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
+                    isSelected
+                      ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
+                      : 'hover:bg-[#F2F6FE]'
+                  }`}
                 >
-                  +918962750260
-                </a>
-                <div className="text-[12px] text-[#2865B0] font-medium mt-1">
-                  Mon–Sat · Direct Support
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              role="button"
-              tabIndex={0}
-              whileTap={{ scale: 0.985 }}
-              onClick={() => setActiveDetail('email')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveDetail('email');
-                }
-              }}
-              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
-                activeDetail === 'email'
-                  ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
-                  : 'hover:bg-[#F2F6FE]'
-              }`}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
-                  activeDetail === 'email'
-                    ? 'bg-[#091B46] text-white'
-                    : 'bg-[#F2F6FE] text-[#091B46]'
-                }`}
-              >
-                <Mail className="w-5 h-5 stroke-[1.8]" />
-              </div>
-              <div>
-                <h3 className="font-display font-semibold text-[21px] text-[#091B46]">
-                  Send us an email
-                </h3>
-                <a
-                  href="mailto:info@elymento.ai"
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors"
-                >
-                  info@elymento.ai
-                </a>
-                <div className="text-[12px] text-[#2865B0] font-medium mt-1">
-                  Replies within 4 business hours
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              role="button"
-              tabIndex={0}
-              whileTap={{ scale: 0.985 }}
-              onClick={() => setActiveDetail('location')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveDetail('location');
-                }
-              }}
-              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
-                activeDetail === 'location'
-                  ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
-                  : 'hover:bg-[#F2F6FE]'
-              }`}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
-                  activeDetail === 'location'
-                    ? 'bg-[#091B46] text-white'
-                    : 'bg-[#F2F6FE] text-[#091B46]'
-                }`}
-              >
-                <MapPin className="w-5 h-5 stroke-[1.8]" />
-              </div>
-              <div>
-                <h3 className="font-display font-semibold text-[21px] text-[#091B46]">
-                  Location
-                </h3>
-                <div className="mt-1 text-[14.5px] font-medium text-[#091B46]">
-                  Global
-                </div>
-                <div className="mt-0.5 text-[14px] text-[#5C6B84]">
-                  Remote &amp; On-site Services
-                </div>
-              </div>
-            </motion.div>
+                  <div
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
+                      isSelected ? 'bg-[#091B46] text-white' : 'bg-[#F2F6FE] text-[#091B46]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5 stroke-[1.8]" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-semibold text-[21px] text-[#091B46]">
+                      {card.title}
+                    </h3>
+                    {card.primary}
+                    <div
+                      className={
+                        card.id === 'location'
+                          ? 'mt-0.5 text-[14px] text-[#5C6B84]'
+                          : 'text-[12px] text-[#2865B0] font-medium mt-1'
+                      }
+                    >
+                      {card.secondary}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
           <motion.div
@@ -412,9 +403,8 @@ export const ContactPage: React.FC = () => {
             {activeDetail === 'location' ? (
               <>
                 <span>
-                  <strong>Global Coverage:</strong> Remote ERP onboarding
-                  worldwide and dedicated on-site rollout workshops for
-                  enterprise distribution networks.
+                  <strong>Global Coverage:</strong> Remote ERP onboarding worldwide and dedicated
+                  on-site rollout workshops for enterprise distribution networks.
                 </span>
                 <span className="text-[12px] font-semibold text-[#2865B0] whitespace-nowrap">
                   Remote &amp; On-site Ready
@@ -423,9 +413,8 @@ export const ContactPage: React.FC = () => {
             ) : activeDetail === 'phone' ? (
               <>
                 <span>
-                  <strong>Direct Line:</strong> Speak with our implementation
-                  team on{' '}
-                  <span className="font-semibold tabular-nums">+918962750260</span>.
+                  <strong>Direct Line:</strong> Speak with our implementation team on{' '}
+                  <span className="font-semibold tabular-nums">{SUPPORT_PHONE}</span>.
                 </span>
                 <button
                   type="button"
@@ -438,11 +427,11 @@ export const ContactPage: React.FC = () => {
             ) : (
               <>
                 <span>
-                  <strong>Email Desk:</strong> Send ERP integration requirements
-                  or RFPs to <span className="font-semibold">info@elymento.ai</span>.
+                  <strong>Email Desk:</strong> Send ERP integration requirements or RFPs to{' '}
+                  <span className="font-semibold">{SUPPORT_EMAIL}</span>.
                 </span>
                 <a
-                  href="mailto:info@elymento.ai"
+                  href={`mailto:${SUPPORT_EMAIL}`}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#091B46] text-white text-[12px] font-semibold hover:bg-[#12346A] transition-colors self-start sm:self-auto"
                 >
                   Compose Email

@@ -17,6 +17,16 @@ import {
   ERP_CONNECTORS,
   MapZone,
 } from '../data/elymentoData';
+import {
+  CONNECTOR_BRANCHES,
+  ERP_MULTIPLIER,
+  ErpFilterKey,
+  TIMEFRAME_SNAPSHOT,
+  TimeframeKey,
+  computeLeakageMetrics,
+  computePlanRows,
+  computeZoneDealerStats,
+} from '../lib/dashboardMetrics';
 
 interface HeroSectionProps {
   activeTab: DashboardTabId;
@@ -25,55 +35,109 @@ interface HeroSectionProps {
   isSignedIn?: boolean;
 }
 
-type TimeframeKey = '7d' | '30d' | 'qtd';
-type ErpFilterKey = 'all' | 'tally' | 'sap';
-
-const TIMEFRAME_SNAPSHOT: Record<
-  TimeframeKey,
+const INITIAL_RULES = [
   {
-    sales: string;
-    growth: string;
-    lyHeight: number;
-    cyHeight: number;
-    leakage: string;
-    plan: { sales: number; visits: number; collections: number };
-    dealerFactor: number;
-  }
-> = {
-  '7d': {
-    sales: '₹58.4 L',
-    growth: '+14% vs last week',
-    lyHeight: 62,
-    cyHeight: 84,
-    leakage: '₹1.8L',
-    plan: { sales: 79, visits: 94, collections: 71 },
-    dealerFactor: 0.7,
+    id: 'rule-1',
+    name: 'Auto-remind 30d overdue invoices',
+    channel: 'WhatsApp + Email',
+    enabled: true,
   },
-  '30d': {
-    sales: '₹2.4 Cr.',
-    growth: '+18% vs last year',
-    lyHeight: 74,
-    cyHeight: 96,
-    leakage: '₹6.2L',
-    plan: { sales: 83, visits: 91, collections: 64 },
-    dealerFactor: 1,
+  {
+    id: 'rule-2',
+    name: 'Flag 45d inactive distributors',
+    channel: 'ASM Alert',
+    enabled: true,
   },
-  qtd: {
-    sales: '₹6.8 Cr.',
-    growth: '+22% vs last Qtr',
-    lyHeight: 68,
-    cyHeight: 98,
-    leakage: '₹14.9L',
-    plan: { sales: 88, visits: 89, collections: 76 },
-    dealerFactor: 1.5,
+  {
+    id: 'rule-3',
+    name: 'Hold dispatch on credit limit breach',
+    channel: 'ERP Sync',
+    enabled: false,
   },
-};
+];
 
-const ERP_MULTIPLIER: Record<ErpFilterKey, { revScale: string; offset: number }> = {
-  all: { revScale: '', offset: 0 },
-  tally: { revScale: ' (Tally)', offset: -3 },
-  sap: { revScale: ' (SAP B1)', offset: 4 },
-};
+const INITIAL_TASKS = [
+  {
+    id: 't1',
+    title: 'Follow up with Metro Traders (₹1.8L overdue)',
+    owner: 'R. Sharma',
+    done: false,
+  },
+  {
+    id: 't2',
+    title: 'Rebalance 120 units slow stock from Jaipur Depot',
+    owner: 'M. Verma',
+    done: true,
+  },
+  {
+    id: 't3',
+    title: 'Onboard 4 new retail outlets in Pune East',
+    owner: 'S. Kulkarni',
+    done: false,
+  },
+];
+
+const SLOW_SKUS = [
+  { sku: 'Prime Gasket Kit 400', days: '74d aging', val: '₹2.4L' },
+  { sku: 'Apex Control Valve B2', days: '68d aging', val: '₹1.9L' },
+  { sku: 'ProPack Sealant 1L', days: '61d aging', val: '₹1.4L' },
+] as const;
+
+const REACTIVATION_DEALERS = [
+  { id: 'd1', name: 'Shree Ganesh Agencies', city: 'Pune', gap: '42d silent', potential: '₹4.2L/mo' },
+  { id: 'd2', name: 'Kaveri Hardware Mart', city: 'Bengaluru', gap: '38d silent', potential: '₹3.6L/mo' },
+  { id: 'd3', name: 'National Distributors', city: 'Jaipur', gap: '35d silent', potential: '₹2.9L/mo' },
+] as const;
+
+const FIELD_VISITS = [
+  {
+    rep: 'Vikram Joshi',
+    outlet: 'Mahalaxmi Superstore · South Beat',
+    order: '₹48,500 order booked',
+    time: '4m ago',
+  },
+  {
+    rep: 'Ananya Nair',
+    outlet: 'City Central Traders · Kochi Zone',
+    order: 'Payment collected ₹1.1L',
+    time: '12m ago',
+  },
+  {
+    rep: 'Deepak Patel',
+    outlet: 'Navrang Distributors · Ahmedabad',
+    order: 'Stock audit completed',
+    time: '19m ago',
+  },
+] as const;
+
+const WORKFLOW_ITEMS = [
+  {
+    id: 'wf-1',
+    title: 'Credit Limit Extension · ₹2.5L',
+    detail: 'Balaji Enterprises · 98% historical on-time pay',
+  },
+  {
+    id: 'wf-2',
+    title: 'Festival Scheme Slab Override · 2.5%',
+    detail: 'North Zone Super Stockist · Volume > 400 cases',
+  },
+  {
+    id: 'wf-3',
+    title: 'Expired Stock Credit Note · ₹34,200',
+    detail: 'Verified by ASM with batch photo proof',
+  },
+] as const;
+
+const CIRCUIT_TRACES = [
+  { d: 'M0 390 H42 C58 390 68 380 68 364 V320', dashArray: '18 140', offset: 158, duration: 4.5 },
+  { d: 'M1440 165 H1300 C1280 165 1270 175 1270 195 V210', dashArray: '24 180', offset: 204, duration: 5.2 },
+] as const;
+
+const ERP_FILTER_OPTIONS: { id: ErpFilterKey; label: string }[] = [
+  { id: 'all', label: 'All ERPs' },
+  { id: 'tally', label: 'Tally' },
+  { id: 'sap', label: 'SAP B1' },
+];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   activeTab,
@@ -87,50 +151,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [erpFilter, setErpFilter] = useState<ErpFilterKey>('all');
   const [insightsFilter, setInsightsFilter] = useState<'all' | 'inventory' | 'dealers'>('all');
   const [heroStatDetail, setHeroStatDetail] = useState<'industries' | 'erps' | null>(null);
-
   const [approvedWorkflowIds, setApprovedWorkflowIds] = useState<string[]>([]);
-  const [automationRules, setAutomationRules] = useState([
-    {
-      id: 'rule-1',
-      name: 'Auto-remind 30d overdue invoices',
-      channel: 'WhatsApp + Email',
-      enabled: true,
-    },
-    {
-      id: 'rule-2',
-      name: 'Flag 45d inactive distributors',
-      channel: 'ASM Alert',
-      enabled: true,
-    },
-    {
-      id: 'rule-3',
-      name: 'Hold dispatch on credit limit breach',
-      channel: 'ERP Sync',
-      enabled: false,
-    },
-  ]);
-
-  const [tasks, setTasks] = useState([
-    {
-      id: 't1',
-      title: 'Follow up with Metro Traders (₹1.8L overdue)',
-      owner: 'R. Sharma',
-      done: false,
-    },
-    {
-      id: 't2',
-      title: 'Rebalance 120 units slow stock from Jaipur Depot',
-      owner: 'M. Verma',
-      done: true,
-    },
-    {
-      id: 't3',
-      title: 'Onboard 4 new retail outlets in Pune East',
-      owner: 'S. Kulkarni',
-      done: false,
-    },
-  ]);
+  const [automationRules, setAutomationRules] = useState(INITIAL_RULES);
+  const [tasks, setTasks] = useState(INITIAL_TASKS);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [hoveredPlanIdx, setHoveredPlanIdx] = useState<number | null>(null);
+  const [actionedInsightIds, setActionedInsightIds] = useState<string[]>([]);
 
   const toggleRule = (id: string) => {
     setAutomationRules((prev) =>
@@ -139,69 +165,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   const toggleTask = (id: string) => {
-    setTasks((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t))
-    );
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
   };
 
   const handleAddTask = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTaskTitle.trim()) return;
     setTasks((prev) => [
-      {
-        id: `t-${Date.now()}`,
-        title: newTaskTitle.trim(),
-        owner: 'You',
-        done: false,
-      },
+      { id: `t-${Date.now()}`, title: newTaskTitle.trim(), owner: 'You', done: false },
       ...prev,
     ]);
     setNewTaskTitle('');
   };
 
-  const [hoveredPlanIdx, setHoveredPlanIdx] = useState<number | null>(null);
-  const [actionedInsightIds, setActionedInsightIds] = useState<string[]>([]);
-
   const handleQueueInsightTask = (id: string, title: string) => {
     if (actionedInsightIds.includes(id)) return;
     setActionedInsightIds((prev) => [...prev, id]);
     setTasks((prev) => [
-      {
-        id: `t-insight-${Date.now()}`,
-        title,
-        owner: 'Auto-Queued',
-        done: false,
-      },
+      { id: `t-insight-${Date.now()}`, title, owner: 'Auto-Queued', done: false },
       ...prev,
     ]);
   };
 
   const snap = TIMEFRAME_SNAPSHOT[timeframe];
   const erpMod = ERP_MULTIPLIER[erpFilter];
-
-  const baseInactive = selectedZone ? selectedZone.inactiveDealers : 14;
-  const baseLost = selectedZone ? selectedZone.lostDealers : 5;
-  const totalInactive = Math.max(1, Math.round(baseInactive * snap.dealerFactor));
-  const totalLost = Math.max(1, Math.round(baseLost * (timeframe === '7d' ? 0.6 : 1)));
-
-  const leakageNum = parseFloat(snap.leakage.replace(/[^0-9.]/g, '')) || 6.2;
-  const leakageItems = [
-    { label: 'Late Payments', pct: 45, color: '#6896D8' },
-    { label: 'Non Moving Stock', pct: 32, color: '#12346A' },
-    { label: 'Lost opportunity', pct: 23, color: '#091B46' },
-  ];
-  const activeLeakItem =
-    hoveredLeakIndex !== null ? leakageItems[hoveredLeakIndex] : null;
-  const centerLeakValue = activeLeakItem
-    ? `₹${((leakageNum * activeLeakItem.pct) / 100).toFixed(1)}L`
-    : snap.leakage;
-  const centerLeakSub = activeLeakItem
-    ? `${activeLeakItem.pct}% share`
-    : 'leaking';
-
-  const radius = 30;
-  const circumference = 2 * Math.PI * radius;
-  let cumulativePct = 0;
+  const { inactiveDealers, lostDealers } = computeZoneDealerStats(selectedZone, timeframe);
+  const { circumference, centerLeakValue, centerLeakSub, segments } = computeLeakageMetrics(
+    snap.leakage,
+    hoveredLeakIndex
+  );
+  const planRows = computePlanRows(snap, erpMod.offset);
 
   return (
     <section
@@ -215,44 +208,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         viewBox="0 0 1440 760"
         fill="none"
       >
-        <path
-          d="M0 390 H42 C58 390 68 380 68 364 V320"
-          stroke="#CBD5E1"
-          strokeWidth="1"
-        />
-        <motion.path
-          d="M0 390 H42 C58 390 68 380 68 364 V320"
-          stroke="#2865B0"
-          strokeWidth="1.5"
-          strokeDasharray="18 140"
-          animate={{ strokeDashoffset: [158, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
-        />
-        <path
-          d="M145 80 V200"
-          stroke="#CBD5E1"
-          strokeWidth="1"
-          strokeDasharray="3 4"
-        />
+        {CIRCUIT_TRACES.map((trace) => (
+          <React.Fragment key={trace.d}>
+            <path d={trace.d} stroke="#CBD5E1" strokeWidth="1" />
+            <motion.path
+              d={trace.d}
+              stroke="#2865B0"
+              strokeWidth="1.5"
+              strokeDasharray={trace.dashArray}
+              animate={{ strokeDashoffset: [trace.offset, 0] }}
+              transition={{ duration: trace.duration, repeat: Infinity, ease: 'linear' }}
+            />
+          </React.Fragment>
+        ))}
+        <path d="M145 80 V200" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 4" />
         <circle cx="145" cy="200" r="3" fill="#2865B0" fillOpacity="0.4" />
-        <path
-          d="M1440 165 H1300 C1280 165 1270 175 1270 195 V210"
-          stroke="#CBD5E1"
-          strokeWidth="1"
-        />
-        <motion.path
-          d="M1440 165 H1300 C1280 165 1270 175 1270 195 V210"
-          stroke="#2865B0"
-          strokeWidth="1.5"
-          strokeDasharray="24 180"
-          animate={{ strokeDashoffset: [204, 0] }}
-          transition={{ duration: 5.2, repeat: Infinity, ease: 'linear' }}
-        />
       </svg>
 
       <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* LEFT COLUMN: Proposition & CTA */}
+          {/* LEFT COLUMN */}
           <div className="lg:col-span-6 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -298,7 +273,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </motion.div>
             )}
 
-            {/* Interactive Capability Stat Cards */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -306,55 +280,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="pt-4 space-y-3"
             >
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHeroStatDetail((prev) =>
-                      prev === 'industries' ? null : 'industries'
-                    )
-                  }
-                  className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
-                    heroStatDetail === 'industries'
-                      ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
-                      : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
-                  }`}
-                >
-                  <Zap
-                    className={`w-5 h-5 ${
-                      heroStatDetail === 'industries'
-                        ? 'text-white fill-white'
-                        : 'text-[#091B46] fill-[#091B46]'
-                    }`}
-                  />
-                  <span className="text-[15px] font-medium tabular-nums">
-                    25+ Industries
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHeroStatDetail((prev) =>
-                      prev === 'erps' ? null : 'erps'
-                    )
-                  }
-                  className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
-                    heroStatDetail === 'erps'
-                      ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
-                      : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
-                  }`}
-                >
-                  <Target
-                    className={`w-5 h-5 ${
-                      heroStatDetail === 'erps'
-                        ? 'text-white'
-                        : 'text-[#091B46]'
-                    }`}
-                  />
-                  <span className="text-[15px] font-medium tabular-nums">
-                    21+ ERPs
-                  </span>
-                </button>
+                {(
+                  [
+                    { id: 'industries', label: '25+ Industries', icon: Zap, fillActive: true },
+                    { id: 'erps', label: '21+ ERPs', icon: Target, fillActive: false },
+                  ] as const
+                ).map((item) => {
+                  const isActive = heroStatDetail === item.id;
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() =>
+                        setHeroStatDetail((prev) => (prev === item.id ? null : item.id))
+                      }
+                      className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
+                          : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
+                      }`}
+                    >
+                      <Icon
+                        className={`w-5 h-5 ${
+                          isActive
+                            ? item.fillActive
+                              ? 'text-white fill-white'
+                              : 'text-white'
+                            : item.fillActive
+                              ? 'text-[#091B46] fill-[#091B46]'
+                              : 'text-[#091B46]'
+                        }`}
+                      />
+                      <span className="text-[15px] font-medium tabular-nums">{item.label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               <AnimatePresence>
@@ -384,7 +345,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN: Crisp Ice-Blue & Royal-Navy Interactive Console */}
+          {/* RIGHT COLUMN: Interactive Console */}
           <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -392,15 +353,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="relative bg-white rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-4 sm:p-5 text-[#091B46]"
             >
-              {/* Console Control Bar: Segmented View Tabs + Timeframe/ERP Filters */}
               <div className="space-y-2.5 mb-3.5">
-                <div className="flex items-center justify-center flex-wrap gap-1 pt-0.5">
+                <div
+                  role="tablist"
+                  aria-label="Elymento workspace modules"
+                  className="flex items-center justify-center flex-wrap gap-1 pt-0.5"
+                >
                   {DASHBOARD_TABS.map((tab) => {
                     const isActive = activeTab === tab.id;
                     return (
                       <button
                         key={tab.id}
                         type="button"
+                        role="tab"
+                        aria-selected={isActive}
                         onClick={() => onChangeTab(tab.id)}
                         className={`relative px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           isActive
@@ -411,11 +377,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         {isActive && (
                           <motion.span
                             layoutId="hero-tab-pill"
-                            transition={{
-                              type: 'spring',
-                              stiffness: 420,
-                              damping: 32,
-                            }}
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                             className="absolute inset-0 rounded-full bg-[#091B46] -z-0"
                           />
                         )}
@@ -425,7 +387,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   })}
                 </div>
 
-                {/* Live Data Slice Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2 border-t border-[#EBF1FD]">
                   <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
                     {(['7d', '30d', 'qtd'] as TimeframeKey[]).map((tf) => (
@@ -445,13 +406,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
 
                   <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
-                    {(
-                      [
-                        { id: 'all', label: 'All ERPs' },
-                        { id: 'tally', label: 'Tally' },
-                        { id: 'sap', label: 'SAP B1' },
-                      ] as { id: ErpFilterKey; label: string }[]
-                    ).map((erp) => (
+                    {ERP_FILTER_OPTIONS.map((erp) => (
                       <button
                         key={erp.id}
                         type="button"
@@ -469,7 +424,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
               </div>
 
-              {/* Dynamic Console Bento Grid */}
               <div className="min-h-[348px]">
                 <AnimatePresence mode="wait">
                   {activeTab === 'overview' && (
@@ -481,15 +435,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       transition={{ duration: 0.2 }}
                       className="grid grid-cols-1 sm:grid-cols-12 gap-3"
                     >
-                      {/* Card 1: Where can I Grow? (Real India Map incl. PoK & Aksai Chin) */}
+                      {/* India Map Card */}
                       <div className="sm:col-span-7 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 flex flex-col justify-between">
                         <div className="flex items-start justify-between gap-2 mb-1">
-                          <div>
-                            <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
-                              Where can
-                              <br />I Grow?
-                            </h2>
-                          </div>
+                          <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
+                            Where can
+                            <br />I Grow?
+                          </h2>
                           {selectedZone && (
                             <button
                               type="button"
@@ -502,7 +454,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
 
                         <div className="relative flex items-center justify-between gap-2">
-                          {/* Interactive Real India Zones SVG (Includes PoK & Aksai Chin) */}
                           <div className="w-[166px] h-[178px] shrink-0">
                             <svg
                               viewBox="0 0 252 276"
@@ -511,8 +462,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               aria-label="Regional dealer growth map of India"
                             >
                               {INDIA_ZONES.map((zone) => {
-                                const isSelected =
-                                  selectedZone?.id === zone.id;
+                                const isSelected = selectedZone?.id === zone.id;
                                 return (
                                   <motion.path
                                     key={zone.id}
@@ -521,18 +471,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                     stroke={isSelected ? '#091B46' : '#FFFFFF'}
                                     strokeWidth={isSelected ? 2.2 : 1.35}
                                     strokeLinejoin="round"
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-pressed={isSelected}
+                                    aria-label={`${zone.name}: ${zone.growthPotential}, ${zone.inactiveDealers} inactive dealers`}
                                     whileHover={{ scale: 1.03 }}
-                                    onClick={() =>
-                                      setSelectedZone(
-                                        isSelected ? null : zone
-                                      )
-                                    }
-                                    className="cursor-pointer transition-opacity"
+                                    onClick={() => setSelectedZone(isSelected ? null : zone)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setSelectedZone(isSelected ? null : zone);
+                                      }
+                                    }}
+                                    className="cursor-pointer transition-opacity focus:outline-none focus-visible:stroke-[#091B46] focus-visible:stroke-[2.4]"
                                     style={{
                                       transformOrigin: 'center',
                                       transformBox: 'fill-box',
-                                      opacity:
-                                        selectedZone && !isSelected ? 0.42 : 1,
+                                      opacity: selectedZone && !isSelected ? 0.42 : 1,
                                     }}
                                   >
                                     <title>
@@ -542,7 +497,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 );
                               })}
 
-                              {/* Lakshadweep & Andaman and Nicobar island groups */}
                               <g aria-hidden="true" opacity={selectedZone ? 0.55 : 0.92}>
                                 <circle cx="43" cy="233" r="1.4" fill="#E8832A" />
                                 <circle cx="46" cy="240" r="1.3" fill="#E8832A" />
@@ -556,12 +510,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </svg>
                           </div>
 
-                          {/* Right Stat Tiles (Clean Surface Contrast, Zero Pulsing Dots) */}
                           <div className="flex-1 space-y-2">
                             <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
                               <div>
                                 <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
-                                  {String(totalInactive).padStart(2, '0')}
+                                  {String(inactiveDealers).padStart(2, '0')}
                                 </span>
                                 <span className="block text-[10px] text-[#5C6B84] mt-0.5 leading-tight">
                                   Inactive dealers
@@ -575,7 +528,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
                               <div>
                                 <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
-                                  {String(totalLost).padStart(2, '0')}
+                                  {String(lostDealers).padStart(2, '0')}
                                 </span>
                                 <span className="block text-[10px] text-[#5C6B84] mt-0.5 leading-tight">
                                   Lost dealers
@@ -599,7 +552,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           </div>
                         </div>
 
-                        {/* Legend */}
                         <div className="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-[#5C6B84]">
                           <div className="flex items-center gap-1.5">
                             <span>High</span>
@@ -615,7 +567,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
                       </div>
 
-                      {/* Card 2: Compare Sales with Last Year */}
+                      {/* Sales Comparison Card */}
                       <div className="sm:col-span-5 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 flex flex-col justify-between">
                         <div>
                           <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
@@ -646,7 +598,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </div>
                           </div>
 
-                          {/* Animated LY vs CY Bars */}
                           <div className="flex items-end gap-2.5 h-[112px] pr-1">
                             <div className="flex flex-col items-center gap-1">
                               <motion.div
@@ -655,79 +606,50 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                                 className="w-7 rounded-t-lg bg-[#6896D8]"
                               />
-                              <span className="text-[9.5px] font-semibold text-[#5C6B84]">
-                                LY
-                              </span>
+                              <span className="text-[9.5px] font-semibold text-[#5C6B84]">LY</span>
                             </div>
                             <div className="flex flex-col items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
                                 animate={{ height: snap.cyHeight }}
-                                transition={{
-                                  duration: 0.65,
-                                  delay: 0.08,
-                                  ease: [0.16, 1, 0.3, 1],
-                                }}
+                                transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                                 className="w-7 rounded-t-lg bg-[#091B46]"
                               />
-                              <span className="text-[9.5px] font-semibold text-[#091B46]">
-                                CY
-                              </span>
+                              <span className="text-[9.5px] font-semibold text-[#091B46]">CY</span>
                             </div>
                           </div>
                         </div>
                       </div>
 
-                      {/* Card 3: Where am I Losing Money? */}
+                      {/* Leakage Donut Card */}
                       <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5">
                         <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46] mb-2.5">
                           Where am I Losing Money?
                         </h2>
                         <div className="flex items-center gap-3">
-                          {/* Animated Donut Ring with Interactive Center Readout */}
                           <div className="relative w-[84px] h-[84px] shrink-0">
-                            <svg
-                              viewBox="0 0 80 80"
-                              className="w-full h-full -rotate-90"
-                            >
-                              {leakageItems.map((item, idx) => {
-                                const dashLength =
-                                  (item.pct / 100) * circumference;
-                                const dashOffset =
-                                  -(cumulativePct / 100) * circumference;
-                                cumulativePct += item.pct;
-                                const isDimmed =
-                                  hoveredLeakIndex !== null &&
-                                  hoveredLeakIndex !== idx;
-                                return (
-                                  <motion.circle
-                                    key={item.label}
-                                    cx="40"
-                                    cy="40"
-                                    r={radius}
-                                    fill="none"
-                                    stroke={item.color}
-                                    strokeWidth="12"
-                                    strokeDashoffset={dashOffset}
-                                    initial={{
-                                      strokeDasharray: `0 ${circumference}`,
-                                      opacity: 0.4,
-                                    }}
-                                    animate={{
-                                      strokeDasharray: `${dashLength} ${circumference}`,
-                                      opacity: isDimmed ? 0.3 : 1,
-                                    }}
-                                    transition={{
-                                      strokeDasharray: {
-                                        duration: 0.75,
-                                        delay: idx * 0.1,
-                                        ease: [0.16, 1, 0.3, 1],
-                                      },
-                                      opacity: { duration: 0.2 },
-                                    }}
-                                  />
-                                );
-                              })}
+                            <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
+                              {segments.map((seg, idx) => (
+                                <motion.circle
+                                  key={seg.label}
+                                  cx="40"
+                                  cy="40"
+                                  r={30}
+                                  fill="none"
+                                  stroke={seg.color}
+                                  strokeWidth="12"
+                                  strokeDashoffset={seg.dashOffset}
+                                  initial={{ strokeDasharray: `0 ${circumference}`, opacity: 0.4 }}
+                                  animate={{
+                                    strokeDasharray: `${seg.dashLength} ${circumference}`,
+                                    opacity: seg.isDimmed ? 0.3 : 1,
+                                  }}
+                                  transition={{
+                                    strokeDasharray: { duration: 0.75, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] },
+                                    opacity: { duration: 0.2 },
+                                  }}
+                                />
+                              ))}
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
                               <span className="text-[12.5px] font-bold text-[#091B46] leading-none tabular-nums">
@@ -739,9 +661,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </div>
                           </div>
 
-                          {/* Interactive Breakdown list */}
                           <div className="flex-1 space-y-1">
-                            {leakageItems.map((item, idx) => {
+                            {segments.map((item, idx) => {
                               const isFocused = hoveredLeakIndex === idx;
                               return (
                                 <button
@@ -750,14 +671,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                   onMouseEnter={() => setHoveredLeakIndex(idx)}
                                   onMouseLeave={() => setHoveredLeakIndex(null)}
                                   onClick={() =>
-                                    setHoveredLeakIndex((prev) =>
-                                      prev === idx ? null : idx
-                                    )
+                                    setHoveredLeakIndex((prev) => (prev === idx ? null : idx))
                                   }
                                   className={`w-full flex items-center justify-between gap-2 text-[11px] cursor-pointer rounded-md px-1.5 py-0.5 transition-colors ${
-                                    isFocused
-                                      ? 'bg-white shadow-xs'
-                                      : 'hover:bg-white/70'
+                                    isFocused ? 'bg-white shadow-xs' : 'hover:bg-white/70'
                                   }`}
                                 >
                                   <div className="flex items-center gap-1.5 text-[#24395E] truncate">
@@ -777,40 +694,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
                       </div>
 
-                      {/* Card 4: Plan vs Achievement */}
+                      {/* Plan vs Achievement Card */}
                       <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5">
                         <div className="flex items-center justify-between mb-2">
                           <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46]">
                             Plan vs Achievement
                           </h2>
                           <span className="text-[9.5px] font-medium text-[#2865B0] tabular-nums">
-                            {hoveredPlanIdx === 0
-                              ? '₹1.99 / 2.40 Cr'
-                              : hoveredPlanIdx === 1
-                                ? '142 / 156 visits'
-                                : hoveredPlanIdx === 2
-                                  ? '₹48 / 75 L'
-                                  : 'Live pacing'}
+                            {hoveredPlanIdx !== null ? planRows[hoveredPlanIdx]?.detail : 'Live pacing'}
                           </span>
                         </div>
                         <div className="space-y-2.5">
-                          {[
-                            {
-                              label: 'Sales',
-                              pct: Math.min(99, snap.plan.sales + erpMod.offset),
-                              color: '#091B46',
-                            },
-                            {
-                              label: 'Beat Visits',
-                              pct: Math.min(99, snap.plan.visits),
-                              color: '#12346A',
-                            },
-                            {
-                              label: 'Collections',
-                              pct: Math.min(99, snap.plan.collections + erpMod.offset),
-                              color: '#2865B0',
-                            },
-                          ].map((row, idx) => (
+                          {planRows.map((row, idx) => (
                             <div
                               key={row.label}
                               onMouseEnter={() => setHoveredPlanIdx(idx)}
@@ -818,9 +713,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               className="cursor-default"
                             >
                               <div className="flex items-center justify-between text-[11px] mb-1">
-                                <span className="font-medium text-[#24395E]">
-                                  {row.label}
-                                </span>
+                                <span className="font-medium text-[#24395E]">{row.label}</span>
                                 <span className="font-semibold text-[#091B46] tabular-nums">
                                   {row.pct}%
                                 </span>
@@ -890,7 +783,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             }`}
                           >
                             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
-                              Margin & SKU Intelligence
+                              Margin &amp; SKU Intelligence
                             </div>
                             <div className="text-[22px] font-bold text-[#091B46] mt-1 tabular-nums">
                               ₹14.6L
@@ -899,22 +792,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               Recoverable gross margin across 11 slow-moving SKUs
                             </p>
                             <div className="mt-3.5 space-y-2">
-                              {[
-                                { sku: 'Prime Gasket Kit 400', days: '74d aging', val: '₹2.4L' },
-                                { sku: 'Apex Control Valve B2', days: '68d aging', val: '₹1.9L' },
-                                { sku: 'ProPack Sealant 1L', days: '61d aging', val: '₹1.4L' },
-                              ].map((item) => (
+                              {SLOW_SKUS.map((item) => (
                                 <div
                                   key={item.sku}
                                   className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#DCE7FA] last:border-0"
                                 >
                                   <div>
-                                    <div className="font-semibold text-[#091B46]">
-                                      {item.sku}
-                                    </div>
-                                    <div className="text-[11px] text-[#5C6B84]">
-                                      {item.days}
-                                    </div>
+                                    <div className="font-semibold text-[#091B46]">{item.sku}</div>
+                                    <div className="text-[11px] text-[#5C6B84]">{item.days}</div>
                                   </div>
                                   <span className="font-semibold text-[#D9381E] tabular-nums">
                                     {item.val}
@@ -939,11 +824,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 Top Reactivation Priorities
                               </div>
                               <div className="mt-3 space-y-2">
-                                {[
-                                  { id: 'd1', name: 'Shree Ganesh Agencies', city: 'Pune', gap: '42d silent', potential: '₹4.2L/mo' },
-                                  { id: 'd2', name: 'Kaveri Hardware Mart', city: 'Bengaluru', gap: '38d silent', potential: '₹3.6L/mo' },
-                                  { id: 'd3', name: 'National Distributors', city: 'Jaipur', gap: '35d silent', potential: '₹2.9L/mo' },
-                                ].map((d) => {
+                                {REACTIVATION_DEALERS.map((d) => {
                                   const isQueued = actionedInsightIds.includes(d.id);
                                   return (
                                     <div
@@ -961,10 +842,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                       <button
                                         type="button"
                                         onClick={() =>
-                                          handleQueueInsightTask(
-                                            d.id,
-                                            `Reactivate ${d.name} (${d.city})`
-                                          )
+                                          handleQueueInsightTask(d.id, `Reactivate ${d.name} (${d.city})`)
                                         }
                                         className={`px-2 py-1 rounded-md text-[10px] font-semibold shrink-0 transition-colors cursor-pointer ${
                                           isQueued
@@ -1007,9 +885,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             <div className="text-[18px] font-bold text-[#091B46] tabular-nums">
                               {stat.val}
                             </div>
-                            <div className="text-[11px] text-[#5C6B84]">
-                              {stat.label}
-                            </div>
+                            <div className="text-[11px] text-[#5C6B84]">{stat.label}</div>
                           </div>
                         ))}
                       </div>
@@ -1018,26 +894,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         <div className="text-[12.5px] font-semibold text-[#091B46]">
                           Live Field Activity Stream
                         </div>
-                        {[
-                          {
-                            rep: 'Vikram Joshi',
-                            outlet: 'Mahalaxmi Superstore · South Beat',
-                            order: '₹48,500 order booked',
-                            time: '4m ago',
-                          },
-                          {
-                            rep: 'Ananya Nair',
-                            outlet: 'City Central Traders · Kochi Zone',
-                            order: 'Payment collected ₹1.1L',
-                            time: '12m ago',
-                          },
-                          {
-                            rep: 'Deepak Patel',
-                            outlet: 'Navrang Distributors · Ahmedabad',
-                            order: 'Stock audit completed',
-                            time: '19m ago',
-                          },
-                        ].map((visit) => (
+                        {FIELD_VISITS.map((visit) => (
                           <div
                             key={visit.rep}
                             className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border border-[#DCE7FA]"
@@ -1050,18 +907,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 <div className="text-[12px] font-semibold text-[#091B46]">
                                   {visit.rep}
                                 </div>
-                                <div className="text-[11px] text-[#5C6B84]">
-                                  {visit.outlet}
-                                </div>
+                                <div className="text-[11px] text-[#5C6B84]">{visit.outlet}</div>
                               </div>
                             </div>
                             <div className="text-right">
                               <div className="text-[11px] font-semibold text-[#15803D]">
                                 {visit.order}
                               </div>
-                              <div className="text-[10px] text-[#5C6B84]">
-                                {visit.time}
-                              </div>
+                              <div className="text-[10px] text-[#5C6B84]">{visit.time}</div>
                             </div>
                           </div>
                         ))}
@@ -1088,28 +941,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           </div>
                         </div>
                         <span className="text-[11px] font-semibold text-[#2865B0] tabular-nums">
-                          {3 - approvedWorkflowIds.length} Pending
+                          {WORKFLOW_ITEMS.length - approvedWorkflowIds.length} Pending
                         </span>
                       </div>
 
                       <div className="space-y-2.5">
-                        {[
-                          {
-                            id: 'wf-1',
-                            title: 'Credit Limit Extension · ₹2.5L',
-                            detail: 'Balaji Enterprises · 98% historical on-time pay',
-                          },
-                          {
-                            id: 'wf-2',
-                            title: 'Festival Scheme Slab Override · 2.5%',
-                            detail: 'North Zone Super Stockist · Volume > 400 cases',
-                          },
-                          {
-                            id: 'wf-3',
-                            title: 'Expired Stock Credit Note · ₹34,200',
-                            detail: 'Verified by ASM with batch photo proof',
-                          },
-                        ].map((wf) => {
+                        {WORKFLOW_ITEMS.map((wf) => {
                           const isApproved = approvedWorkflowIds.includes(wf.id);
                           return (
                             <div
@@ -1120,9 +957,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 <div className="text-[12.5px] font-semibold text-[#091B46]">
                                   {wf.title}
                                 </div>
-                                <div className="text-[11px] text-[#5C6B84] mt-0.5">
-                                  {wf.detail}
-                                </div>
+                                <div className="text-[11px] text-[#5C6B84] mt-0.5">{wf.detail}</div>
                               </div>
                               <button
                                 type="button"
@@ -1163,7 +998,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             Active Business Rules
                           </div>
                           <div className="text-[11.5px] text-[#5C6B84]">
-                            Toggle automated triggers across ERP & WhatsApp
+                            Toggle automated triggers across ERP &amp; WhatsApp
                           </div>
                         </div>
                         <SlidersHorizontal className="w-4 h-4 text-[#2865B0]" />
@@ -1187,6 +1022,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               type="button"
                               role="switch"
                               aria-checked={rule.enabled}
+                              aria-label={rule.name}
                               onClick={() => toggleRule(rule.id)}
                               className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
                                 rule.enabled ? 'bg-[#091B46]' : 'bg-[#C6D8FA]'
@@ -1230,6 +1066,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       <form onSubmit={handleAddTask} className="flex gap-2">
                         <input
                           type="text"
+                          aria-label="New dealer follow-up task"
                           value={newTaskTitle}
                           onChange={(e) => setNewTaskTitle(e.target.value)}
                           placeholder="Assign a new dealer follow-up..."
@@ -1249,6 +1086,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           <button
                             key={task.id}
                             type="button"
+                            role="checkbox"
+                            aria-checked={task.done}
                             onClick={() => toggleTask(task.id)}
                             className="w-full text-left p-2.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3 hover:border-[#2865B0] transition-colors cursor-pointer"
                           >
@@ -1265,9 +1104,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               <div>
                                 <div
                                   className={`text-[12.5px] font-medium ${
-                                    task.done
-                                      ? 'line-through text-slate-400'
-                                      : 'text-[#091B46]'
+                                    task.done ? 'line-through text-slate-400' : 'text-[#091B46]'
                                   }`}
                                 >
                                   {task.title}
@@ -1295,61 +1132,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="w-full max-w-[440px] h-10 overflow-visible"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M48 40 C48 16, 230 24, 230 8"
-                      stroke="#B9CEF4"
-                      strokeWidth="1.2"
-                      strokeDasharray="2 2"
-                    />
-                    <path
-                      d="M138 40 C138 18, 230 24, 230 8"
-                      stroke="#B9CEF4"
-                      strokeWidth="1.2"
-                      strokeDasharray="2 2"
-                    />
-                    <path
-                      d="M230 40 V8"
-                      stroke="#B9CEF4"
-                      strokeWidth="1.2"
-                      strokeDasharray="2 2"
-                    />
-                    <path
-                      d="M322 40 C322 18, 230 24, 230 8"
-                      stroke="#B9CEF4"
-                      strokeWidth="1.2"
-                      strokeDasharray="2 2"
-                    />
-                    <path
-                      d="M412 40 C412 16, 230 24, 230 8"
-                      stroke="#B9CEF4"
-                      strokeWidth="1.2"
-                      strokeDasharray="2 2"
-                    />
-
-                    {[
-                      { d: 'M48 40 C48 16, 230 24, 230 8', delay: 0 },
-                      { d: 'M138 40 C138 18, 230 24, 230 8', delay: 0.45 },
-                      { d: 'M230 40 V8', delay: 0.9 },
-                      { d: 'M322 40 C322 18, 230 24, 230 8', delay: 1.35 },
-                      { d: 'M412 40 C412 16, 230 24, 230 8', delay: 1.8 },
-                    ].map((branch, idx) => (
-                      <motion.path
-                        key={idx}
-                        d={branch.d}
-                        stroke="#091B46"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeDasharray="16 200"
-                        animate={{ strokeDashoffset: [216, 0] }}
-                        transition={{
-                          duration: 2.6,
-                          delay: branch.delay,
-                          repeat: Infinity,
-                          ease: 'linear',
-                        }}
-                      />
+                    {CONNECTOR_BRANCHES.map((branch, idx) => (
+                      <React.Fragment key={idx}>
+                        <path
+                          d={branch.d}
+                          stroke="#B9CEF4"
+                          strokeWidth="1.2"
+                          strokeDasharray="2 2"
+                        />
+                        <motion.path
+                          d={branch.d}
+                          stroke="#091B46"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeDasharray="16 200"
+                          animate={{ strokeDashoffset: [216, 0] }}
+                          transition={{
+                            duration: 2.6,
+                            delay: branch.delay,
+                            repeat: Infinity,
+                            ease: 'linear',
+                          }}
+                        />
+                      </React.Fragment>
                     ))}
-
                     <motion.circle
                       cx="230"
                       cy="4"
@@ -1363,29 +1169,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </svg>
                 </div>
 
-                {/* 5 ERP Nodes (Tally / SAP / & 15 more interactive filter shortcuts) */}
                 <div className="grid grid-cols-5 gap-2 max-w-[460px] mx-auto">
                   {ERP_CONNECTORS.map((erp) => {
                     const isMore = erp.id === 'more';
                     const isFilteredHere =
                       (erp.id === 'tally' && erpFilter === 'tally') ||
                       (erp.id === 'sap' && erpFilter === 'sap');
-                    const canToggleErp =
-                      erp.id === 'tally' || erp.id === 'sap' || erp.id === 'more';
+                    const canToggleErp = erp.id === 'tally' || erp.id === 'sap' || isMore;
                     return (
                       <button
                         key={erp.id}
                         type="button"
                         onClick={() => {
-                          if (erp.id === 'tally') {
-                            setErpFilter((prev) =>
-                              prev === 'tally' ? 'all' : 'tally'
-                            );
-                          } else if (erp.id === 'sap') {
-                            setErpFilter((prev) =>
-                              prev === 'sap' ? 'all' : 'sap'
-                            );
-                          } else if (erp.id === 'more') {
+                          if (erp.id === 'tally' || erp.id === 'sap') {
+                            const key = erp.id as ErpFilterKey;
+                            setErpFilter((prev) => (prev === key ? 'all' : key));
+                          } else if (isMore) {
                             setErpFilter('all');
                           }
                         }}

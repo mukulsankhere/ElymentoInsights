@@ -10,7 +10,7 @@ import {
 
 interface AboutSectionProps {
   onOpenDemo: (preselectedProduct?: string) => void;
-  onScrollToPricing: () => void;
+  onViewPricing: () => void;
 }
 
 const ABOUT_PILLARS = [
@@ -36,14 +36,14 @@ const ABOUT_PILLARS = [
 
 export const AboutSection: React.FC<AboutSectionProps> = ({
   onOpenDemo,
-  onScrollToPricing,
+  onViewPricing,
 }) => {
   const [selectedPillarId, setSelectedPillarId] = useState<string>('sync');
 
   return (
     <section
       id="about"
-      className="scroll-mt-[76px] py-8 lg:py-8 lg:min-h-[calc(100vh-76px)] lg:flex lg:items-center bg-[#DCE7FA] border-y border-[#AEC7F3]"
+      className="scroll-mt-[76px] py-8 lg:min-h-[calc(100vh-76px)] lg:flex lg:items-center bg-[#DCE7FA] border-y border-[#AEC7F3]"
     >
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
@@ -94,7 +94,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={onScrollToPricing}
+                onClick={onViewPricing}
                 className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold transition-all shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] active:scale-[0.97] cursor-pointer"
               >
                 <span>View Pricing Plans</span>

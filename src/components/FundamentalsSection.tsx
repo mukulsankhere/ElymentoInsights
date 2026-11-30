@@ -183,6 +183,7 @@ export const FundamentalsSection: React.FC = () => {
                           onClick={() => setActiveSignalIdx(idx)}
                           role="button"
                           tabIndex={0}
+                          aria-pressed={isFocused}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
                               e.preventDefault();

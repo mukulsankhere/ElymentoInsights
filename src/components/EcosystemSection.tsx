@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowUpRight,
-  BarChart3,
-  MapPin,
-  Workflow,
-  Store,
-} from 'lucide-react';
+import { ArrowUpRight, BarChart3, MapPin, Workflow, Store } from 'lucide-react';
 import { ECOSYSTEM_PRODUCTS, EcosystemProduct } from '../data/elymentoData';
 import { ProductPageId } from '../data/productPagesData';
 
@@ -14,32 +8,21 @@ interface EcosystemSectionProps {
   onOpenProductPage: (productId: ProductPageId) => void;
 }
 
+const PRODUCT_ICONS: Record<EcosystemProduct['iconType'], typeof BarChart3> = {
+  insights: BarChart3,
+  onfield: MapPin,
+  workflow: Workflow,
+  dms: Store,
+};
+
 export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
   onOpenProductPage,
 }) => {
   const [hoveredId, setHoveredId] = useState<string>('onfield');
 
-  const renderIcon = (
-    type: EcosystemProduct['iconType'],
-    isHovered: boolean
-  ) => {
-    const iconClass = `w-5 h-5 ${
-      isHovered ? 'text-[#091B46]' : 'text-[#091B46]'
-    }`;
-    return (
-      <>
-        {type === 'insights' && <BarChart3 className={iconClass} />}
-        {type === 'onfield' && <MapPin className={iconClass} />}
-        {type === 'workflow' && <Workflow className={iconClass} />}
-        {type === 'dms' && <Store className={iconClass} />}
-      </>
-    );
-  };
-
   return (
     <section id="ecosystem" className="scroll-mt-[76px] py-14 lg:py-16 bg-white">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -60,15 +43,16 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
           </p>
         </motion.div>
 
-        {/* 4 Expandable Product Cards */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {ECOSYSTEM_PRODUCTS.map((product, idx) => {
             const isHovered = hoveredId === product.id;
+            const Icon = PRODUCT_ICONS[product.iconType];
             return (
               <motion.div
                 key={product.id}
                 role="button"
                 tabIndex={0}
+                aria-label={`Explore ${product.title}`}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -91,12 +75,10 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                 <div>
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                      isHovered
-                        ? 'bg-white border border-[#B9CEF4]'
-                        : 'bg-[#DCE7FA]'
+                      isHovered ? 'bg-white border border-[#B9CEF4]' : 'bg-[#DCE7FA]'
                     }`}
                   >
-                    {renderIcon(product.iconType, isHovered)}
+                    <Icon className="w-5 h-5 text-[#091B46]" />
                   </div>
 
                   <h3 className="font-display font-semibold text-[21px] leading-snug text-[#091B46] mt-5">
@@ -115,9 +97,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
 
                   <span
                     className={`inline-flex items-center gap-1.5 text-[13px] font-semibold transition-all duration-200 ${
-                      isHovered
-                        ? 'text-[#091B46] translate-x-0 opacity-100'
-                        : 'text-[#2865B0] opacity-80'
+                      isHovered ? 'text-[#091B46] opacity-100' : 'text-[#2865B0] opacity-80'
                     }`}
                   >
                     <span>Explore more</span>

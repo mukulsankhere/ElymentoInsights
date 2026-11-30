@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { Header, PageView } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -11,8 +11,9 @@ import { ClientStrip } from './components/ClientStrip';
 import { EcosystemSection } from './components/EcosystemSection';
 import { RolesSection } from './components/RolesSection';
 import { FundamentalsSection } from './components/FundamentalsSection';
-import { AboutSection } from './components/AboutSection';
-import { PricingSection } from './components/PricingSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { AboutPage } from './components/AboutPage';
+import { PricingPage } from './components/PricingPage';
 import { ContactPage } from './components/ContactPage';
 import { InfoPage, FooterDocKey } from './components/InfoPage';
 import { ProductPage } from './components/ProductPage';
@@ -25,24 +26,24 @@ import { ProductPageId } from './data/productPagesData';
 export default function App() {
   const [activePage, setActivePage] = useState<PageView>('home');
   const [activeInfoDoc, setActiveInfoDoc] = useState<FooterDocKey>('About Us');
-  const [activeProductId, setActiveProductId] =
-    useState<ProductPageId>('insights');
-  const [activeDashboardTab, setActiveDashboardTab] =
-    useState<DashboardTabId>('overview');
-  const [activeHomeSection, setActiveHomeSection] = useState<
-    'about' | 'pricing' | null
-  >(null);
-  const [pendingSection, setPendingSection] = useState<
-    'about' | 'pricing' | null
-  >(null);
+  const [activeProductId, setActiveProductId] = useState<ProductPageId>('insights');
+  const [activeDashboardTab, setActiveDashboardTab] = useState<DashboardTabId>('overview');
+
   const [authMode, setAuthMode] = useState<AuthMode>('signup');
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [signedInUser, setSignedInUser] = useState<SignedInUser | null>(null);
   const [justSignedOut, setJustSignedOut] = useState(false);
+
   const [demoModalOpen, setDemoModalOpen] = useState(false);
-  const [preselectedProduct, setPreselectedProduct] = useState<
-    string | undefined
-  >(undefined);
+  const [preselectedProduct, setPreselectedProduct] = useState<string | undefined>(undefined);
+
+  const isSignedIn = Boolean(signedInUser);
+
+  const navigateToPage = (page: PageView) => {
+    setJustSignedOut(false);
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleOpenDemo = (product?: string) => {
     setPreselectedProduct(product);
@@ -50,88 +51,18 @@ export default function App() {
   };
 
   const handleOpenInfoDoc = (doc: FooterDocKey) => {
-    setActiveHomeSection(null);
     setActiveInfoDoc(doc);
-    setActivePage('info');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateToPage('info');
   };
 
   const handleOpenProductPage = (productId: ProductPageId) => {
-    setActiveHomeSection(null);
     setActiveProductId(productId);
-    setActivePage('product');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    if (activePage !== 'home' || !pendingSection) return;
-    let attempts = 0;
-    let cancelled = false;
-    let settleTimer: number | undefined;
-
-    const scrollToExactSection = (behavior: ScrollBehavior) => {
-      const el = document.getElementById(pendingSection);
-      if (!el) return false;
-      const headerHeight =
-        document.querySelector('header')?.getBoundingClientRect().height ?? 76;
-      const targetTop = Math.max(
-        0,
-        Math.round(el.getBoundingClientRect().top + window.scrollY - headerHeight)
-      );
-      window.scrollTo({ top: targetTop, behavior });
-      return true;
-    };
-
-    const tryScroll = () => {
-      if (cancelled) return;
-      if (scrollToExactSection('smooth')) {
-        // Re-align precisely once smooth scroll & layout transitions settle
-        settleTimer = window.setTimeout(() => {
-          if (cancelled) return;
-          const el = document.getElementById(pendingSection);
-          if (el) {
-            const headerHeight =
-              document.querySelector('header')?.getBoundingClientRect().height ?? 76;
-            const delta = el.getBoundingClientRect().top - headerHeight;
-            if (Math.abs(delta) > 2) {
-              window.scrollBy({ top: delta, behavior: 'auto' });
-            }
-          }
-          setPendingSection(null);
-        }, 1100);
-      } else if (attempts < 25) {
-        attempts += 1;
-        window.setTimeout(tryScroll, 45);
-      }
-    };
-
-    const timer = window.setTimeout(tryScroll, 40);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      if (settleTimer) window.clearTimeout(settleTimer);
-    };
-  }, [activePage, pendingSection]);
-
-  const handleNavigateSection = (sectionId: 'about' | 'pricing') => {
-    setActiveHomeSection(sectionId);
-    setActivePage('home');
-    setPendingSection(sectionId);
+    navigateToPage('product');
   };
 
   const handleOpenSignUp = () => {
-    setActiveHomeSection(null);
-    setJustSignedOut(false);
     setAuthMode('signup');
-    setActivePage('auth');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleOpenAccount = () => {
-    setActiveHomeSection(null);
-    setJustSignedOut(false);
-    setActivePage('auth');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateToPage('auth');
   };
 
   const handleAuthSuccess = (user: SignedInUser, token: string) => {
@@ -146,15 +77,13 @@ export default function App() {
     setSignedInUser(null);
     setJustSignedOut(true);
     setAuthMode('signin');
-    setActiveHomeSection(null);
     setActivePage('auth');
+
     if (tokenToRevoke) {
       fetch('/api/auth/signout', {
         method: 'POST',
         headers: { Authorization: `Bearer ${tokenToRevoke}` },
-      }).catch(() => {
-        // ignore network errors during sign out
-      });
+      }).catch(() => {});
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -166,24 +95,14 @@ export default function App() {
           mode={authMode}
           signedInUser={signedInUser}
           justSignedOut={justSignedOut}
-          onChangeMode={(m) => {
+          onChangeMode={(nextMode) => {
             setJustSignedOut(false);
-            setAuthMode(m);
+            setAuthMode(nextMode);
           }}
           onAuthSuccess={handleAuthSuccess}
           onSignOut={handleSignOut}
-          onBackHome={() => {
-            setActiveHomeSection(null);
-            setJustSignedOut(false);
-            setActivePage('home');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          onGoContact={() => {
-            setActiveHomeSection(null);
-            setJustSignedOut(false);
-            setActivePage('contact');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onBackHome={() => navigateToPage('home')}
+          onGoContact={() => navigateToPage('contact')}
         />
       </MotionConfig>
     );
@@ -195,17 +114,12 @@ export default function App() {
         <Header
           activePage={activePage}
           activeProductId={activeProductId}
-          activeHomeSection={activeHomeSection}
           signedInUser={signedInUser}
-          onNavigate={(page) => {
-            setActiveHomeSection(null);
-            setActivePage(page);
-          }}
-          onNavigateSection={handleNavigateSection}
+          onNavigate={navigateToPage}
           onOpenDemo={handleOpenDemo}
           onSelectProductPage={handleOpenProductPage}
           onOpenSignUp={handleOpenSignUp}
-          onOpenAccount={handleOpenAccount}
+          onOpenAccount={() => navigateToPage('auth')}
           onSignOut={handleSignOut}
         />
 
@@ -223,7 +137,7 @@ export default function App() {
                   activeTab={activeDashboardTab}
                   onChangeTab={setActiveDashboardTab}
                   onOpenDemo={handleOpenDemo}
-                  isSignedIn={Boolean(signedInUser)}
+                  isSignedIn={isSignedIn}
                 />
                 <ClientStrip />
                 <EcosystemSection onOpenProductPage={handleOpenProductPage} />
@@ -232,11 +146,39 @@ export default function App() {
                   onOpenDemo={handleOpenDemo}
                 />
                 <FundamentalsSection />
-                <AboutSection
+                <TestimonialsSection />
+              </motion.div>
+            )}
+
+            {activePage === 'about' && (
+              <motion.div
+                key="about-view"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <AboutPage
+                  isSignedIn={isSignedIn}
                   onOpenDemo={handleOpenDemo}
-                  onScrollToPricing={() => handleNavigateSection('pricing')}
+                  onGoPricing={() => navigateToPage('pricing')}
+                  onGoContact={() => navigateToPage('contact')}
                 />
-                <PricingSection onOpenDemo={handleOpenDemo} />
+              </motion.div>
+            )}
+
+            {activePage === 'pricing' && (
+              <motion.div
+                key="pricing-view"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <PricingPage
+                  onOpenDemo={handleOpenDemo}
+                  onGoContact={() => navigateToPage('contact')}
+                />
               </motion.div>
             )}
 
@@ -251,7 +193,7 @@ export default function App() {
                 <ProductPage
                   productId={activeProductId}
                   onOpenDemo={handleOpenDemo}
-                  isSignedIn={Boolean(signedInUser)}
+                  isSignedIn={isSignedIn}
                 />
               </motion.div>
             )}
@@ -278,11 +220,7 @@ export default function App() {
               >
                 <InfoPage
                   activeDoc={activeInfoDoc}
-                  onGoContact={() => {
-                    setActiveHomeSection(null);
-                    setActivePage('contact');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
+                  onGoContact={() => navigateToPage('contact')}
                 />
               </motion.div>
             )}
@@ -290,10 +228,7 @@ export default function App() {
         </main>
 
         <ContactFooter
-          onNavigate={(page) => {
-            setActiveHomeSection(null);
-            setActivePage(page);
-          }}
+          onNavigate={navigateToPage}
           onOpenInfoDoc={handleOpenInfoDoc}
         />
 

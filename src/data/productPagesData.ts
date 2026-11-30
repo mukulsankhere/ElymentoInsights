@@ -5,7 +5,6 @@ export type ProductPageId = 'insights' | 'onfield' | 'workflow' | 'dms';
 export interface ProductPageSpec {
   id: ProductPageId;
   name: string;
-  shortName: string;
   kicker: string;
   headline: string;
   subheadline: string;
@@ -43,7 +42,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   insights: {
     id: 'insights',
     name: 'Elymento Insights',
-    shortName: 'Insights',
     kicker: 'ACTIONABLE INSIGHTS',
     headline: 'Powerful Insights & Reports that drive Sales Growth',
     subheadline:
@@ -123,7 +121,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   onfield: {
     id: 'onfield',
     name: 'Elymento OnField',
-    shortName: 'OnField',
     kicker: 'FIELD SALES MANAGEMENT',
     headline: 'Complete visibility and control over every field sales activity',
     subheadline:
@@ -203,7 +200,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   workflow: {
     id: 'workflow',
     name: 'Elymento Workflow',
-    shortName: 'Workflow',
     kicker: 'PROCESS AUTOMATION',
     headline: 'Automated workflows that move approvals and tasks forward',
     subheadline:
@@ -283,7 +279,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   dms: {
     id: 'dms',
     name: 'Elymento DMS',
-    shortName: 'DMS',
     kicker: 'DISTRIBUTOR MANAGEMENT',
     headline: 'Connected distributor operations from order to collection',
     subheadline:

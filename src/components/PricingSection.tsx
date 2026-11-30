@@ -89,7 +89,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className="scroll-mt-[76px] py-6 lg:py-6 lg:min-h-[calc(100vh-76px)] lg:flex lg:items-center bg-white"
+      className="scroll-mt-[76px] py-6 lg:min-h-[calc(100vh-76px)] lg:flex lg:items-center bg-white"
     >
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Heading */}

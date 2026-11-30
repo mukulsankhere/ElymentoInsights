@@ -14,7 +14,6 @@ export interface DashboardTab {
 export interface MapZone {
   id: string;
   name: string;
-  level: 'high' | 'medium' | 'watch' | 'risk';
   color: string;
   inactiveDealers: number;
   lostDealers: number;
@@ -27,19 +26,13 @@ export interface ErpConnector {
   id: string;
   name: string;
   subtitle?: string;
-  accent: string;
-  syncRate: string;
-  modules: string[];
 }
 
 export interface EcosystemProduct {
   id: string;
-  tabTarget: DashboardTabId;
   title: string;
   description: string;
   iconType: 'insights' | 'onfield' | 'workflow' | 'dms';
-  highlights: string[];
-  metricLabel: string;
   metricValue: string;
 }
 
@@ -67,6 +60,20 @@ export interface FundamentalPillar {
   cards: FundamentalCardSignal[];
 }
 
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  author: string;
+  initials: string;
+  role: string;
+  company: string;
+  city: string;
+  erp: string;
+  productTag: 'insights' | 'onfield' | 'workflow' | 'dms';
+  productLabel: string;
+  outcome: string;
+}
+
 export const DASHBOARD_TABS: DashboardTab[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'insights', label: 'Insights' },
@@ -80,7 +87,6 @@ export const INDIA_ZONES: MapZone[] = [
   {
     id: 'north',
     name: 'North Zone',
-    level: 'high',
     color: '#8CC63F',
     inactiveDealers: 2,
     lostDealers: 1,
@@ -91,7 +97,6 @@ export const INDIA_ZONES: MapZone[] = [
   {
     id: 'west',
     name: 'West Zone',
-    level: 'medium',
     color: '#D5D836',
     inactiveDealers: 4,
     lostDealers: 1,
@@ -102,7 +107,6 @@ export const INDIA_ZONES: MapZone[] = [
   {
     id: 'central',
     name: 'Central Zone',
-    level: 'high',
     color: '#8CC63F',
     inactiveDealers: 3,
     lostDealers: 1,
@@ -113,7 +117,6 @@ export const INDIA_ZONES: MapZone[] = [
   {
     id: 'east',
     name: 'East & NE Zone',
-    level: 'risk',
     color: '#D9381E',
     inactiveDealers: 3,
     lostDealers: 2,
@@ -124,7 +127,6 @@ export const INDIA_ZONES: MapZone[] = [
   {
     id: 'south',
     name: 'South Zone',
-    level: 'watch',
     color: '#E8832A',
     inactiveDealers: 2,
     lostDealers: 0,
@@ -135,107 +137,44 @@ export const INDIA_ZONES: MapZone[] = [
 ];
 
 export const ERP_CONNECTORS: ErpConnector[] = [
-  {
-    id: 'tally',
-    name: 'Tally',
-    subtitle: 'Power of Simplicity',
-    accent: '#2B6CB0',
-    syncRate: 'Every 5 mins',
-    modules: ['Ledgers', 'Vouchers', 'Stock Items', 'Outstanding Bills'],
-  },
-  {
-    id: 'busy',
-    name: 'Busy',
-    subtitle: 'Business Accounting',
-    accent: '#1E40AF',
-    syncRate: 'Every 5 mins',
-    modules: ['GST Billing', 'Batch Inventory', 'Party Receivables'],
-  },
-  {
-    id: 'sap',
-    name: 'SAP',
-    subtitle: 'B1 & S/4HANA',
-    accent: '#0284C7',
-    syncRate: 'Real-time API',
-    modules: ['Sales Orders', 'Warehouse Stock', 'Credit Control'],
-  },
-  {
-    id: 'zoho',
-    name: 'Zoho',
-    subtitle: 'Books & Inventory',
-    accent: '#DC2626',
-    syncRate: 'Webhook Sync',
-    modules: ['Invoices', 'Purchase Orders', 'Price Lists'],
-  },
-  {
-    id: 'more',
-    name: '& 15 more',
-    subtitle: 'Marg, NetSuite, Dynamics & Custom SQL',
-    accent: '#475569',
-    syncRate: 'Scheduled / API',
-    modules: ['Marg ERP', 'Microsoft Dynamics', 'Oracle NetSuite', 'Custom ODBC'],
-  },
+  { id: 'tally', name: 'Tally', subtitle: 'Power of Simplicity' },
+  { id: 'busy', name: 'Busy', subtitle: 'Business Accounting' },
+  { id: 'sap', name: 'SAP', subtitle: 'B1 & S/4HANA' },
+  { id: 'zoho', name: 'Zoho', subtitle: 'Books & Inventory' },
+  { id: 'more', name: '& 15 more' },
 ];
 
 export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
   {
     id: 'insights',
-    tabTarget: 'insights',
     title: 'Elymento Insights',
     description:
       'Business reporting that turns scattered data into clear, actionable priorities.',
     iconType: 'insights',
-    highlights: [
-      'Territory & dealer drop-off alerts',
-      'Margin leakage & aging stock diagnostics',
-      'Automated WhatsApp & email executive briefs',
-    ],
-    metricLabel: 'Reporting Time Saved',
     metricValue: '14 hrs / week',
   },
   {
     id: 'onfield',
-    tabTarget: 'onfield',
     title: 'Elymento OnField',
     description:
       'Sales visit tracking that keeps field activity, coverage and follow-ups visible.',
     iconType: 'onfield',
-    highlights: [
-      'Geo-verified beat plans & outlet check-ins',
-      'Zero-gap secondary order capture',
-      'Live rep coverage vs target scorecards',
-    ],
-    metricLabel: 'Beat Coverage Lift',
     metricValue: '+31% in 60 days',
   },
   {
     id: 'workflow',
-    tabTarget: 'workflow',
     title: 'Elymento Workflow',
     description:
       'Workflow automation that moves tasks, approvals and responsibilities forward.',
     iconType: 'workflow',
-    highlights: [
-      'Credit limit & discount approval routing',
-      'Automated overdue payment escalations',
-      'Audit-ready ownership & SLA tracking',
-    ],
-    metricLabel: 'Approval Turnaround',
     metricValue: '4x faster',
   },
   {
     id: 'dms',
-    tabTarget: 'automation',
     title: 'Elymento DMS',
     description:
       'Distributor management that connects inventory, orders, payments and channel performance.',
     iconType: 'dms',
-    highlights: [
-      'Self-serve distributor order & claim portal',
-      'Real-time primary vs secondary stock visibility',
-      'Automated scheme & rebate reconciliation',
-    ],
-    metricLabel: 'Order Accuracy',
     metricValue: '99.4% synced',
   },
 ];
@@ -372,5 +311,64 @@ export const FUNDAMENTAL_PILLARS: FundamentalPillar[] = [
         iconType: 'bell',
       },
     ],
+  },
+];
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'velqor',
+    quote:
+      'Before Elymento Insights, our MIS team spent every Monday merging Tally exports in Excel. Now branch margin leaks and 45-day overdue dealers show up at 8 AM automatically.',
+    author: 'Rajeshwari Kulkarni',
+    initials: 'RK',
+    role: 'Director of Operations',
+    company: 'Velqor Supply',
+    city: 'Pune',
+    erp: 'Tally Prime',
+    productTag: 'insights',
+    productLabel: 'Elymento Insights',
+    outcome: '14 hrs/week saved',
+  },
+  {
+    id: 'drayton',
+    quote:
+      'Our regional managers used to rely on evening WhatsApp updates to track beat visits. With OnField, geo-verified outlet check-ins and dormant dealer coverage jumped in six weeks.',
+    author: 'Siddharth Bansal',
+    initials: 'SB',
+    role: 'VP Sales & Distribution',
+    company: 'Drayton Pipes',
+    city: 'Ahmedabad',
+    erp: 'SAP Business One',
+    productTag: 'onfield',
+    productLabel: 'Elymento OnField',
+    outcome: '+31% beat coverage',
+  },
+  {
+    id: 'solvera',
+    quote:
+      'Credit limit overrides and scheme discounts no longer stall in email threads. Approving exceptions takes minutes with full ledger aging visible right inside Workflow.',
+    author: 'Meenakshi Iyer',
+    initials: 'MI',
+    role: 'Head of Finance & Credit',
+    company: 'Solvera Pure Dairy',
+    city: 'Bengaluru',
+    erp: 'Busy Accounting',
+    productTag: 'workflow',
+    productLabel: 'Elymento Workflow',
+    outcome: '4x faster approvals',
+  },
+  {
+    id: 'krovia',
+    quote:
+      'For the first time we see real closing stock across 380 distributors alongside primary billing. Month-end scheme claim disputes dropped almost overnight.',
+    author: 'Harshvardhan Joshi',
+    initials: 'HJ',
+    role: 'National Channel Lead',
+    company: 'Krovia Consumer',
+    city: 'Jaipur',
+    erp: 'Zoho Inventory',
+    productTag: 'dms',
+    productLabel: 'Elymento DMS',
+    outcome: '99.4% channel sync',
   },
 ];
