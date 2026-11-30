@@ -41,8 +41,8 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  });
 }
 
 startServer().catch((err) => {
