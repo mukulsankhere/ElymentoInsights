@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X, LogOut, User } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { ECOSYSTEM_PRODUCTS } from '../data/elymentoData';
 import { ProductPageId } from '../data/productPagesData';
 import { BrandLogo } from './BrandLogo';
+import type { SignedInUser } from './AuthPage';
 
 export type PageView = 'home' | 'contact' | 'info' | 'product' | 'auth';
 
@@ -11,22 +12,28 @@ interface HeaderProps {
   activePage: PageView;
   activeProductId?: ProductPageId;
   activeHomeSection?: 'about' | 'pricing' | null;
+  signedInUser: SignedInUser | null;
   onNavigate: (page: PageView) => void;
   onNavigateSection: (section: 'about' | 'pricing') => void;
   onOpenDemo: (preselectedProduct?: string) => void;
   onSelectProductPage: (id: ProductPageId) => void;
   onOpenSignUp: () => void;
+  onOpenAccount: () => void;
+  onSignOut: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   activePage,
   activeProductId,
   activeHomeSection,
+  signedInUser,
   onNavigate,
   onNavigateSection,
   onOpenDemo,
   onSelectProductPage,
   onOpenSignUp,
+  onOpenAccount,
+  onSignOut,
 }) => {
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -223,31 +230,63 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Zone 3: Sign Up & Demo Actions */}
+        {/* Zone 3: Account/Sign out (when signed in) or Sign up + Book a Demo */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          {signedInUser ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setProductsOpen(false);
+                  setMobileMenuOpen(false);
+                  onOpenAccount();
+                }}
+                title={`${signedInUser.fullName} (${signedInUser.email})`}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#AEC7F3] bg-[#DCE7FA]/60 text-[#091B46] hover:bg-[#DCE7FA] text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5 shrink-0" />
+                <span className="max-w-[120px] truncate">{signedInUser.fullName}</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setProductsOpen(false);
-              setMobileMenuOpen(false);
-              onOpenSignUp();
-            }}
-            className="hidden sm:inline-flex items-center px-4 py-2 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Sign up
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setProductsOpen(false);
+                  setMobileMenuOpen(false);
+                  onSignOut();
+                }}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5 shrink-0" />
+                <span>Sign out</span>
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setProductsOpen(false);
+                setMobileMenuOpen(false);
+                onOpenSignUp();
+              }}
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Sign up
+            </button>
+          )}
 
-          <button
-            type="button"
-            onClick={() => onOpenDemo()}
-            className="group hidden sm:inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold transition-all duration-200 shadow-[0_8px_20px_-6px_rgba(9,27,70,0.45)] hover:shadow-[0_10px_24px_-4px_rgba(9,27,70,0.55)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#091B46]"
-          >
-            <span>Book a Demo</span>
-            <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-            </span>
-          </button>
+          {!signedInUser && (
+            <button
+              type="button"
+              onClick={() => onOpenDemo()}
+              className="group hidden sm:inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold transition-all duration-200 shadow-[0_8px_20px_-6px_rgba(9,27,70,0.45)] hover:shadow-[0_10px_24px_-4px_rgba(9,27,70,0.55)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#091B46]"
+            >
+              <span>Book a Demo</span>
+              <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -321,27 +360,54 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 Contact
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenSignUp();
-                }}
-                className="w-full py-2.5 rounded-full border border-[#091B46] text-[#091B46] text-[14px] font-semibold cursor-pointer sm:hidden"
-              >
-                Sign up
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenDemo();
-                }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#091B46] text-white text-[14px] font-semibold"
-              >
-                <span>Book a Demo</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+              {signedInUser ? (
+                <div className="grid grid-cols-2 gap-2 sm:hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenAccount();
+                    }}
+                    className="w-full py-2.5 px-3 rounded-full border border-[#AEC7F3] bg-[#DCE7FA]/60 text-[#091B46] text-[13.5px] font-semibold truncate cursor-pointer"
+                  >
+                    {signedInUser.fullName}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onSignOut();
+                    }}
+                    className="w-full py-2.5 px-3 rounded-full border border-[#091B46] text-[#091B46] text-[13.5px] font-semibold cursor-pointer"
+                  >
+                    Sign out
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenSignUp();
+                  }}
+                  className="w-full py-2.5 rounded-full border border-[#091B46] text-[#091B46] text-[14px] font-semibold cursor-pointer sm:hidden"
+                >
+                  Sign up
+                </button>
+              )}
+              {!signedInUser && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenDemo();
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#091B46] text-white text-[14px] font-semibold"
+                >
+                  <span>Book a Demo</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </motion.div>
         )}

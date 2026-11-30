@@ -8,6 +8,7 @@ import {
   MapPin,
   Clock,
   SlidersHorizontal,
+  Plus,
 } from 'lucide-react';
 import {
   DASHBOARD_TABS,
@@ -21,20 +22,72 @@ interface HeroSectionProps {
   activeTab: DashboardTabId;
   onChangeTab: (tab: DashboardTabId) => void;
   onOpenDemo: (preselectedProduct?: string) => void;
+  isSignedIn?: boolean;
 }
+
+type TimeframeKey = '7d' | '30d' | 'qtd';
+type ErpFilterKey = 'all' | 'tally' | 'sap';
+
+const TIMEFRAME_SNAPSHOT: Record<
+  TimeframeKey,
+  {
+    sales: string;
+    growth: string;
+    lyHeight: number;
+    cyHeight: number;
+    leakage: string;
+    plan: { sales: number; visits: number; collections: number };
+    dealerFactor: number;
+  }
+> = {
+  '7d': {
+    sales: '₹58.4 L',
+    growth: '+14% vs last week',
+    lyHeight: 62,
+    cyHeight: 84,
+    leakage: '₹1.8L',
+    plan: { sales: 79, visits: 94, collections: 71 },
+    dealerFactor: 0.7,
+  },
+  '30d': {
+    sales: '₹2.4 Cr.',
+    growth: '+18% vs last year',
+    lyHeight: 74,
+    cyHeight: 96,
+    leakage: '₹6.2L',
+    plan: { sales: 83, visits: 91, collections: 64 },
+    dealerFactor: 1,
+  },
+  qtd: {
+    sales: '₹6.8 Cr.',
+    growth: '+22% vs last Qtr',
+    lyHeight: 68,
+    cyHeight: 98,
+    leakage: '₹14.9L',
+    plan: { sales: 88, visits: 89, collections: 76 },
+    dealerFactor: 1.5,
+  },
+};
+
+const ERP_MULTIPLIER: Record<ErpFilterKey, { revScale: string; offset: number }> = {
+  all: { revScale: '', offset: 0 },
+  tally: { revScale: ' (Tally)', offset: -3 },
+  sap: { revScale: ' (SAP B1)', offset: 4 },
+};
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   activeTab,
   onChangeTab,
   onOpenDemo,
+  isSignedIn = false,
 }) => {
   const [selectedZone, setSelectedZone] = useState<MapZone | null>(null);
   const [hoveredLeakIndex, setHoveredLeakIndex] = useState<number | null>(null);
-  const [heroStatDetail, setHeroStatDetail] = useState<
-    'industries' | 'erps' | null
-  >(null);
+  const [timeframe, setTimeframe] = useState<TimeframeKey>('30d');
+  const [erpFilter, setErpFilter] = useState<ErpFilterKey>('all');
+  const [insightsFilter, setInsightsFilter] = useState<'all' | 'inventory' | 'dealers'>('all');
+  const [heroStatDetail, setHeroStatDetail] = useState<'industries' | 'erps' | null>(null);
 
-  // Interactive states for secondary tabs
   const [approvedWorkflowIds, setApprovedWorkflowIds] = useState<string[]>([]);
   const [automationRules, setAutomationRules] = useState([
     {
@@ -56,6 +109,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       enabled: false,
     },
   ]);
+
   const [tasks, setTasks] = useState([
     {
       id: 't1',
@@ -76,6 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       done: false,
     },
   ]);
+  const [newTaskTitle, setNewTaskTitle] = useState('');
 
   const toggleRule = (id: string) => {
     setAutomationRules((prev) =>
@@ -89,18 +144,61 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     );
   };
 
-  const totalInactive = selectedZone
-    ? selectedZone.inactiveDealers
-    : 14;
-  const totalLost = selectedZone ? selectedZone.lostDealers : 5;
+  const handleAddTask = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTaskTitle.trim()) return;
+    setTasks((prev) => [
+      {
+        id: `t-${Date.now()}`,
+        title: newTaskTitle.trim(),
+        owner: 'You',
+        done: false,
+      },
+      ...prev,
+    ]);
+    setNewTaskTitle('');
+  };
 
+  const [hoveredPlanIdx, setHoveredPlanIdx] = useState<number | null>(null);
+  const [actionedInsightIds, setActionedInsightIds] = useState<string[]>([]);
+
+  const handleQueueInsightTask = (id: string, title: string) => {
+    if (actionedInsightIds.includes(id)) return;
+    setActionedInsightIds((prev) => [...prev, id]);
+    setTasks((prev) => [
+      {
+        id: `t-insight-${Date.now()}`,
+        title,
+        owner: 'Auto-Queued',
+        done: false,
+      },
+      ...prev,
+    ]);
+  };
+
+  const snap = TIMEFRAME_SNAPSHOT[timeframe];
+  const erpMod = ERP_MULTIPLIER[erpFilter];
+
+  const baseInactive = selectedZone ? selectedZone.inactiveDealers : 14;
+  const baseLost = selectedZone ? selectedZone.lostDealers : 5;
+  const totalInactive = Math.max(1, Math.round(baseInactive * snap.dealerFactor));
+  const totalLost = Math.max(1, Math.round(baseLost * (timeframe === '7d' ? 0.6 : 1)));
+
+  const leakageNum = parseFloat(snap.leakage.replace(/[^0-9.]/g, '')) || 6.2;
   const leakageItems = [
     { label: 'Late Payments', pct: 45, color: '#6896D8' },
     { label: 'Non Moving Stock', pct: 32, color: '#12346A' },
     { label: 'Lost opportunity', pct: 23, color: '#091B46' },
   ];
+  const activeLeakItem =
+    hoveredLeakIndex !== null ? leakageItems[hoveredLeakIndex] : null;
+  const centerLeakValue = activeLeakItem
+    ? `₹${((leakageNum * activeLeakItem.pct) / 100).toFixed(1)}L`
+    : snap.leakage;
+  const centerLeakSub = activeLeakItem
+    ? `${activeLeakItem.pct}% share`
+    : 'leaking';
 
-  // SVG Donut ring geometry (r=30, circumference = 2 * pi * 30 ≈ 188.5)
   const radius = 30;
   const circumference = 2 * Math.PI * radius;
   let cumulativePct = 0;
@@ -110,10 +208,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="home"
       className="scroll-mt-[76px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-6 pb-9 lg:pt-8 lg:pb-11"
     >
-      {/* Subtle Decorative Circuit Trace Accents with traveling signal pulse */}
+      {/* Architectural Circuit Traces */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-60"
         viewBox="0 0 1440 760"
         fill="none"
       >
@@ -130,20 +228,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           animate={{ strokeDashoffset: [158, 0] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
         />
-        <motion.circle
-          cx="145"
-          cy="200"
-          r="3.5"
-          fill="#94A3B8"
-          animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-        />
         <path
           d="M145 80 V200"
           stroke="#CBD5E1"
           strokeWidth="1"
           strokeDasharray="3 4"
         />
+        <circle cx="145" cy="200" r="3" fill="#2865B0" fillOpacity="0.4" />
         <path
           d="M1440 165 H1300 C1280 165 1270 175 1270 195 V210"
           stroke="#CBD5E1"
@@ -168,7 +259,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="inline-block text-[13px] font-semibold tracking-[0.14em] uppercase text-[#2865B0] mb-3">
+              <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-3">
                 BUSINESS CONTROL
               </span>
               <h1 className="font-display font-semibold text-[40px] sm:text-[50px] xl:text-[58px] leading-[1.06] tracking-[-0.025em] text-[#091B46] text-balance">
@@ -179,50 +270,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="text-[16px] leading-[1.65] text-[#24395E] max-w-[475px]"
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[16px] leading-[1.65] text-[#24395E] max-w-[485px]"
             >
               Connect your ERP, field teams, workflows and distributor network,
               turning scattered business data into clear priorities and
               measurable execution.
             </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: 0.14,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="pt-1"
-            >
-              <button
-                type="button"
-                onClick={() => onOpenDemo()}
-                className="group inline-flex items-center gap-3.5 pl-6 pr-2.5 py-2.5 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[15px] font-semibold transition-all duration-200 shadow-[0_12px_28px_-8px_rgba(9,27,70,0.45)] hover:shadow-[0_16px_32px_-6px_rgba(9,27,70,0.55)] active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#091B46]"
+            {!isSignedIn && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                className="pt-1"
               >
-                <span>Book a Demo</span>
-                <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-                </span>
-              </button>
-            </motion.div>
+                <button
+                  type="button"
+                  onClick={() => onOpenDemo()}
+                  className="group inline-flex items-center gap-3.5 pl-6 pr-2.5 py-2.5 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[15px] font-semibold transition-all duration-200 shadow-[0_12px_28px_-8px_rgba(9,27,70,0.45)] active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#091B46]"
+                >
+                  <span>Book a Demo</span>
+                  <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                  </span>
+                </button>
+              </motion.div>
+            )}
 
-            {/* Bottom Metric Cards matching SS1 */}
+            {/* Interactive Capability Stat Cards */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: 0.2,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="pt-6 space-y-3"
+              transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="pt-4 space-y-3"
             >
               <div className="flex flex-wrap items-center gap-4">
                 <button
@@ -235,7 +316,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
                     heroStatDetail === 'industries'
                       ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
-                      : 'bg-white/75 text-[#091B46] border-slate-200/80 hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.08)]'
+                      : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
                   }`}
                 >
                   <Zap
@@ -260,7 +341,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
                     heroStatDetail === 'erps'
                       ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
-                      : 'bg-white/75 text-[#091B46] border-slate-200/80 hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.08)]'
+                      : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
                   }`}
                 >
                   <Target
@@ -283,7 +364,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.16 }}
-                    className="max-w-[460px] rounded-2xl bg-white/95 border border-slate-200/90 px-4 py-3 text-[12.5px] text-slate-600 shadow-sm flex items-start justify-between gap-3"
+                    className="max-w-[475px] rounded-2xl bg-white/95 border border-[#B9CEF4] px-4 py-3 text-[12.5px] text-[#24395E] shadow-sm flex items-start justify-between gap-3"
                   >
                     <span>
                       {heroStatDetail === 'industries'
@@ -293,7 +374,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setHeroStatDetail(null)}
-                      className="text-[11px] font-semibold text-[#091B46] hover:underline shrink-0 cursor-pointer"
+                      className="text-[11px] font-semibold text-[#2865B0] hover:underline shrink-0 cursor-pointer"
                     >
                       Close
                     </button>
@@ -303,51 +384,92 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN: Interactive Intelligence Layer Card */}
+          {/* RIGHT COLUMN: Crisp Ice-Blue & Royal-Navy Interactive Console */}
           <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.1,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="relative bg-white/95 rounded-[28px] border border-slate-200/80 shadow-[0_24px_60px_-20px_rgba(9,27,70,0.13)] p-4 sm:p-5"
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="relative bg-white rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-4 sm:p-5 text-[#091B46]"
             >
-              {/* Segmented Tab Navigation */}
-              <div className="flex items-center justify-center flex-wrap gap-1 pt-1 mb-4">
-                {DASHBOARD_TABS.map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => onChangeTab(tab.id)}
-                      className={`relative px-3 py-1 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        isActive
-                          ? 'text-white'
-                          : 'text-[#1E293B] hover:text-[#091B46] hover:bg-slate-100/70'
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="hero-tab-pill"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 420,
-                            damping: 32,
-                          }}
-                          className="absolute inset-0 rounded-full bg-[#091B46] -z-0"
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label}</span>
-                    </button>
-                  );
-                })}
+              {/* Console Control Bar: Segmented View Tabs + Timeframe/ERP Filters */}
+              <div className="space-y-2.5 mb-3.5">
+                <div className="flex items-center justify-center flex-wrap gap-1 pt-0.5">
+                  {DASHBOARD_TABS.map((tab) => {
+                    const isActive = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => onChangeTab(tab.id)}
+                        className={`relative px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          isActive
+                            ? 'text-white font-semibold'
+                            : 'text-[#091B46]/80 hover:text-[#091B46] hover:bg-[#F2F6FE]'
+                        }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="hero-tab-pill"
+                            transition={{
+                              type: 'spring',
+                              stiffness: 420,
+                              damping: 32,
+                            }}
+                            className="absolute inset-0 rounded-full bg-[#091B46] -z-0"
+                          />
+                        )}
+                        <span className="relative z-10">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live Data Slice Controls */}
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2 border-t border-[#EBF1FD]">
+                  <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
+                    {(['7d', '30d', 'qtd'] as TimeframeKey[]).map((tf) => (
+                      <button
+                        key={tf}
+                        type="button"
+                        onClick={() => setTimeframe(tf)}
+                        className={`px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                          timeframe === tf
+                            ? 'bg-[#091B46] text-white shadow-xs'
+                            : 'text-[#4E5E7A] hover:text-[#091B46]'
+                        }`}
+                      >
+                        {tf}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
+                    {(
+                      [
+                        { id: 'all', label: 'All ERPs' },
+                        { id: 'tally', label: 'Tally' },
+                        { id: 'sap', label: 'SAP B1' },
+                      ] as { id: ErpFilterKey; label: string }[]
+                    ).map((erp) => (
+                      <button
+                        key={erp.id}
+                        type="button"
+                        onClick={() => setErpFilter(erp.id)}
+                        className={`px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          erpFilter === erp.id
+                            ? 'bg-white text-[#091B46] shadow-xs border border-[#C2D4F6]'
+                            : 'text-[#4E5E7A] hover:text-[#091B46]'
+                        }`}
+                      >
+                        {erp.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {/* Dynamic Tab Views */}
+              {/* Dynamic Console Bento Grid */}
               <div className="min-h-[348px]">
                 <AnimatePresence mode="wait">
                   {activeTab === 'overview' && (
@@ -359,8 +481,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       transition={{ duration: 0.2 }}
                       className="grid grid-cols-1 sm:grid-cols-12 gap-3"
                     >
-                      {/* Card 1: Where can I Grow? (Map + Inactive/Lost Dealers) */}
-                      <div className="sm:col-span-7 bg-[#F2F6FE] rounded-2xl border border-slate-100 p-3.5 shadow-[0_2px_10px_-4px_rgba(9,27,70,0.05)]">
+                      {/* Card 1: Where can I Grow? (Real India Map incl. PoK & Aksai Chin) */}
+                      <div className="sm:col-span-7 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 flex flex-col justify-between">
                         <div className="flex items-start justify-between gap-2 mb-1">
                           <div>
                             <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
@@ -372,7 +494,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             <button
                               type="button"
                               onClick={() => setSelectedZone(null)}
-                              className="text-[10.5px] font-medium text-[#091B46] hover:underline cursor-pointer"
+                              className="text-[10.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer"
                             >
                               All India
                             </button>
@@ -380,13 +502,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
 
                         <div className="relative flex items-center justify-between gap-2">
-                          {/* Interactive India Zones SVG */}
-                          <div className="w-[155px] h-[142px] shrink-0">
+                          {/* Interactive Real India Zones SVG (Includes PoK & Aksai Chin) */}
+                          <div className="w-[166px] h-[178px] shrink-0">
                             <svg
-                              viewBox="35 0 220 225"
+                              viewBox="0 0 252 276"
                               className="w-full h-full drop-shadow-xs"
                               role="img"
-                              aria-label="Regional dealer growth map"
+                              aria-label="Regional dealer growth map of India"
                             >
                               {INDIA_ZONES.map((zone) => {
                                 const isSelected =
@@ -396,8 +518,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                     key={zone.id}
                                     d={zone.d}
                                     fill={zone.color}
-                                    stroke="#FFFFFF"
-                                    strokeWidth={isSelected ? 3 : 1.5}
+                                    stroke={isSelected ? '#091B46' : '#FFFFFF'}
+                                    strokeWidth={isSelected ? 2.2 : 1.35}
+                                    strokeLinejoin="round"
                                     whileHover={{ scale: 1.03 }}
                                     onClick={() =>
                                       setSelectedZone(
@@ -406,8 +529,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                     }
                                     className="cursor-pointer transition-opacity"
                                     style={{
+                                      transformOrigin: 'center',
+                                      transformBox: 'fill-box',
                                       opacity:
-                                        selectedZone && !isSelected ? 0.45 : 1,
+                                        selectedZone && !isSelected ? 0.42 : 1,
                                     }}
                                   >
                                     <title>
@@ -416,76 +541,109 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                   </motion.path>
                                 );
                               })}
+
+                              {/* Lakshadweep & Andaman and Nicobar island groups */}
+                              <g aria-hidden="true" opacity={selectedZone ? 0.55 : 0.92}>
+                                <circle cx="43" cy="233" r="1.4" fill="#E8832A" />
+                                <circle cx="46" cy="240" r="1.3" fill="#E8832A" />
+                                <circle cx="42" cy="247" r="1.2" fill="#E8832A" />
+                                <ellipse cx="207" cy="218" rx="2.0" ry="4.4" fill="#D9381E" />
+                                <ellipse cx="207.5" cy="229" rx="2.1" ry="4.8" fill="#D9381E" />
+                                <circle cx="209" cy="241" r="1.8" fill="#D9381E" />
+                                <ellipse cx="212" cy="253" rx="1.8" ry="3.8" fill="#D9381E" />
+                                <circle cx="215" cy="264" r="1.6" fill="#D9381E" />
+                              </g>
                             </svg>
                           </div>
 
-                          {/* Right Floating Stat Badges */}
+                          {/* Right Stat Tiles (Clean Surface Contrast, Zero Pulsing Dots) */}
                           <div className="flex-1 space-y-2">
-                            <div className="bg-white rounded-xl border border-slate-100 px-2.5 py-2 shadow-xs flex items-center gap-2">
-                              <span className="text-[14px] font-bold text-[#091B46] tabular-nums">
-                                {String(totalInactive).padStart(2, '0')}
-                              </span>
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] shrink-0" />
-                              <span className="text-[10.5px] text-slate-600 leading-tight">
-                                Inactive dealers
-                              </span>
-                            </div>
-                            <div className="bg-white rounded-xl border border-slate-100 px-2.5 py-2 shadow-xs flex items-center gap-2">
-                              <span className="text-[14px] font-bold text-[#091B46] tabular-nums">
-                                {String(totalLost).padStart(2, '0')}
-                              </span>
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626] shrink-0" />
-                              <span className="text-[10.5px] text-slate-600 leading-tight">
-                                Lost dealers
+                            <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
+                              <div>
+                                <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
+                                  {String(totalInactive).padStart(2, '0')}
+                                </span>
+                                <span className="block text-[10px] text-[#5C6B84] mt-0.5 leading-tight">
+                                  Inactive dealers
+                                </span>
+                              </div>
+                              <span className="text-[9.5px] font-semibold text-[#D97706] tabular-nums">
+                                Watch
                               </span>
                             </div>
+
+                            <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
+                              <div>
+                                <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
+                                  {String(totalLost).padStart(2, '0')}
+                                </span>
+                                <span className="block text-[10px] text-[#5C6B84] mt-0.5 leading-tight">
+                                  Lost dealers
+                                </span>
+                              </div>
+                              <span className="text-[9.5px] font-semibold text-[#DC2626] tabular-nums">
+                                Churn
+                              </span>
+                            </div>
+
                             {selectedZone && (
-                              <div className="px-2 py-1 rounded-lg bg-[#DCE7FA] text-[10px] font-medium text-[#12346A]">
-                                {selectedZone.name}: {selectedZone.growthPotential}
+                              <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#B9CEF4] text-[10px] font-medium text-[#091B46] shadow-xs">
+                                <div className="font-semibold">
+                                  {selectedZone.name}: {selectedZone.growthPotential}
+                                </div>
+                                <div className="text-[#5C6B84] truncate">
+                                  Top: {selectedZone.topCategory}
+                                </div>
                               </div>
                             )}
                           </div>
                         </div>
 
                         {/* Legend */}
-                        <div className="mt-1 flex items-center gap-1.5 text-[9.5px] text-slate-400">
-                          <span>High</span>
-                          <span className="w-2.5 h-1 rounded-full bg-[#8CC63F]" />
-                          <span className="w-2.5 h-1 rounded-full bg-[#D5D836]" />
-                          <span className="w-2.5 h-1 rounded-full bg-[#E8832A]" />
-                          <span className="w-2.5 h-1 rounded-full bg-[#D9381E]" />
-                          <span>Low</span>
+                        <div className="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-[#5C6B84]">
+                          <div className="flex items-center gap-1.5">
+                            <span>High</span>
+                            <span className="w-2.5 h-1 rounded-full bg-[#8CC63F]" />
+                            <span className="w-2.5 h-1 rounded-full bg-[#D5D836]" />
+                            <span className="w-2.5 h-1 rounded-full bg-[#E8832A]" />
+                            <span className="w-2.5 h-1 rounded-full bg-[#D9381E]" />
+                            <span>Low</span>
+                          </div>
+                          <span className="text-[9px] font-medium text-[#2865B0]">
+                            Click zone to filter
+                          </span>
                         </div>
                       </div>
 
                       {/* Card 2: Compare Sales with Last Year */}
-                      <div className="sm:col-span-5 bg-[#F2F6FE] rounded-2xl border border-slate-100 p-3.5 shadow-[0_2px_10px_-4px_rgba(9,27,70,0.05)] flex flex-col justify-between">
+                      <div className="sm:col-span-5 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 flex flex-col justify-between">
                         <div>
                           <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
                             Compare Sales
                             <br />
                             with Last Year
                           </h2>
+                          {erpFilter !== 'all' && (
+                            <div className="text-[10px] font-semibold text-[#2865B0] mt-0.5">
+                              Filtered:{erpMod.revScale}
+                            </div>
+                          )}
                         </div>
 
                         <div className="flex items-end justify-between gap-2 mt-3">
-                          <div className="pb-2">
+                          <div className="pb-1">
                             <motion.div
+                              key={`${timeframe}-${erpFilter}`}
                               initial={{ opacity: 0, y: 6 }}
                               animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                              className="text-[22px] font-bold text-[#091B46] tracking-tight tabular-nums"
+                              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                              className="text-[21px] font-bold text-[#091B46] tracking-tight tabular-nums"
                             >
-                              ₹2.4 Cr.
+                              {snap.sales}
                             </motion.div>
-                            <motion.div
-                              initial={{ opacity: 0, scale: 0.9 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              transition={{ duration: 0.35, delay: 0.18 }}
-                              className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#E2F6E7] text-[#15803D] text-[10px] font-semibold tabular-nums"
-                            >
-                              +18% vs last year
-                            </motion.div>
+                            <div className="mt-1 inline-block rounded-full bg-[#E2F6E7] px-2 py-0.5 text-[10px] font-semibold text-[#15803D] tabular-nums">
+                              {snap.growth}
+                            </div>
                           </div>
 
                           {/* Animated LY vs CY Bars */}
@@ -493,29 +651,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             <div className="flex flex-col items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
-                                animate={{ height: 74 }}
-                                transition={{
-                                  duration: 0.65,
-                                  ease: [0.16, 1, 0.3, 1],
-                                }}
+                                animate={{ height: snap.lyHeight }}
+                                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                                 className="w-7 rounded-t-lg bg-[#6896D8]"
                               />
-                              <span className="text-[9.5px] font-semibold text-slate-400">
+                              <span className="text-[9.5px] font-semibold text-[#5C6B84]">
                                 LY
                               </span>
                             </div>
                             <div className="flex flex-col items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
-                                animate={{ height: 96 }}
+                                animate={{ height: snap.cyHeight }}
                                 transition={{
-                                  duration: 0.75,
-                                  delay: 0.1,
+                                  duration: 0.65,
+                                  delay: 0.08,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
                                 className="w-7 rounded-t-lg bg-[#091B46]"
                               />
-                              <span className="text-[9.5px] font-semibold text-slate-500">
+                              <span className="text-[9.5px] font-semibold text-[#091B46]">
                                 CY
                               </span>
                             </div>
@@ -524,12 +679,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       </div>
 
                       {/* Card 3: Where am I Losing Money? */}
-                      <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-slate-100 p-3.5 shadow-[0_2px_10px_-4px_rgba(9,27,70,0.05)]">
+                      <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5">
                         <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46] mb-2.5">
                           Where am I Losing Money?
                         </h2>
                         <div className="flex items-center gap-3">
-                          {/* Animated Donut Ring */}
+                          {/* Animated Donut Ring with Interactive Center Readout */}
                           <div className="relative w-[84px] h-[84px] shrink-0">
                             <svg
                               viewBox="0 0 80 80"
@@ -560,88 +715,123 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                     }}
                                     animate={{
                                       strokeDasharray: `${dashLength} ${circumference}`,
-                                      opacity: isDimmed ? 0.35 : 1,
+                                      opacity: isDimmed ? 0.3 : 1,
                                     }}
                                     transition={{
                                       strokeDasharray: {
                                         duration: 0.75,
-                                        delay: idx * 0.12,
+                                        delay: idx * 0.1,
                                         ease: [0.16, 1, 0.3, 1],
                                       },
-                                      opacity: { duration: 0.25 },
+                                      opacity: { duration: 0.2 },
                                     }}
                                   />
                                 );
                               })}
                             </svg>
-                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
                               <span className="text-[12.5px] font-bold text-[#091B46] leading-none tabular-nums">
-                                ₹6.2L
+                                {centerLeakValue}
                               </span>
-                              <span className="text-[9px] text-slate-500 mt-0.5">
-                                leaking
+                              <span className="text-[8.5px] text-[#5C6B84] mt-0.5 tabular-nums">
+                                {centerLeakSub}
                               </span>
                             </div>
                           </div>
 
-                          {/* Breakdown list */}
-                          <div className="flex-1 space-y-1.5">
-                            {leakageItems.map((item, idx) => (
-                              <button
-                                key={item.label}
-                                type="button"
-                                onMouseEnter={() => setHoveredLeakIndex(idx)}
-                                onMouseLeave={() => setHoveredLeakIndex(null)}
-                                onClick={() =>
-                                  setHoveredLeakIndex((prev) =>
-                                    prev === idx ? null : idx
-                                  )
-                                }
-                                className="w-full flex items-center justify-between gap-2 text-[11px] cursor-pointer rounded px-1 py-0.5 hover:bg-slate-100/70 transition-colors"
-                              >
-                                <div className="flex items-center gap-1.5 text-slate-600 truncate">
-                                  <span
-                                    className="w-2 h-2 rounded-xs shrink-0"
-                                    style={{ backgroundColor: item.color }}
-                                  />
-                                  <span className="truncate">{item.label}</span>
-                                </div>
-                                <span className="font-semibold text-[#091B46] tabular-nums">
-                                  {item.pct}%
-                                </span>
-                              </button>
-                            ))}
+                          {/* Interactive Breakdown list */}
+                          <div className="flex-1 space-y-1">
+                            {leakageItems.map((item, idx) => {
+                              const isFocused = hoveredLeakIndex === idx;
+                              return (
+                                <button
+                                  key={item.label}
+                                  type="button"
+                                  onMouseEnter={() => setHoveredLeakIndex(idx)}
+                                  onMouseLeave={() => setHoveredLeakIndex(null)}
+                                  onClick={() =>
+                                    setHoveredLeakIndex((prev) =>
+                                      prev === idx ? null : idx
+                                    )
+                                  }
+                                  className={`w-full flex items-center justify-between gap-2 text-[11px] cursor-pointer rounded-md px-1.5 py-0.5 transition-colors ${
+                                    isFocused
+                                      ? 'bg-white shadow-xs'
+                                      : 'hover:bg-white/70'
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-1.5 text-[#24395E] truncate">
+                                    <span
+                                      className="w-2 h-2 rounded-xs shrink-0"
+                                      style={{ backgroundColor: item.color }}
+                                    />
+                                    <span className="truncate">{item.label}</span>
+                                  </div>
+                                  <span className="font-semibold text-[#091B46] tabular-nums">
+                                    {item.pct}%
+                                  </span>
+                                </button>
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
 
                       {/* Card 4: Plan vs Achievement */}
-                      <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-slate-100 p-3.5 shadow-[0_2px_10px_-4px_rgba(9,27,70,0.05)]">
-                        <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46] mb-2.5">
-                          Plan vs Achievement
-                        </h2>
+                      <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5">
+                        <div className="flex items-center justify-between mb-2">
+                          <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46]">
+                            Plan vs Achievement
+                          </h2>
+                          <span className="text-[9.5px] font-medium text-[#2865B0] tabular-nums">
+                            {hoveredPlanIdx === 0
+                              ? '₹1.99 / 2.40 Cr'
+                              : hoveredPlanIdx === 1
+                                ? '142 / 156 visits'
+                                : hoveredPlanIdx === 2
+                                  ? '₹48 / 75 L'
+                                  : 'Live pacing'}
+                          </span>
+                        </div>
                         <div className="space-y-2.5">
                           {[
-                            { label: 'Sales', pct: 83, color: '#091B46' },
-                            { label: 'Beat Visits', pct: 91, color: '#12346A' },
-                            { label: 'Collections', pct: 64, color: '#2865B0' },
+                            {
+                              label: 'Sales',
+                              pct: Math.min(99, snap.plan.sales + erpMod.offset),
+                              color: '#091B46',
+                            },
+                            {
+                              label: 'Beat Visits',
+                              pct: Math.min(99, snap.plan.visits),
+                              color: '#12346A',
+                            },
+                            {
+                              label: 'Collections',
+                              pct: Math.min(99, snap.plan.collections + erpMod.offset),
+                              color: '#2865B0',
+                            },
                           ].map((row, idx) => (
-                            <div key={row.label}>
+                            <div
+                              key={row.label}
+                              onMouseEnter={() => setHoveredPlanIdx(idx)}
+                              onMouseLeave={() => setHoveredPlanIdx(null)}
+                              className="cursor-default"
+                            >
                               <div className="flex items-center justify-between text-[11px] mb-1">
-                                <span className="font-medium text-slate-600">
+                                <span className="font-medium text-[#24395E]">
                                   {row.label}
                                 </span>
                                 <span className="font-semibold text-[#091B46] tabular-nums">
                                   {row.pct}%
                                 </span>
                               </div>
-                              <div className="h-2 w-full rounded-full bg-[#B9CEF4] overflow-hidden">
+                              <div className="h-2 w-full rounded-full bg-[#C6D8FA] overflow-hidden">
                                 <motion.div
                                   initial={{ width: 0 }}
                                   animate={{ width: `${row.pct}%` }}
                                   transition={{
-                                    duration: 0.7,
-                                    delay: 0.1 + idx * 0.08,
+                                    duration: 0.65,
+                                    delay: 0.08 + idx * 0.08,
                                     ease: [0.16, 1, 0.3, 1],
                                   }}
                                   className="h-full rounded-full"
@@ -662,77 +852,135 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                      className="space-y-3"
                     >
-                      <div className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-4">
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
-                          Margin & SKU Intelligence
-                        </div>
-                        <div className="text-[22px] font-bold text-[#091B46] mt-1 tabular-nums">
-                          ₹14.6L
-                        </div>
-                        <p className="text-[12px] text-slate-500 mt-0.5">
-                          Recoverable gross margin across 11 slow-moving SKUs
-                        </p>
-                        <div className="mt-4 space-y-2.5">
-                          {[
-                            { sku: 'Prime Gasket Kit 400', days: '74d aging', val: '₹2.4L' },
-                            { sku: 'Apex Control Valve B2', days: '68d aging', val: '₹1.9L' },
-                            { sku: 'ProPack Sealant 1L', days: '61d aging', val: '₹1.4L' },
-                          ].map((item) => (
-                            <div
-                              key={item.sku}
-                              className="flex items-center justify-between text-[12px] py-1.5 border-b border-slate-100 last:border-0"
+                      <div className="flex items-center justify-between px-1">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
+                          Live Signal Stream
+                        </span>
+                        <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
+                          {(
+                            [
+                              { id: 'all', label: 'All' },
+                              { id: 'inventory', label: 'Inventory' },
+                              { id: 'dealers', label: 'Dealers' },
+                            ] as const
+                          ).map((f) => (
+                            <button
+                              key={f.id}
+                              type="button"
+                              onClick={() => setInsightsFilter(f.id)}
+                              className={`px-2 py-0.5 rounded-md text-[10.5px] font-medium cursor-pointer transition-colors ${
+                                insightsFilter === f.id
+                                  ? 'bg-[#091B46] text-white'
+                                  : 'text-[#4E5E7A] hover:text-[#091B46]'
+                              }`}
                             >
-                              <div>
-                                <div className="font-semibold text-[#091B46]">
-                                  {item.sku}
-                                </div>
-                                <div className="text-[11px] text-slate-400">
-                                  {item.days}
-                                </div>
-                              </div>
-                              <span className="font-semibold text-[#091B46] tabular-nums">
-                                {item.val}
-                              </span>
-                            </div>
+                              {f.label}
+                            </button>
                           ))}
                         </div>
                       </div>
 
-                      <div className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-4 flex flex-col justify-between">
-                        <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
-                            Dealer Cohort Shift
-                          </div>
-                          <div className="text-[14px] font-semibold text-[#091B46] mt-1">
-                            Top Reactivation Priorities
-                          </div>
-                          <div className="mt-3 space-y-2.5">
-                            {[
-                              { name: 'Shree Ganesh Agencies', city: 'Pune', gap: '42d silent', potential: '₹4.2L/mo' },
-                              { name: 'Kaveri Hardware Mart', city: 'Bengaluru', gap: '38d silent', potential: '₹3.6L/mo' },
-                              { name: 'National Distributors', city: 'Jaipur', gap: '35d silent', potential: '₹2.9L/mo' },
-                            ].map((d) => (
-                              <div
-                                key={d.name}
-                                className="p-2.5 rounded-xl bg-white border border-slate-100 flex items-center justify-between"
-                              >
-                                <div>
-                                  <div className="text-[12px] font-semibold text-[#091B46]">
-                                    {d.name}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {insightsFilter !== 'dealers' && (
+                          <div
+                            className={`bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 ${
+                              insightsFilter === 'inventory' ? 'sm:col-span-2' : ''
+                            }`}
+                          >
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
+                              Margin & SKU Intelligence
+                            </div>
+                            <div className="text-[22px] font-bold text-[#091B46] mt-1 tabular-nums">
+                              ₹14.6L
+                            </div>
+                            <p className="text-[12px] text-[#5C6B84] mt-0.5">
+                              Recoverable gross margin across 11 slow-moving SKUs
+                            </p>
+                            <div className="mt-3.5 space-y-2">
+                              {[
+                                { sku: 'Prime Gasket Kit 400', days: '74d aging', val: '₹2.4L' },
+                                { sku: 'Apex Control Valve B2', days: '68d aging', val: '₹1.9L' },
+                                { sku: 'ProPack Sealant 1L', days: '61d aging', val: '₹1.4L' },
+                              ].map((item) => (
+                                <div
+                                  key={item.sku}
+                                  className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#DCE7FA] last:border-0"
+                                >
+                                  <div>
+                                    <div className="font-semibold text-[#091B46]">
+                                      {item.sku}
+                                    </div>
+                                    <div className="text-[11px] text-[#5C6B84]">
+                                      {item.days}
+                                    </div>
                                   </div>
-                                  <div className="text-[10.5px] text-slate-500">
-                                    {d.city} · {d.gap}
-                                  </div>
+                                  <span className="font-semibold text-[#D9381E] tabular-nums">
+                                    {item.val}
+                                  </span>
                                 </div>
-                                <span className="text-[11.5px] font-semibold text-[#15803D] bg-[#E2F6E7] px-2 py-0.5 rounded-full tabular-nums">
-                                  {d.potential}
-                                </span>
-                              </div>
-                            ))}
+                              ))}
+                            </div>
                           </div>
-                        </div>
+                        )}
+
+                        {insightsFilter !== 'inventory' && (
+                          <div
+                            className={`bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 flex flex-col justify-between ${
+                              insightsFilter === 'dealers' ? 'sm:col-span-2' : ''
+                            }`}
+                          >
+                            <div>
+                              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#12346A]">
+                                Dealer Cohort Shift
+                              </div>
+                              <div className="text-[14px] font-semibold text-[#091B46] mt-1">
+                                Top Reactivation Priorities
+                              </div>
+                              <div className="mt-3 space-y-2">
+                                {[
+                                  { id: 'd1', name: 'Shree Ganesh Agencies', city: 'Pune', gap: '42d silent', potential: '₹4.2L/mo' },
+                                  { id: 'd2', name: 'Kaveri Hardware Mart', city: 'Bengaluru', gap: '38d silent', potential: '₹3.6L/mo' },
+                                  { id: 'd3', name: 'National Distributors', city: 'Jaipur', gap: '35d silent', potential: '₹2.9L/mo' },
+                                ].map((d) => {
+                                  const isQueued = actionedInsightIds.includes(d.id);
+                                  return (
+                                    <div
+                                      key={d.name}
+                                      className="p-2.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-2"
+                                    >
+                                      <div className="min-w-0">
+                                        <div className="text-[12px] font-semibold text-[#091B46] truncate">
+                                          {d.name}
+                                        </div>
+                                        <div className="text-[10.5px] text-[#5C6B84]">
+                                          {d.city} · {d.gap} ({d.potential})
+                                        </div>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleQueueInsightTask(
+                                            d.id,
+                                            `Reactivate ${d.name} (${d.city})`
+                                          )
+                                        }
+                                        className={`px-2 py-1 rounded-md text-[10px] font-semibold shrink-0 transition-colors cursor-pointer ${
+                                          isQueued
+                                            ? 'bg-[#E2F6E7] text-[#15803D]'
+                                            : 'bg-[#DCE7FA] text-[#091B46] hover:bg-[#091B46] hover:text-white'
+                                        }`}
+                                      >
+                                        {isQueued ? 'Queued ✓' : '+ Task'}
+                                      </button>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </motion.div>
                   )}
@@ -754,19 +1002,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ].map((stat) => (
                           <div
                             key={stat.label}
-                            className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-3 text-center"
+                            className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3 text-center"
                           >
                             <div className="text-[18px] font-bold text-[#091B46] tabular-nums">
                               {stat.val}
                             </div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-[#5C6B84]">
                               {stat.label}
                             </div>
                           </div>
                         ))}
                       </div>
 
-                      <div className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-3.5 space-y-2.5">
+                      <div className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 space-y-2.5">
                         <div className="text-[12.5px] font-semibold text-[#091B46]">
                           Live Field Activity Stream
                         </div>
@@ -792,7 +1040,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ].map((visit) => (
                           <div
                             key={visit.rep}
-                            className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border border-slate-100"
+                            className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border border-[#DCE7FA]"
                           >
                             <div className="flex items-start gap-2.5">
                               <div className="w-7 h-7 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
@@ -802,16 +1050,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 <div className="text-[12px] font-semibold text-[#091B46]">
                                   {visit.rep}
                                 </div>
-                                <div className="text-[11px] text-slate-500">
+                                <div className="text-[11px] text-[#5C6B84]">
                                   {visit.outlet}
                                 </div>
                               </div>
                             </div>
                             <div className="text-right">
-                              <div className="text-[11px] font-semibold text-[#091B46]">
+                              <div className="text-[11px] font-semibold text-[#15803D]">
                                 {visit.order}
                               </div>
-                              <div className="text-[10px] text-slate-400">
+                              <div className="text-[10px] text-[#5C6B84]">
                                 {visit.time}
                               </div>
                             </div>
@@ -828,18 +1076,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-4 space-y-3"
+                      className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-[13.5px] font-semibold text-[#091B46]">
-                            Approval Queue (Interactive)
+                            Approval Queue
                           </div>
-                          <div className="text-[11.5px] text-slate-500">
-                            Click Approve to clear distributor bottlenecks
+                          <div className="text-[11.5px] text-[#5C6B84]">
+                            Clear distributor bottlenecks with audit logging
                           </div>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#091B46] bg-[#DCE7FA] px-2.5 py-1 rounded-full tabular-nums">
+                        <span className="text-[11px] font-semibold text-[#2865B0] tabular-nums">
                           {3 - approvedWorkflowIds.length} Pending
                         </span>
                       </div>
@@ -866,13 +1114,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           return (
                             <div
                               key={wf.id}
-                              className="p-3 rounded-xl bg-white border border-slate-100 flex items-center justify-between gap-3"
+                              className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3"
                             >
                               <div>
                                 <div className="text-[12.5px] font-semibold text-[#091B46]">
                                   {wf.title}
                                 </div>
-                                <div className="text-[11px] text-slate-500 mt-0.5">
+                                <div className="text-[11px] text-[#5C6B84] mt-0.5">
                                   {wf.detail}
                                 </div>
                               </div>
@@ -885,7 +1133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                       : [...prev, wf.id]
                                   )
                                 }
-                                className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors shrink-0 cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors shrink-0 cursor-pointer ${
                                   isApproved
                                     ? 'bg-[#E2F6E7] text-[#15803D]'
                                     : 'bg-[#091B46] text-white hover:bg-[#12346A]'
@@ -907,14 +1155,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-4 space-y-3"
+                      className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-[13.5px] font-semibold text-[#091B46]">
                             Active Business Rules
                           </div>
-                          <div className="text-[11.5px] text-slate-500">
+                          <div className="text-[11.5px] text-[#5C6B84]">
                             Toggle automated triggers across ERP & WhatsApp
                           </div>
                         </div>
@@ -925,13 +1173,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         {automationRules.map((rule) => (
                           <div
                             key={rule.id}
-                            className="p-3 rounded-xl bg-white border border-slate-100 flex items-center justify-between gap-3"
+                            className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3"
                           >
                             <div>
                               <div className="text-[12.5px] font-semibold text-[#091B46]">
                                 {rule.name}
                               </div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">
+                              <div className="text-[11px] text-[#5C6B84] mt-0.5">
                                 Trigger channel: {rule.channel}
                               </div>
                             </div>
@@ -941,7 +1189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               aria-checked={rule.enabled}
                               onClick={() => toggleRule(rule.id)}
                               className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
-                                rule.enabled ? 'bg-[#091B46]' : 'bg-slate-200'
+                                rule.enabled ? 'bg-[#091B46]' : 'bg-[#C6D8FA]'
                               }`}
                             >
                               <span
@@ -963,39 +1211,56 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#F2F6FE] rounded-2xl border border-slate-100 p-4 space-y-3"
+                      className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-[13.5px] font-semibold text-[#091B46]">
                             Daily Execution Checklist
                           </div>
-                          <div className="text-[11.5px] text-slate-500">
+                          <div className="text-[11.5px] text-[#5C6B84]">
                             Assigned automatically from ERP exceptions
                           </div>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#091B46] tabular-nums">
+                        <span className="text-[11px] font-semibold text-[#2865B0] tabular-nums">
                           {tasks.filter((t) => t.done).length}/{tasks.length} Done
                         </span>
                       </div>
 
-                      <div className="space-y-2.5">
+                      <form onSubmit={handleAddTask} className="flex gap-2">
+                        <input
+                          type="text"
+                          value={newTaskTitle}
+                          onChange={(e) => setNewTaskTitle(e.target.value)}
+                          placeholder="Assign a new dealer follow-up..."
+                          className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#C2D4F6] text-[12px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0]"
+                        />
+                        <button
+                          type="submit"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Add</span>
+                        </button>
+                      </form>
+
+                      <div className="space-y-2 max-h-[210px] overflow-y-auto pr-0.5">
                         {tasks.map((task) => (
                           <button
                             key={task.id}
                             type="button"
                             onClick={() => toggleTask(task.id)}
-                            className="w-full text-left p-3 rounded-xl bg-white border border-slate-100 flex items-center justify-between gap-3 hover:border-slate-200 transition-colors cursor-pointer"
+                            className="w-full text-left p-2.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3 hover:border-[#2865B0] transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-3">
                               <span
                                 className={`w-5 h-5 rounded-md flex items-center justify-center border transition-colors shrink-0 ${
                                   task.done
                                     ? 'bg-[#091B46] border-[#091B46] text-white'
-                                    : 'border-slate-300 bg-white'
+                                    : 'border-[#B9CEF4] bg-white'
                                 }`}
                               >
-                                {task.done && <Check className="w-3.5 h-3.5" />}
+                                {task.done && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                               </span>
                               <div>
                                 <div
@@ -1007,7 +1272,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 >
                                   {task.title}
                                 </div>
-                                <div className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                                <div className="text-[10.5px] text-[#5C6B84] flex items-center gap-1 mt-0.5">
                                   <Clock className="w-3 h-3" />
                                   <span>Owner: {task.owner}</span>
                                 </div>
@@ -1021,9 +1286,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </AnimatePresence>
               </div>
 
-              {/* Bottom ERP Connector Tree */}
+              {/* Bottom Interactive ERP Connector Tree */}
               <div className="relative pt-3">
-                {/* Connecting SVG Lines with Animated Data Stream Pulses */}
                 <div className="relative h-10 w-full flex items-start justify-center">
                   <svg
                     viewBox="0 0 460 44"
@@ -1031,39 +1295,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="w-full max-w-[440px] h-10 overflow-visible"
                     aria-hidden="true"
                   >
-                    {/* Base dotted branches */}
                     <path
                       d="M48 40 C48 16, 230 24, 230 8"
-                      stroke="#CBD5E1"
+                      stroke="#B9CEF4"
                       strokeWidth="1.2"
                       strokeDasharray="2 2"
                     />
                     <path
                       d="M138 40 C138 18, 230 24, 230 8"
-                      stroke="#CBD5E1"
+                      stroke="#B9CEF4"
                       strokeWidth="1.2"
                       strokeDasharray="2 2"
                     />
                     <path
                       d="M230 40 V8"
-                      stroke="#CBD5E1"
+                      stroke="#B9CEF4"
                       strokeWidth="1.2"
                       strokeDasharray="2 2"
                     />
                     <path
                       d="M322 40 C322 18, 230 24, 230 8"
-                      stroke="#CBD5E1"
+                      stroke="#B9CEF4"
                       strokeWidth="1.2"
                       strokeDasharray="2 2"
                     />
                     <path
                       d="M412 40 C412 16, 230 24, 230 8"
-                      stroke="#CBD5E1"
+                      stroke="#B9CEF4"
                       strokeWidth="1.2"
                       strokeDasharray="2 2"
                     />
 
-                    {/* Animated upward sync pulses */}
                     {[
                       { d: 'M48 40 C48 16, 230 24, 230 8', delay: 0 },
                       { d: 'M138 40 C138 18, 230 24, 230 8', delay: 0.45 },
@@ -1088,42 +1350,64 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       />
                     ))}
 
-                    {/* Central Hub Node */}
                     <motion.circle
                       cx="230"
                       cy="4"
                       r="7"
                       fill="#091B46"
-                      fillOpacity="0.2"
-                      animate={{ scale: [0.85, 1.35, 0.85], opacity: [0.35, 0.05, 0.35] }}
+                      fillOpacity="0.22"
+                      animate={{ scale: [0.85, 1.35, 0.85], opacity: [0.35, 0.08, 0.35] }}
                       transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                     />
                     <circle cx="230" cy="4" r="4" fill="#091B46" />
                   </svg>
                 </div>
 
-                {/* 5 ERP Nodes (Non-clickable) */}
-                <div className="grid grid-cols-5 gap-2 max-w-[460px] mx-auto select-none pointer-events-none">
+                {/* 5 ERP Nodes (Tally / SAP / & 15 more interactive filter shortcuts) */}
+                <div className="grid grid-cols-5 gap-2 max-w-[460px] mx-auto">
                   {ERP_CONNECTORS.map((erp) => {
                     const isMore = erp.id === 'more';
+                    const isFilteredHere =
+                      (erp.id === 'tally' && erpFilter === 'tally') ||
+                      (erp.id === 'sap' && erpFilter === 'sap');
+                    const canToggleErp =
+                      erp.id === 'tally' || erp.id === 'sap' || erp.id === 'more';
                     return (
-                      <div
+                      <button
                         key={erp.id}
-                        className={`px-2 py-2 rounded-full border text-center flex flex-col items-center justify-center ${
+                        type="button"
+                        onClick={() => {
+                          if (erp.id === 'tally') {
+                            setErpFilter((prev) =>
+                              prev === 'tally' ? 'all' : 'tally'
+                            );
+                          } else if (erp.id === 'sap') {
+                            setErpFilter((prev) =>
+                              prev === 'sap' ? 'all' : 'sap'
+                            );
+                          } else if (erp.id === 'more') {
+                            setErpFilter('all');
+                          }
+                        }}
+                        className={`px-2 py-2 rounded-full border text-center flex flex-col items-center justify-center transition-all ${
+                          canToggleErp ? 'cursor-pointer' : 'cursor-default'
+                        } ${
                           isMore
-                            ? 'bg-[#091B46] text-white border-[#091B46] shadow-sm'
-                            : 'bg-white text-[#091B46] border-slate-200/90'
+                            ? 'bg-[#091B46] text-white border-[#091B46] shadow-sm hover:bg-[#12346A]'
+                            : isFilteredHere
+                              ? 'bg-[#DCE7FA] text-[#091B46] border-[#2865B0] shadow-xs'
+                              : 'bg-white text-[#091B46] border-[#DCE7FA] hover:border-[#2865B0]'
                         }`}
                       >
                         <div className="text-[11px] font-bold leading-tight truncate max-w-full">
                           {erp.name}
                         </div>
                         {!isMore && (
-                          <div className="text-[8px] text-slate-400 truncate max-w-full mt-0.5">
+                          <div className="text-[8px] text-[#5C6B84] truncate max-w-full mt-0.5">
                             {erp.subtitle}
                           </div>
                         )}
-                      </div>
+                      </button>
                     );
                   })}
                 </div>

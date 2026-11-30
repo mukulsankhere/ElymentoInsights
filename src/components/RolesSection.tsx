@@ -23,7 +23,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
   );
 
   const renderRoleIcon = (type: RoleItem['iconType']) => {
-    const cls = 'w-4 h-4 text-white';
+    const cls = 'w-4 h-4 text-[#091B46]';
     switch (type) {
       case 'leaders':
         return <PhoneCall className={cls} />;
@@ -35,7 +35,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
   };
 
   return (
-    <section id="roles" className="scroll-mt-[76px] py-12 lg:py-14 bg-white">
+    <section id="roles" className="scroll-mt-[76px] py-14 lg:py-16 bg-white">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Heading */}
         <motion.div
@@ -45,7 +45,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[760px] mx-auto"
         >
-          <span className="inline-block text-[13px] font-semibold tracking-[0.14em] uppercase text-[#2865B0] mb-2">
+          <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
             WHO IT HELPS
           </span>
           <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
@@ -53,92 +53,79 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
           </h2>
         </motion.div>
 
-        {/* 3 Role Cards matching SS4 */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        {/* 3 Role Cards */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {ROLE_ITEMS.map((role, idx) => {
             const isActive = activeRoleId === role.id;
             return (
               <motion.div
                 key={role.id}
-                layout
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  opacity: { duration: 0.4, delay: idx * 0.08 },
-                  y: { duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] },
-                  layout: { duration: 0.26, ease: [0.16, 1, 0.3, 1] },
-                }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
                 whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.985 }}
                 onMouseEnter={() => setActiveRoleId(role.id)}
                 onClick={() => setActiveRoleId(role.id)}
-                className={`rounded-[22px] border bg-white overflow-hidden transition-all duration-300 cursor-pointer ${
+                className={`rounded-[22px] border bg-white overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                   isActive
-                    ? 'border-[#091B46]/45 ring-1 ring-[#091B46]/20 shadow-[0_18px_44px_-16px_rgba(9,27,70,0.22)]'
-                    : 'border-slate-200/85 hover:border-[#091B46]/35'
+                    ? 'border-[#2865B0] ring-1 ring-[#2865B0]/25 shadow-[0_20px_44px_-16px_rgba(9,27,70,0.2)]'
+                    : 'border-[#DCE7FA] hover:border-[#AEC7F3]'
                 }`}
               >
-                {/* Curved Header Band */}
-                <div
-                  className="px-5 py-3.5 flex items-center gap-3 rounded-b-[16px] transition-colors duration-300"
-                  style={{
-                    backgroundColor: isActive
-                      ? role.id === 'leaders'
-                        ? '#2865B0'
-                        : role.headerBg
-                      : role.headerBg,
-                  }}
-                >
-                  <motion.span
-                    animate={isActive ? { scale: [1, 1.1, 1] } : { scale: 1 }}
-                    transition={{
-                      duration: 2,
-                      repeat: isActive ? Infinity : 0,
-                      ease: 'easeInOut',
-                    }}
-                    className="w-8 h-8 rounded-full bg-[#091B46]/85 flex items-center justify-center shrink-0"
+                <div>
+                  {/* Curved Header Band */}
+                  <div
+                    className="px-5 py-4 flex items-center gap-3 rounded-b-[16px] transition-colors duration-300"
+                    style={{ backgroundColor: role.headerBg }}
                   >
-                    {renderRoleIcon(role.iconType)}
-                  </motion.span>
-                  <h3 className="font-display font-semibold text-[18px] leading-tight truncate text-white">
-                    {role.title}
-                  </h3>
+                    <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
+                      {renderRoleIcon(role.iconType)}
+                    </span>
+                    <h3 className="font-display font-semibold text-[18px] leading-tight truncate text-white">
+                      {role.title}
+                    </h3>
+                  </div>
+
+                  {/* Body */}
+                  <div className="p-6 sm:p-7 pb-4">
+                    <p className="text-[15px] leading-[1.6] text-[#24395E]">
+                      {role.description}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Body */}
-                <div className="p-6 sm:p-7">
-                  <p className="text-[15px] leading-[1.6] text-[#334155]">
-                    {role.description}
-                  </p>
-
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                        animate={{ opacity: 1, height: 'auto', marginTop: 22 }}
-                        exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExpandedRoleDetail(
-                              expandedRoleDetail?.id === role.id ? null : role
-                            );
-                          }}
-                          className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[14px] font-semibold transition-all shadow-[0_8px_20px_-6px_rgba(9,27,70,0.4)] cursor-pointer"
-                        >
-                          <span>See How Elymento Works</span>
-                          <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                            <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
-                          </span>
-                        </button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                <div className="px-6 sm:px-7 pb-6 pt-2">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveRoleId(role.id);
+                      setExpandedRoleDetail(
+                        expandedRoleDetail?.id === role.id ? null : role
+                      );
+                    }}
+                    className={`group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#091B46] hover:bg-[#12346A] text-white shadow-[0_8px_20px_-6px_rgba(9,27,70,0.35)]'
+                        : 'border border-[#B9CEF4] text-[#091B46] hover:border-[#091B46]'
+                    }`}
+                  >
+                    <span>
+                      {expandedRoleDetail?.id === role.id
+                        ? 'Hide Workflow'
+                        : 'See How Elymento Works'}
+                    </span>
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                        isActive
+                          ? 'bg-white text-[#091B46]'
+                          : 'bg-[#DCE7FA] text-[#091B46]'
+                      }`}
+                    >
+                      <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                    </span>
+                  </button>
                 </div>
               </motion.div>
             );
@@ -156,16 +143,16 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
               className="mt-7 rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] p-6 flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
               <div>
-                <div className="text-[12px] font-semibold uppercase tracking-wider text-[#12346A]">
+                <div className="text-[12px] font-semibold uppercase tracking-wider text-[#2865B0]">
                   Daily Workflow · {expandedRoleDetail.title}
                 </div>
                 <ul className="mt-2.5 grid grid-cols-1 md:grid-cols-3 gap-3">
                   {expandedRoleDetail.outcomes.map((outcome, i) => (
                     <li
                       key={outcome}
-                      className="bg-white rounded-xl px-4 py-3 border border-slate-200/70 text-[13.5px] text-slate-700"
+                      className="bg-white rounded-xl px-4 py-3 border border-[#C2D4F6] text-[13.5px] text-[#091B46]"
                     >
-                      <span className="font-semibold text-[#091B46] mr-1.5 tabular-nums">
+                      <span className="font-semibold text-[#2865B0] mr-1.5 tabular-nums">
                         0{i + 1}.
                       </span>
                       {outcome}
@@ -196,7 +183,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setExpandedRoleDetail(null)}
-                  className="text-[13px] text-slate-500 hover:text-slate-800 cursor-pointer"
+                  className="text-[13px] text-[#4E5E7A] hover:text-[#091B46] cursor-pointer"
                 >
                   Close
                 </button>

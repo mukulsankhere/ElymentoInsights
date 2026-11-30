@@ -70,7 +70,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#091B46]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#091B46]/65 backdrop-blur-xs"
           />
 
           <motion.div
@@ -78,20 +78,20 @@ export const DemoModal: React.FC<DemoModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[520px] bg-white rounded-3xl border border-slate-200/80 shadow-[0_28px_64px_-16px_rgba(9,27,70,0.28)] p-6 sm:p-8 z-10"
+            className="relative w-full max-w-[520px] bg-white rounded-3xl border border-[#C2D4F6] shadow-[0_28px_64px_-16px_rgba(9,27,70,0.3)] p-6 sm:p-8 z-10"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:text-[#091B46] hover:bg-slate-50 transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#DCE7FA] flex items-center justify-center text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {!submitted ? (
               <>
-                <div className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#2865B0] mb-1.5">
+                <div className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-1.5">
                   SCHEDULE A WALKTHROUGH
                 </div>
                 <h3
@@ -100,7 +100,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 >
                   See Elymento Insights on Your Data
                 </h3>
-                <p className="text-[14px] text-slate-600 mt-2 leading-relaxed">
+                <p className="text-[14px] text-[#5C6B84] mt-2 leading-relaxed">
                   {initialFocus
                     ? `Focused walkthrough for ${initialFocus}. Connect your ERP and see live territory signals in 20 minutes.`
                     : 'Connect your ERP, field teams, and distributor network in a personalized 20-minute walkthrough.'}
@@ -109,7 +109,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-[12px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[12px] font-semibold text-[#091B46] mb-1">
                         Full Name
                       </label>
                       <input
@@ -117,11 +117,11 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Aarav Mehta"
-                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-slate-200 focus:border-[#091B46] focus:outline-none focus:ring-2 focus:ring-[#091B46]/10 transition"
+                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-[#C2D4F6] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       />
                     </div>
                     <div>
-                      <label className="block text-[12px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[12px] font-semibold text-[#091B46] mb-1">
                         Company Name
                       </label>
                       <input
@@ -129,14 +129,14 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Meridian Distributors"
-                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-slate-200 focus:border-[#091B46] focus:outline-none focus:ring-2 focus:ring-[#091B46]/10 transition"
+                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-[#C2D4F6] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-[12px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[12px] font-semibold text-[#091B46] mb-1">
                         Work Email
                       </label>
                       <input
@@ -144,11 +144,11 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="aarav@company.com"
-                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-slate-200 focus:border-[#091B46] focus:outline-none focus:ring-2 focus:ring-[#091B46]/10 transition"
+                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-[#C2D4F6] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       />
                     </div>
                     <div>
-                      <label className="block text-[12px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[12px] font-semibold text-[#091B46] mb-1">
                         Phone Number
                       </label>
                       <input
@@ -156,20 +156,20 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98200 11223"
-                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-slate-200 focus:border-[#091B46] focus:outline-none focus:ring-2 focus:ring-[#091B46]/10 transition"
+                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-[#C2D4F6] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-[12px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[12px] font-semibold text-[#091B46] mb-1">
                         Primary ERP / Accounting
                       </label>
                       <select
                         value={erp}
                         onChange={(e) => setErp(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-slate-200 bg-white focus:border-[#091B46] focus:outline-none focus:ring-2 focus:ring-[#091B46]/10 transition"
+                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-[#C2D4F6] bg-white focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       >
                         <option value="Tally">Tally Prime / ERP 9</option>
                         <option value="Busy">Busy Accounting</option>
@@ -179,13 +179,13 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[12px] font-semibold text-slate-700 mb-1">
+                      <label className="block text-[12px] font-semibold text-[#091B46] mb-1">
                         Distribution Scale
                       </label>
                       <select
                         value={teamSize}
                         onChange={(e) => setTeamSize(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-slate-200 bg-white focus:border-[#091B46] focus:outline-none focus:ring-2 focus:ring-[#091B46]/10 transition"
+                        className="w-full px-3.5 py-2.5 text-[14px] rounded-xl border border-[#C2D4F6] bg-white focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       >
                         <option value="15–50 Distributors">15–50 Distributors</option>
                         <option value="50–250 Distributors">50–250 Distributors</option>
@@ -213,17 +213,21 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               </>
             ) : (
               <div className="py-6 text-center">
-                <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <div className="w-14 h-14 rounded-full bg-[#E2F6E7] text-[#15803D] flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-display font-semibold text-[26px] text-[#091B46]">
                   Demo Request Confirmed
                 </h3>
-                <p className="text-[14px] text-slate-600 mt-2 max-w-[380px] mx-auto leading-relaxed">
-                  Thank you, <span className="font-semibold text-[#091B46]">{name}</span>. Our solutions team has prepared a{' '}
-                  <span className="font-semibold text-[#091B46]">{erp}</span> integration preview for{' '}
-                  <span className="font-semibold text-[#091B46]">{company}</span> and will reach out at{' '}
-                  <span className="font-medium text-slate-800">{email}</span>.
+                <p className="text-[14px] text-[#5C6B84] mt-2 max-w-[380px] mx-auto leading-relaxed">
+                  Thank you,{' '}
+                  <span className="font-semibold text-[#091B46]">{name}</span>.
+                  Our solutions team has prepared a{' '}
+                  <span className="font-semibold text-[#091B46]">{erp}</span>{' '}
+                  integration preview for{' '}
+                  <span className="font-semibold text-[#091B46]">{company}</span>{' '}
+                  and will reach out at{' '}
+                  <span className="font-medium text-[#091B46]">{email}</span>.
                 </p>
                 <button
                   type="button"

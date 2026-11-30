@@ -72,16 +72,14 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="bg-white">
-      {/* Top Hero Headline + Overlapping Elevated Contact Card (SS1) */}
       <section className="scroll-mt-[76px] relative pt-8 pb-12 lg:pt-10 lg:pb-14 overflow-hidden">
-        {/* Soft misty radial gradient backdrop behind headline & card top */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-gradient-to-b from-[#DCE7FA] via-[#CDDCF8]/75 to-white"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-gradient-to-b from-[#DCE7FA] via-[#CDDCF8] to-white"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] h-[240px] rounded-full bg-[#2865B0]/30 blur-3xl"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] h-[240px] rounded-full bg-[#2865B0]/15 blur-3xl"
         />
 
         <div className="relative max-w-[1160px] mx-auto px-5 sm:px-8">
@@ -101,34 +99,29 @@ export const ContactPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: 0.08,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="mt-7 sm:mt-8 rounded-[26px] bg-white border border-slate-200/75 shadow-[0_24px_70px_-20px_rgba(9,27,70,0.14)] p-6 sm:p-9 lg:p-10"
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-7 sm:mt-8 rounded-[26px] bg-white border border-[#DCE7FA] shadow-[0_24px_70px_-20px_rgba(9,27,70,0.16)] p-6 sm:p-9 lg:p-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-              {/* Left Column */}
               <div className="lg:col-span-5 flex flex-col justify-between gap-10">
                 <div>
                   <h2 className="font-display font-semibold text-[28px] sm:text-[32px] leading-tight text-[#091B46]">
                     Let&apos;s Connect!
                   </h2>
-                  <p className="text-[16px] leading-[1.7] text-[#1E293B] mt-4 max-w-[330px]">
+                  <p className="text-[16px] leading-[1.7] text-[#24395E] mt-4 max-w-[330px]">
                     Tell us what you&apos;re looking to improve, and our team
                     will get in touch.
                   </p>
                 </div>
 
                 <div>
-                  <div className="text-[14px] text-[#334155]">
+                  <div className="text-[14px] text-[#5C6B84]">
                     Connect with us for support
                   </div>
                   <div className="mt-1.5 flex items-center gap-3">
                     <a
                       href="tel:+918962750260"
-                      className="font-display font-semibold text-[24px] sm:text-[26px] text-[#091B46] hover:text-[#12346A] transition-colors tabular-nums"
+                      className="font-display font-semibold text-[24px] sm:text-[26px] text-[#091B46] hover:text-[#2865B0] transition-colors tabular-nums"
                     >
                       +918962750260
                     </a>
@@ -137,10 +130,10 @@ export const ContactPage: React.FC = () => {
                       onClick={handleCopyPhone}
                       aria-label="Copy support phone number"
                       title="Copy number"
-                      className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:text-[#091B46] hover:border-slate-300 transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full border border-[#DCE7FA] flex items-center justify-center text-[#5C6B84] hover:text-[#091B46] hover:border-[#2865B0] transition-colors cursor-pointer"
                     >
                       {copiedPhone ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5 text-[#15803D]" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -149,7 +142,6 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Column: Minimalist Bottom-Border Form */}
               <div className="lg:col-span-7">
                 {!submitted ? (
                   <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -163,7 +155,7 @@ export const ContactPage: React.FC = () => {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Full name*"
-                        className="w-full py-3 bg-transparent border-b border-slate-200 focus:border-[#091B46] text-[14.5px] text-[#091B46] placeholder:text-[#1E293B]/75 focus:outline-none transition-colors"
+                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -177,7 +169,7 @@ export const ContactPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="Email address*"
-                        className="w-full py-3 bg-transparent border-b border-slate-200 focus:border-[#091B46] text-[14.5px] text-[#091B46] placeholder:text-[#1E293B]/75 focus:outline-none transition-colors"
+                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -191,7 +183,7 @@ export const ContactPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Phone number*"
-                        className="w-full py-3 bg-transparent border-b border-slate-200 focus:border-[#091B46] text-[14.5px] text-[#091B46] placeholder:text-[#1E293B]/75 focus:outline-none transition-colors"
+                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -205,7 +197,7 @@ export const ContactPage: React.FC = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Message"
-                        className="w-full py-3 bg-transparent border-b border-slate-200 focus:border-[#091B46] text-[14.5px] text-[#091B46] placeholder:text-[#1E293B]/75 focus:outline-none transition-colors resize-y"
+                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors resize-y"
                       />
                     </div>
 
@@ -218,7 +210,7 @@ export const ContactPage: React.FC = () => {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.45)] active:scale-[0.98] cursor-pointer"
+                        className="group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] active:scale-[0.98] cursor-pointer"
                       >
                         <span>Submit now</span>
                         <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -233,21 +225,21 @@ export const ContactPage: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="py-8 space-y-4"
                   >
-                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-[#E2F6E7] text-[#15803D] flex items-center justify-center">
                       <CheckCircle2 className="w-7 h-7" />
                     </div>
                     <h3 className="font-display font-semibold text-[26px] text-[#091B46]">
                       Message Received
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-slate-600 max-w-[440px]">
+                    <p className="text-[15px] leading-relaxed text-[#5C6B84] max-w-[440px]">
                       Thank you,{' '}
                       <span className="font-semibold text-[#091B46]">
                         {fullName}
                       </span>
                       . Our team will contact you shortly at{' '}
-                      <span className="font-medium text-slate-800">{email}</span>{' '}
+                      <span className="font-medium text-[#091B46]">{email}</span>{' '}
                       or{' '}
-                      <span className="font-medium text-slate-800">{phone}</span>
+                      <span className="font-medium text-[#091B46]">{phone}</span>
                       .
                     </p>
                     <button
@@ -265,7 +257,7 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Our Contact Details Section (SS2) */}
+      {/* Contact Details Section */}
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <motion.div
@@ -283,8 +275,7 @@ export const ContactPage: React.FC = () => {
             </h2>
           </motion.div>
 
-          <div className="mt-14 border-t border-slate-200/90 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/90 max-w-[1040px] mx-auto">
-            {/* Phone Number */}
+          <div className="mt-14 border-t border-[#DCE7FA] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DCE7FA] max-w-[1040px] mx-auto">
             <motion.div
               role="button"
               tabIndex={0}
@@ -296,21 +287,17 @@ export const ContactPage: React.FC = () => {
                   setActiveDetail('phone');
                 }
               }}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#091B46] ${
+              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
                 activeDetail === 'phone'
-                  ? 'bg-[#DCE7FA] ring-1 ring-inset ring-[#091B46]/30'
-                  : 'hover:bg-slate-50/70'
+                  ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
+                  : 'hover:bg-[#F2F6FE]'
               }`}
             >
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 group-hover:scale-105 ${
+                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
                   activeDetail === 'phone'
-                    ? 'bg-[#091B46] text-white shadow-[0_8px_18px_-6px_rgba(9,27,70,0.45)]'
-                    : 'bg-[#DCE7FA] text-[#091B46]'
+                    ? 'bg-[#091B46] text-white'
+                    : 'bg-[#F2F6FE] text-[#091B46]'
                 }`}
               >
                 <PhoneCall className="w-5 h-5 stroke-[1.8]" />
@@ -322,17 +309,16 @@ export const ContactPage: React.FC = () => {
                 <a
                   href="tel:+918962750260"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-block mt-1.5 text-[14.5px] text-slate-600 hover:text-[#091B46] transition-colors tabular-nums"
+                  className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors tabular-nums"
                 >
                   +918962750260
                 </a>
-                <div className="text-[12px] text-[#091B46] font-medium mt-1">
+                <div className="text-[12px] text-[#2865B0] font-medium mt-1">
                   Mon–Sat · Direct Support
                 </div>
               </div>
             </motion.div>
 
-            {/* Send us an email */}
             <motion.div
               role="button"
               tabIndex={0}
@@ -344,21 +330,17 @@ export const ContactPage: React.FC = () => {
                   setActiveDetail('email');
                 }
               }}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#091B46] ${
+              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
                 activeDetail === 'email'
-                  ? 'bg-[#DCE7FA] ring-1 ring-inset ring-[#091B46]/30'
-                  : 'hover:bg-slate-50/70'
+                  ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
+                  : 'hover:bg-[#F2F6FE]'
               }`}
             >
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 group-hover:scale-105 ${
+                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
                   activeDetail === 'email'
-                    ? 'bg-[#091B46] text-white shadow-[0_8px_18px_-6px_rgba(9,27,70,0.45)]'
-                    : 'bg-[#DCE7FA] text-[#091B46]'
+                    ? 'bg-[#091B46] text-white'
+                    : 'bg-[#F2F6FE] text-[#091B46]'
                 }`}
               >
                 <Mail className="w-5 h-5 stroke-[1.8]" />
@@ -370,17 +352,16 @@ export const ContactPage: React.FC = () => {
                 <a
                   href="mailto:info@elymento.ai"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-block mt-1.5 text-[14.5px] text-slate-600 hover:text-[#091B46] transition-colors"
+                  className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors"
                 >
                   info@elymento.ai
                 </a>
-                <div className="text-[12px] text-[#091B46] font-medium mt-1">
+                <div className="text-[12px] text-[#2865B0] font-medium mt-1">
                   Replies within 4 business hours
                 </div>
               </div>
             </motion.div>
 
-            {/* Location matching uploaded image */}
             <motion.div
               role="button"
               tabIndex={0}
@@ -392,21 +373,17 @@ export const ContactPage: React.FC = () => {
                   setActiveDetail('location');
                 }
               }}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#091B46] ${
+              className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
                 activeDetail === 'location'
-                  ? 'bg-[#DCE7FA] ring-1 ring-inset ring-[#091B46]/30'
-                  : 'hover:bg-slate-50/70'
+                  ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
+                  : 'hover:bg-[#F2F6FE]'
               }`}
             >
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 group-hover:scale-105 ${
+                className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
                   activeDetail === 'location'
-                    ? 'bg-[#091B46] text-white shadow-[0_8px_18px_-6px_rgba(9,27,70,0.45)]'
-                    : 'bg-[#DCE7FA] text-[#091B46]'
+                    ? 'bg-[#091B46] text-white'
+                    : 'bg-[#F2F6FE] text-[#091B46]'
                 }`}
               >
                 <MapPin className="w-5 h-5 stroke-[1.8]" />
@@ -418,36 +395,36 @@ export const ContactPage: React.FC = () => {
                 <div className="mt-1 text-[14.5px] font-medium text-[#091B46]">
                   Global
                 </div>
-                <div className="mt-0.5 text-[14px] text-slate-600">
+                <div className="mt-0.5 text-[14px] text-[#5C6B84]">
                   Remote &amp; On-site Services
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* Interactive Selected Contact Channel Readout */}
           <motion.div
             key={activeDetail}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="max-w-[1040px] mx-auto mt-6 rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13.5px] text-[#091B46]"
+            className="max-w-[1040px] mx-auto mt-6 rounded-2xl bg-[#DCE7FA]/55 border border-[#B9CEF4] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13.5px] text-[#091B46]"
           >
             {activeDetail === 'location' ? (
               <>
                 <span>
-                  <strong className="text-[#091B46]">Global Coverage:</strong>{' '}
-                  Remote ERP onboarding worldwide and dedicated on-site rollout workshops for enterprise distribution networks.
+                  <strong>Global Coverage:</strong> Remote ERP onboarding
+                  worldwide and dedicated on-site rollout workshops for
+                  enterprise distribution networks.
                 </span>
-                <span className="text-[12px] font-semibold text-[#091B46] whitespace-nowrap">
+                <span className="text-[12px] font-semibold text-[#2865B0] whitespace-nowrap">
                   Remote &amp; On-site Ready
                 </span>
               </>
             ) : activeDetail === 'phone' ? (
               <>
                 <span>
-                  <strong className="text-[#091B46]">Direct Line:</strong>{' '}
-                  Speak with our implementation team on{' '}
+                  <strong>Direct Line:</strong> Speak with our implementation
+                  team on{' '}
                   <span className="font-semibold tabular-nums">+918962750260</span>.
                 </span>
                 <button
@@ -461,9 +438,8 @@ export const ContactPage: React.FC = () => {
             ) : (
               <>
                 <span>
-                  <strong className="text-[#091B46]">Email Desk:</strong>{' '}
-                  Send ERP integration requirements or RFPs to{' '}
-                  <span className="font-semibold">info@elymento.ai</span>.
+                  <strong>Email Desk:</strong> Send ERP integration requirements
+                  or RFPs to <span className="font-semibold">info@elymento.ai</span>.
                 </span>
                 <a
                   href="mailto:info@elymento.ai"

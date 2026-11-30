@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Zap,
@@ -8,23 +8,44 @@ import {
   ArrowLeft,
   CheckCircle2,
   ArrowRight,
+  LogOut,
+  Building2,
+  Mail,
+  UserCheck,
+  ExternalLink,
+  Loader2,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 export type AuthMode = 'signin' | 'signup';
 
+export interface SignedInUser {
+  fullName: string;
+  companyName: string;
+  email: string;
+  signedInAt: string;
+}
+
 interface AuthPageProps {
   mode: AuthMode;
+  signedInUser: SignedInUser | null;
+  justSignedOut?: boolean;
   onChangeMode: (mode: AuthMode) => void;
+  onAuthSuccess: (user: SignedInUser, token: string) => void;
+  onSignOut: () => void;
   onBackHome: () => void;
   onGoContact: () => void;
 }
 
-type AuthStep = 'form' | 'otp' | 'success';
+type AuthStep = 'form' | 'otp';
 
 export const AuthPage: React.FC<AuthPageProps> = ({
   mode,
+  signedInUser,
+  justSignedOut = false,
   onChangeMode,
+  onAuthSuccess,
+  onSignOut,
   onBackHome,
   onGoContact,
 }) => {
@@ -35,8 +56,21 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   const [otpCode, setOtpCode] = useState('');
   const [formError, setFormError] = useState('');
   const [resendMessage, setResendMessage] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [deliveryType, setDeliveryType] = useState<'email' | 'test-inbox' | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const isSignUp = mode === 'signup';
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setInterval(() => {
+      setResendCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [resendCooldown]);
 
   const switchMode = (nextMode: AuthMode) => {
     onChangeMode(nextMode);
@@ -44,10 +78,56 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     setFormError('');
     setOtpCode('');
     setResendMessage(false);
+    setDeliveryType(null);
+    setPreviewUrl(null);
   };
 
-  const handleSendCode = (e: React.FormEvent) => {
+  const requestOtpFromServer = async (): Promise<boolean> => {
+    const res = await fetch('/api/auth/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email.trim(),
+        mode,
+        fullName: fullName.trim(),
+        companyName: companyName.trim(),
+      }),
+    });
+
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      error?: string;
+      delivery?: 'email' | 'test-inbox';
+      previewUrl?: string;
+      cooldownSeconds?: number;
+      retryAfterSeconds?: number;
+    };
+
+    if (!res.ok) {
+      if (typeof data.retryAfterSeconds === 'number') {
+        setResendCooldown(data.retryAfterSeconds);
+      }
+      setFormError(
+        data.error || 'Could not send verification email. Please try again.'
+      );
+      return false;
+    }
+
+    setDeliveryType(data.delivery || 'email');
+    const safeUrl =
+      typeof data.previewUrl === 'string' &&
+      data.previewUrl.startsWith('https://ethereal.email/message/')
+        ? data.previewUrl
+        : null;
+    setPreviewUrl(safeUrl);
+    setResendCooldown(data.cooldownSeconds || 30);
+    return true;
+  };
+
+  const handleSendCode = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     if (isSignUp) {
       if (!fullName.trim()) {
         setFormError('Please enter your full name.');
@@ -62,35 +142,93 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       setFormError('Please enter a valid work email address.');
       return;
     }
+
     setFormError('');
     setResendMessage(false);
-    setStep('otp');
+    setIsSubmitting(true);
+    try {
+      const sent = await requestOtpFromServer();
+      if (sent) {
+        setOtpCode('');
+        setStep('otp');
+      }
+    } catch {
+      setFormError('Network error while sending verification email.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleVerifyOtp = (e: React.FormEvent) => {
+  const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = otpCode.replace(/\s+/g, '');
-    if (cleaned.length < 4) {
-      setFormError('Please enter the verification code sent to your email.');
+    if (isSubmitting) return;
+
+    const cleaned = otpCode.replace(/\D/g, '');
+    if (cleaned.length !== 6) {
+      setFormError('Please enter the 6-digit verification code sent to your email.');
       return;
     }
+
     setFormError('');
-    setStep('success');
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          otp: cleaned,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        token?: string;
+        user?: SignedInUser;
+        error?: string;
+      };
+
+      if (!res.ok || !data.user || !data.token) {
+        setFormError(data.error || 'Verification failed. Please check the code.');
+        return;
+      }
+
+      onAuthSuccess(data.user, data.token);
+      setStep('form');
+      setOtpCode('');
+      setDeliveryType(null);
+      setPreviewUrl(null);
+    } catch {
+      setFormError('Network error while verifying code. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleResend = () => {
-    setResendMessage(true);
+  const handleResend = async () => {
+    if (isResending || resendCooldown > 0) return;
     setFormError('');
+    setResendMessage(false);
+    setIsResending(true);
+    try {
+      const sent = await requestOtpFromServer();
+      if (sent) {
+        setResendMessage(true);
+      }
+    } catch {
+      setFormError('Network error while resending verification email.');
+    } finally {
+      setIsResending(false);
+    }
   };
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
-      {/* Left Split Pane: Deep Midnight Ocean Branding & Feature Overview */}
+      {/* Left Split Pane: Deep Midnight Ocean Branding */}
       <div
         className="relative overflow-hidden flex flex-col justify-between px-7 sm:px-12 py-8 sm:py-10 text-white"
         style={{
           background:
-            'radial-gradient(circle at 80% 35%, rgba(40, 101, 176, 0.36) 0%, rgba(18, 52, 106, 0.96) 50%, #091B46 100%)',
+            'radial-gradient(circle at 82% 28%, rgba(40, 101, 176, 0.45) 0%, rgba(18, 52, 106, 0.85) 38%, #091B46 88%)',
         }}
       >
         {/* Top Brand Row */}
@@ -98,11 +236,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCE7FA] rounded-lg"
+            className="text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AEC7F3] rounded-lg"
           >
             <BrandLogo size="sm" variant="inverted" />
           </button>
-          <span className="hidden sm:inline-block text-[12.5px] font-medium text-slate-300/80 tracking-wide">
+          <span className="hidden sm:inline-block text-[12.5px] font-medium text-[#DCE7FA]/80 tracking-wide">
             Smarter Insights. Bigger Impact.
           </span>
         </div>
@@ -111,10 +249,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         <div className="relative z-10 my-10 lg:my-auto max-w-[440px]">
           <h1 className="font-display text-[36px] sm:text-[44px] leading-[1.08] tracking-[-0.02em] font-semibold">
             <span className="block text-white">Track. Decide.</span>
-            <span className="block text-[#6896D8]">Make It Happen.</span>
+            <span className="block text-[#8FB3EA]">Make It Happen.</span>
           </h1>
 
-          <p className="text-[15px] leading-[1.65] text-slate-300/90 mt-4">
+          <p className="text-[15px] leading-[1.65] text-[#DCE7FA]/85 mt-4">
             Unify your ERP ledgers, field sales activity, and distributor network
             into one workspace. Build clarity, protect margins, and scale growth
             — all in one place.
@@ -122,42 +260,42 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
           <div className="mt-8 space-y-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#12346A]/80 border border-[#2865B0]/60 text-[#DCE7FA] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#12346A] border border-[#2865B0]/70 text-[#DCE7FA] flex items-center justify-center shrink-0">
                 <Zap className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-[14.5px] font-semibold text-white">
                   Easy to Launch
                 </div>
-                <div className="text-[13px] text-slate-300/80">
+                <div className="text-[13px] text-[#DCE7FA]/75">
                   Connect Tally, Busy, SAP, or Zoho in minutes
                 </div>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#12346A]/80 border border-[#2865B0]/60 text-[#DCE7FA] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#12346A] border border-[#2865B0]/70 text-[#DCE7FA] flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-[14.5px] font-semibold text-white">
                   Connected Execution
                 </div>
-                <div className="text-[13px] text-slate-300/80">
+                <div className="text-[13px] text-[#DCE7FA]/75">
                   Keep leaders, sales reps, and dealers aligned live
                 </div>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#12346A]/80 border border-[#2865B0]/60 text-[#DCE7FA] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#12346A] border border-[#2865B0]/70 text-[#DCE7FA] flex items-center justify-center shrink-0">
                 <BarChart3 className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-[14.5px] font-semibold text-white">
                   Real Results
                 </div>
-                <div className="text-[13px] text-slate-300/80">
+                <div className="text-[13px] text-[#DCE7FA]/75">
                   Track profitability, inventory aging, and growth
                 </div>
               </div>
@@ -165,19 +303,19 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </div>
         </div>
 
-        {/* Bottom Centered Preview Card Illustration */}
+        {/* Bottom Preview Card Illustration */}
         <div className="relative z-10 flex justify-center pt-2">
           <div className="relative flex items-center justify-center">
             <div
               aria-hidden="true"
-              className="w-[180px] h-[180px] rounded-full border border-dashed border-[#2865B0]/45 flex items-center justify-center"
+              className="w-[180px] h-[180px] rounded-full border border-dashed border-[#8FB3EA]/35 flex items-center justify-center"
             />
 
-            <div className="absolute w-[112px] h-[164px] rounded-[22px] bg-gradient-to-b from-[#12346A] to-[#091B46] p-2 shadow-[0_24px_50px_-10px_rgba(0,0,0,0.65)] border border-[#2865B0]/55">
+            <div className="absolute w-[112px] h-[164px] rounded-[22px] bg-gradient-to-b from-[#12346A] to-[#091B46] p-2 shadow-[0_24px_50px_-10px_rgba(0,0,0,0.65)] border border-[#2865B0]/65">
               <div className="w-full h-full rounded-[15px] bg-white p-2.5 flex flex-col justify-between text-[#091B46]">
                 <div className="flex items-center justify-between">
                   <span className="w-6 h-1.5 rounded-full bg-[#091B46]/20" />
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
                 </div>
 
                 <div className="grid grid-cols-4 items-end gap-1.5 h-14 px-1">
@@ -198,19 +336,19 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               </div>
             </div>
 
-            <div className="absolute -right-8 bottom-4 w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2865B0] to-[#12346A] border border-[#6896D8]/40 shadow-xl flex items-center justify-center text-white">
+            <div className="absolute -right-8 bottom-4 w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2865B0] to-[#12346A] border border-[#AEC7F3]/40 shadow-xl flex items-center justify-center text-white">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Right Split Pane: Clean White Sign In / Sign Up Form */}
+      {/* Right Split Pane: Ice-Blue & Crisp White Sign In / Sign Up Form */}
       <div
         className="relative flex flex-col justify-between px-6 sm:px-12 py-8 sm:py-10"
         style={{
           background:
-            'radial-gradient(circle at 90% 10%, rgba(220, 231, 250, 0.85) 0%, #FFFFFF 48%)',
+            'radial-gradient(circle at 90% 10%, rgba(220, 231, 250, 0.9) 0%, #FFFFFF 48%)',
         }}
       >
         {/* Top Utility Row */}
@@ -218,30 +356,127 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#091B46] hover:text-[#091B46] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#091B46] hover:text-[#2865B0] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </button>
 
           <div className="flex items-center gap-3 text-[13px]">
-            <span className="hidden sm:inline text-slate-500">
-              {isSignUp ? 'Already registered?' : "Don't have an account?"}
-            </span>
-            <button
-              type="button"
-              onClick={onGoContact}
-              className="font-semibold text-[#091B46] hover:underline cursor-pointer"
-            >
-              Contact Support
-            </button>
+            {signedInUser ? (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#091B46] hover:text-[#2865B0] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign out</span>
+              </button>
+            ) : (
+              <>
+                <span className="hidden sm:inline text-[#4E5E7A]">
+                  {isSignUp ? 'Already registered?' : "Don't have an account?"}
+                </span>
+                <button
+                  type="button"
+                  onClick={onGoContact}
+                  className="font-semibold text-[#2865B0] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Contact Support
+                </button>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Centered Form Card */}
+        {/* Centered Form Card / After-Sign-In Account Page */}
         <div className="w-full max-w-[400px] mx-auto my-12">
           <AnimatePresence mode="wait">
-            {step === 'form' && (
+            {signedInUser ? (
+              <motion.div
+                key="auth-signed-in"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-6"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center mb-4">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <h2 className="font-display text-[30px] font-semibold text-[#091B46] leading-tight">
+                    Signed In Successfully
+                  </h2>
+                  <p className="text-[14.5px] text-[#5C6B84] mt-1.5 leading-relaxed">
+                    Welcome,{' '}
+                    <span className="font-semibold text-[#091B46]">
+                      {signedInUser.fullName}
+                    </span>
+                    . Your Elymento Insights session is active.
+                  </p>
+                </div>
+
+                {/* Account Summary Details */}
+                <div className="rounded-xl border border-[#C2D4F6] bg-[#F2F6FE] divide-y divide-[#DCE7FA]">
+                  <div className="px-4 py-3 flex items-center gap-3">
+                    <UserCheck className="w-4 h-4 text-[#2865B0] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[11.5px] text-[#5C6B84]">
+                        Account Holder
+                      </div>
+                      <div className="text-[14px] font-semibold text-[#091B46] truncate">
+                        {signedInUser.fullName}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-4 py-3 flex items-center gap-3">
+                    <Building2 className="w-4 h-4 text-[#2865B0] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[11.5px] text-[#5C6B84]">Workspace</div>
+                      <div className="text-[14px] font-semibold text-[#091B46] truncate">
+                        {signedInUser.companyName}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-4 py-3 flex items-center gap-3">
+                    <Mail className="w-4 h-4 text-[#2865B0] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[11.5px] text-[#5C6B84]">
+                        Verified Email
+                      </div>
+                      <div className="text-[14px] font-medium text-[#091B46] truncate">
+                        {signedInUser.email}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={onBackHome}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Go to Home</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onSignOut}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Sign out</span>
+                  </button>
+                </div>
+
+                <p className="text-center text-[12.5px] text-[#5C6B84]">
+                  Signed in on {signedInUser.signedInAt}
+                </p>
+              </motion.div>
+            ) : step === 'form' ? (
               <motion.div
                 key={`auth-form-${mode}`}
                 initial={{ opacity: 0, y: 8 }}
@@ -249,10 +484,42 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
               >
+                {justSignedOut && (
+                  <div className="mb-4 rounded-lg border border-[#AEC7F3] bg-[#DCE7FA] px-3.5 py-2.5 text-[13px] font-medium text-[#091B46]">
+                    You have signed out safely. Sign in or create a new account below.
+                  </div>
+                )}
+
+                {/* Segmented Mode Switcher: Sign up / Sign in */}
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#DCE7FA] border border-[#C2D4F6] mb-6">
+                  <button
+                    type="button"
+                    onClick={() => switchMode('signup')}
+                    className={`py-2 text-[13.5px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      isSignUp
+                        ? 'bg-[#091B46] text-white shadow-xs'
+                        : 'text-[#24395E] hover:text-[#091B46]'
+                    }`}
+                  >
+                    Sign up
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchMode('signin')}
+                    className={`py-2 text-[13.5px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      !isSignUp
+                        ? 'bg-[#091B46] text-white shadow-xs'
+                        : 'text-[#24395E] hover:text-[#091B46]'
+                    }`}
+                  >
+                    Sign in
+                  </button>
+                </div>
+
                 <h2 className="font-display text-[32px] font-semibold text-[#091B46] leading-tight">
                   {isSignUp ? 'Sign up' : 'Sign in'}
                 </h2>
-                <p className="text-[14.5px] text-[#091B46] mt-1.5">
+                <p className="text-[14.5px] text-[#5C6B84] mt-1.5">
                   {isSignUp
                     ? 'Create your workspace and we’ll send you a verification code.'
                     : "Enter your email and we'll send you a one-time code."}
@@ -261,7 +528,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <form
                   onSubmit={handleSendCode}
                   noValidate
-                  className="mt-7 space-y-4"
+                  className="mt-6 space-y-4"
                 >
                   {isSignUp && (
                     <>
@@ -278,7 +545,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Aarav Mehta"
-                          className="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-[14.5px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#091B46] focus:ring-2 focus:ring-[#091B46]/15 transition-all"
+                          className="w-full px-4 py-2.5 rounded-lg border border-[#C2D4F6] bg-white text-[14.5px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0] focus:ring-2 focus:ring-[#2865B0]/15 transition-all"
                         />
                       </div>
 
@@ -295,7 +562,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
                           placeholder="Apex Distribution Pvt. Ltd."
-                          className="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-[14.5px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#091B46] focus:ring-2 focus:ring-[#091B46]/15 transition-all"
+                          className="w-full px-4 py-2.5 rounded-lg border border-[#C2D4F6] bg-white text-[14.5px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0] focus:ring-2 focus:ring-[#2865B0]/15 transition-all"
                         />
                       </div>
                     </>
@@ -314,7 +581,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-[14.5px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#091B46] focus:ring-2 focus:ring-[#091B46]/15 transition-all"
+                      className="w-full px-4 py-2.5 rounded-lg border border-[#C2D4F6] bg-white text-[14.5px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0] focus:ring-2 focus:ring-[#2865B0]/15 transition-all"
                     />
                   </div>
 
@@ -326,20 +593,28 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] active:scale-[0.99] cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] active:scale-[0.99] cursor-pointer"
                   >
-                    {isSignUp ? 'Create account' : 'Send code'}
+                    {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                    <span>
+                      {isSubmitting
+                        ? 'Sending code...'
+                        : isSignUp
+                          ? 'Create account'
+                          : 'Send code'}
+                    </span>
                   </button>
                 </form>
 
-                <div className="mt-5 text-center text-[13.5px] text-[#091B46]">
+                <div className="mt-5 text-center text-[13.5px] text-[#24395E]">
                   {isSignUp ? (
                     <>
                       Already have an account?{' '}
                       <button
                         type="button"
                         onClick={() => switchMode('signin')}
-                        className="font-semibold underline underline-offset-2 hover:text-[#091B46] cursor-pointer"
+                        className="font-semibold text-[#2865B0] underline underline-offset-2 cursor-pointer"
                       >
                         Sign in
                       </button>
@@ -350,7 +625,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       <button
                         type="button"
                         onClick={() => switchMode('signup')}
-                        className="font-semibold underline underline-offset-2 hover:text-[#091B46] cursor-pointer"
+                        className="font-semibold text-[#2865B0] underline underline-offset-2 cursor-pointer"
                       >
                         Create one
                       </button>
@@ -358,9 +633,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   )}
                 </div>
               </motion.div>
-            )}
-
-            {step === 'otp' && (
+            ) : (
               <motion.div
                 key="auth-otp"
                 initial={{ opacity: 0, y: 8 }}
@@ -371,15 +644,42 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <h2 className="font-display text-[30px] font-semibold text-[#091B46] leading-tight">
                   Check your email
                 </h2>
-                <p className="text-[14.5px] text-[#091B46] mt-1.5">
-                  We sent a one-time verification code to{' '}
-                  <strong className="font-semibold text-[#091B46]">{email}</strong>.
+                <p className="text-[14.5px] text-[#5C6B84] mt-1.5">
+                  We sent a 6-digit one-time verification code to{' '}
+                  <strong className="font-semibold text-[#091B46]">
+                    {email}
+                  </strong>
+                  . It expires in 5 minutes.
                 </p>
+
+                {deliveryType === 'test-inbox' && (
+                  <div className="mt-4 rounded-xl border border-[#AEC7F3] bg-[#F2F6FE] px-3.5 py-3 text-[12.5px] text-[#12346A] space-y-1.5">
+                    <div className="font-semibold text-[#091B46]">
+                      Preview Mailbox Active (SMTP not configured yet)
+                    </div>
+                    <p className="text-[#4E5E7A] leading-snug">
+                      Add <code className="font-mono text-[#091B46]">SMTP_USER</code> and{' '}
+                      <code className="font-mono text-[#091B46]">SMTP_PASS</code> (or{' '}
+                      <code className="font-mono text-[#091B46]">RESEND_API_KEY</code>) in Secrets to deliver directly to real inboxes.
+                    </p>
+                    {previewUrl && (
+                      <a
+                        href={previewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#2865B0] hover:underline"
+                      >
+                        <span>Open sent email to read OTP</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                )}
 
                 <form
                   onSubmit={handleVerifyOtp}
                   noValidate
-                  className="mt-7 space-y-4"
+                  className="mt-6 space-y-4"
                 >
                   <div>
                     <label
@@ -392,11 +692,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       id="auth-otp-input"
                       type="text"
                       inputMode="numeric"
+                      autoComplete="one-time-code"
                       maxLength={6}
                       value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value)}
+                      onChange={(e) =>
+                        setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                      }
                       placeholder="Enter 6-digit code"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-[15px] tracking-[0.22em] text-[#091B46] placeholder:tracking-normal placeholder:text-slate-400 focus:outline-none focus:border-[#091B46] focus:ring-2 focus:ring-[#091B46]/15 transition-all"
+                      className="w-full px-4 py-2.5 rounded-lg border border-[#C2D4F6] bg-white text-[15px] tracking-[0.22em] text-[#091B46] placeholder:tracking-normal placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0] focus:ring-2 focus:ring-[#2865B0]/15 transition-all"
                     />
                   </div>
 
@@ -414,9 +717,17 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] cursor-pointer"
                   >
-                    {isSignUp ? 'Verify & Create account' : 'Verify & Sign in'}
+                    {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                    <span>
+                      {isSubmitting
+                        ? 'Verifying...'
+                        : isSignUp
+                          ? 'Verify & Create account'
+                          : 'Verify & Sign in'}
+                    </span>
                   </button>
                 </form>
 
@@ -427,6 +738,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       setStep('form');
                       setOtpCode('');
                       setFormError('');
+                      setResendMessage(false);
                     }}
                     className="hover:underline cursor-pointer"
                   >
@@ -434,43 +746,17 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   </button>
                   <button
                     type="button"
+                    disabled={isResending || resendCooldown > 0}
                     onClick={handleResend}
-                    className="font-semibold hover:underline cursor-pointer"
+                    className="font-semibold text-[#2865B0] hover:underline disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed cursor-pointer"
                   >
-                    Resend code
+                    {isResending
+                      ? 'Sending...'
+                      : resendCooldown > 0
+                        ? `Resend in ${resendCooldown}s`
+                        : 'Resend code'}
                   </button>
                 </div>
-              </motion.div>
-            )}
-
-            {step === 'success' && (
-              <motion.div
-                key="auth-success"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.2 }}
-                className="text-center py-4"
-              >
-                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <h2 className="font-display text-[28px] font-semibold text-[#091B46] mt-4">
-                  {isSignUp ? 'Account Created' : 'Signed In Successfully'}
-                </h2>
-                <p className="text-[14.5px] text-slate-600 mt-2 leading-relaxed">
-                  {isSignUp
-                    ? `Welcome${fullName ? `, ${fullName}` : ''}! Your Elymento Insights workspace request for ${email} is verified.`
-                    : `Welcome back! You are verified under ${email}.`}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={onBackHome}
-                  className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-colors cursor-pointer"
-                >
-                  <span>Go to Home</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
               </motion.div>
             )}
           </AnimatePresence>

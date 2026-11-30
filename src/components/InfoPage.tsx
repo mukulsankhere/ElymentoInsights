@@ -91,8 +91,6 @@ export const InfoPage: React.FC<InfoPageProps> = ({
 
   return (
     <div className="bg-white min-h-[70vh]">
-
-      {/* Main Content Area */}
       <div className="max-w-[1000px] mx-auto px-5 sm:px-8 py-10 lg:py-12">
         <AnimatePresence mode="wait">
           <motion.div
@@ -105,13 +103,13 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'About Us' && (
               <div className="space-y-10">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     ABOUT ELYMENTO INSIGHTS
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
                     Building the Control Layer for Modern Distribution
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-slate-600 mt-4 max-w-[740px]">
+                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[740px]">
                     Elymento Insights connects ERP ledgers, field sales
                     activity, internal approvals, and distributor networks into
                     one operational workspace—helping leaders act on clear
@@ -139,24 +137,24 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ].map((item) => (
                     <div
                       key={item.value}
-                      className="rounded-2xl border border-slate-200/85 p-6 bg-[#F2F6FE]"
+                      className="rounded-2xl border border-[#DCE7FA] p-6 bg-[#F2F6FE]"
                     >
                       <div className="font-display font-semibold text-[26px] text-[#091B46] tabular-nums">
                         {item.value}
                       </div>
-                      <p className="text-[13.5px] text-slate-600 mt-2 leading-relaxed">
+                      <p className="text-[13.5px] text-[#5C6B84] mt-2 leading-relaxed">
                         {item.label}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <div className="rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="rounded-2xl bg-[#DCE7FA]/65 border border-[#AEC7F3] p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div>
                     <h2 className="font-display font-semibold text-[22px] text-[#091B46]">
                       Want to see how Elymento fits your network?
                     </h2>
-                    <p className="text-[14px] text-slate-600 mt-1">
+                    <p className="text-[14px] text-[#4E5E7A] mt-1">
                       Talk directly with our implementation specialists.
                     </p>
                   </div>
@@ -177,20 +175,20 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === "We're Hiring" && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     CAREERS AT ELYMENTO
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
                     Join the Team Engineering Distribution Clarity
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-slate-600 mt-4 max-w-[720px]">
+                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[720px]">
                     We are a focused product and engineering team solving real
                     operational bottlenecks for high-volume distribution
                     enterprises.
                   </p>
                 </div>
 
-                <div className="divide-y divide-slate-200 border-y border-slate-200">
+                <div className="divide-y divide-[#DCE7FA] border-y border-[#DCE7FA]">
                   {OPEN_ROLES.map((role) => {
                     const isApplied = appliedRoleIds.includes(role.id);
                     return (
@@ -199,14 +197,14 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                         className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       >
                         <div className="flex items-start gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
+                          <div className="w-10 h-10 rounded-xl bg-[#F2F6FE] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
                             <Briefcase className="w-4 h-4" />
                           </div>
                           <div>
                             <h2 className="font-display font-semibold text-[20px] text-[#091B46]">
                               {role.title}
                             </h2>
-                            <div className="text-[13.5px] text-slate-500 mt-0.5">
+                            <div className="text-[13.5px] text-[#5C6B84] mt-0.5">
                               {role.team} · {role.location}
                             </div>
                           </div>
@@ -239,13 +237,13 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Our Story' && (
               <div className="space-y-9">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     OUR STORY
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
                     From Fragmented Spreadsheets to Real-Time Business Control
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-slate-600 mt-4 max-w-[740px]">
+                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[740px]">
                     Elymento Insights began inside busy distributor warehouses
                     where business owners had accounting data in Tally or SAP,
                     field updates in WhatsApp chats, and targets buried in
@@ -273,7 +271,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ].map((step) => (
                     <div
                       key={step.year}
-                      className="rounded-2xl border border-slate-200/85 p-6 bg-white"
+                      className="rounded-2xl border border-[#DCE7FA] p-6 bg-[#F2F6FE]"
                     >
                       <div className="text-[12px] font-semibold uppercase tracking-wider text-[#2865B0]">
                         {step.year}
@@ -281,7 +279,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                       <h2 className="font-display font-semibold text-[21px] text-[#091B46] mt-2">
                         {step.title}
                       </h2>
-                      <p className="text-[14px] text-slate-600 mt-2.5 leading-relaxed">
+                      <p className="text-[14px] text-[#5C6B84] mt-2.5 leading-relaxed">
                         {step.copy}
                       </p>
                     </div>
@@ -293,13 +291,13 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Security Statement' && (
               <div className="space-y-9">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
-                    SECURITY & TRUST
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
+                    SECURITY &amp; TRUST
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
-                    Enterprise-Grade Security for Your Financial & Channel Data
+                    Enterprise-Grade Security for Your Financial &amp; Channel Data
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-slate-600 mt-4 max-w-[740px]">
+                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[740px]">
                     Distribution intelligence relies on sensitive ledger,
                     pricing, and dealer receivable records. Every layer of
                     Elymento Insights is engineered for strict confidentiality
@@ -328,16 +326,16 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ].map((sec) => (
                     <div
                       key={sec.title}
-                      className="rounded-2xl border border-slate-200/85 p-6 flex items-start gap-4"
+                      className="rounded-2xl border border-[#DCE7FA] p-6 flex items-start gap-4"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#F2F6FE] text-[#091B46] flex items-center justify-center shrink-0">
                         <ShieldCheck className="w-5 h-5" />
                       </div>
                       <div>
                         <h2 className="font-display font-semibold text-[19px] text-[#091B46]">
                           {sec.title}
                         </h2>
-                        <p className="text-[14px] text-slate-600 mt-1.5 leading-relaxed">
+                        <p className="text-[14px] text-[#5C6B84] mt-1.5 leading-relaxed">
                           {sec.copy}
                         </p>
                       </div>
@@ -350,7 +348,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'ToS' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     LEGAL · EFFECTIVE 2026
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46] mt-2">
@@ -358,10 +356,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   </h1>
                 </div>
 
-                <div className="space-y-6 text-[15px] leading-[1.7] text-slate-600">
+                <div className="space-y-6 text-[15px] leading-[1.7] text-[#4E5E7A]">
                   <div>
                     <h2 className="font-display font-semibold text-[21px] text-[#091B46] mb-1.5">
-                      01. Platform Access & Subscription
+                      01. Platform Access &amp; Subscription
                     </h2>
                     <p>
                       Elymento Insights grants subscribing organizations a
@@ -383,7 +381,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   </div>
                   <div>
                     <h2 className="font-display font-semibold text-[21px] text-[#091B46] mb-1.5">
-                      03. Service Reliability & Support
+                      03. Service Reliability &amp; Support
                     </h2>
                     <p>
                       Scheduled ERP connector health checks, automated retries,
@@ -398,7 +396,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Privacy Policy' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     PRIVACY · UPDATED 2026
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46] mt-2">
@@ -406,7 +404,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   </h1>
                 </div>
 
-                <div className="space-y-6 text-[15px] leading-[1.7] text-slate-600">
+                <div className="space-y-6 text-[15px] leading-[1.7] text-[#4E5E7A]">
                   <div>
                     <h2 className="font-display font-semibold text-[21px] text-[#091B46] mb-1.5">
                       01. Information We Process
@@ -430,14 +428,14 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   </div>
                   <div>
                     <h2 className="font-display font-semibold text-[21px] text-[#091B46] mb-1.5">
-                      03. Access & Deletion Requests
+                      03. Access &amp; Deletion Requests
                     </h2>
                     <p>
                       Authorized account administrators can request data
                       exports, correction, or deletion by emailing{' '}
                       <a
                         href="mailto:info@elymento.ai"
-                        className="text-[#091B46] font-medium underline"
+                        className="text-[#2865B0] font-medium underline"
                       >
                         info@elymento.ai
                       </a>
@@ -451,11 +449,11 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Blogs' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     DISTRIBUTION PLAYBOOKS
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
-                    Insights & Field Notes
+                    Insights &amp; Field Notes
                   </h1>
                 </div>
 
@@ -465,20 +463,20 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                     return (
                       <div
                         key={post.id}
-                        className="rounded-2xl border border-slate-200/85 p-6 bg-white"
+                        className="rounded-2xl border border-[#DCE7FA] p-6 bg-white"
                       >
-                        <div className="text-[12px] text-slate-500">
+                        <div className="text-[12px] text-[#2865B0] font-medium">
                           {post.category} · {post.readTime}
                         </div>
                         <h2 className="font-display font-semibold text-[23px] text-[#091B46] mt-1.5">
                           {post.title}
                         </h2>
-                        <p className="text-[14.5px] text-slate-600 mt-2 leading-relaxed">
+                        <p className="text-[14.5px] text-[#5C6B84] mt-2 leading-relaxed">
                           {post.summary}
                         </p>
 
                         {isOpen && (
-                          <p className="text-[14.5px] text-[#091B46] mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+                          <p className="text-[14.5px] text-[#091B46] mt-3 pt-3 border-t border-[#EBF1FD] leading-relaxed">
                             {post.body}
                           </p>
                         )}
@@ -488,7 +486,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                           onClick={() =>
                             setExpandedBlogId(isOpen ? null : post.id)
                           }
-                          className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#091B46] hover:underline cursor-pointer"
+                          className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer"
                         >
                           <BookOpen className="w-4 h-4" />
                           <span>
@@ -505,13 +503,13 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Newsletter' && (
               <div className="space-y-9">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2865B0]">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
                     MONTHLY DISPATCH
                   </span>
                   <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
                     The Elymento Distribution Brief
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-slate-600 mt-4 max-w-[700px]">
+                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[700px]">
                     One concise briefing each month covering dealer retention
                     benchmarks, credit automation workflows, and ERP reporting
                     templates.
@@ -547,8 +545,8 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                         onClick={() => setSelectedIssueId(item.issue)}
                         className={`text-left rounded-2xl border p-5 transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#091B46] bg-[#DCE7FA] shadow-sm'
-                            : 'border-slate-200/85 bg-white hover:border-slate-300'
+                            ? 'border-[#2865B0] bg-[#EBF1FD] shadow-sm'
+                            : 'border-[#DCE7FA] bg-white hover:border-[#AEC7F3]'
                         }`}
                       >
                         <div className="text-[12px] font-semibold text-[#2865B0]">
@@ -558,7 +556,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                           {item.title}
                         </h2>
                         {isSelected && (
-                          <p className="text-[13px] text-slate-600 mt-2.5 leading-relaxed">
+                          <p className="text-[13px] text-[#24395E] mt-2.5 leading-relaxed">
                             {item.excerpt}
                           </p>
                         )}
