@@ -51,15 +51,15 @@ export const PricingPage: React.FC<PricingPageProps> = ({
   return (
     <div className="bg-white">
       {/* Page Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#DCE7FA] via-[#EBF1FD] to-white pt-10 pb-4 lg:pt-12">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#DCE7FA] via-[#EBF1FD] to-white pt-8 pb-4 lg:pt-12">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[760px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               Start With Daily Sync or Scale to Real-Time Intelligence
             </h1>
             <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
@@ -74,30 +74,30 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
       {/* Plan Comparison Matrix */}
       <section className="py-12 lg:py-16 bg-[#F2F6FE] border-y border-[#DCE7FA]">
-        <div className="max-w-[1040px] mx-auto px-5 sm:px-8">
-          <h2 className="font-display font-semibold text-[28px] sm:text-[34px] text-[#091B46] text-center mb-8">
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display font-semibold text-[26px] sm:text-[34px] text-[#091B46] text-center mb-6 sm:mb-8">
             Compare Plans at a Glance
           </h2>
 
           <div className="rounded-2xl bg-white border border-[#DCE7FA] overflow-x-auto shadow-[0_12px_32px_-16px_rgba(9,27,70,0.12)]">
-            <table className="w-full text-left border-collapse min-w-[560px]">
+            <table className="w-full text-left border-collapse min-w-[480px] sm:min-w-[560px]">
               <thead>
                 <tr className="border-b border-[#DCE7FA] bg-[#F8FAFE]">
-                  <th className="py-4 px-5 text-[13px] font-semibold text-[#091B46]">Capability</th>
-                  <th className="py-4 px-4 text-[13px] font-semibold text-[#091B46] text-center">Starter</th>
-                  <th className="py-4 px-4 text-[13px] font-semibold text-[#2865B0] text-center">Professional</th>
-                  <th className="py-4 px-4 text-[13px] font-semibold text-[#091B46] text-center">Enterprise</th>
+                  <th className="py-3.5 px-4 sm:py-4 sm:px-5 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46]">Capability</th>
+                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46] text-center">Starter</th>
+                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#2865B0] text-center">Professional</th>
+                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46] text-center">Enterprise</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EBF1FD]">
                 {PLAN_COMPARISON_ROWS.map((row) => (
                   <tr key={row.feature}>
-                    <td className="py-3.5 px-5 text-[13.5px] font-medium text-[#24395E]">
+                    <td className="py-3 px-4 sm:py-3.5 sm:px-5 text-[13px] sm:text-[13.5px] font-medium text-[#24395E]">
                       {row.feature}
                     </td>
-                    <td className="py-3.5 px-4 text-center">{renderCell(row.starter)}</td>
-                    <td className="py-3.5 px-4 text-center bg-[#F2F6FE]/50">{renderCell(row.pro)}</td>
-                    <td className="py-3.5 px-4 text-center">{renderCell(row.enterprise)}</td>
+                    <td className="py-3 px-3 sm:py-3.5 sm:px-4 text-center">{renderCell(row.starter)}</td>
+                    <td className="py-3 px-3 sm:py-3.5 sm:px-4 text-center bg-[#F2F6FE]/50">{renderCell(row.pro)}</td>
+                    <td className="py-3 px-3 sm:py-3.5 sm:px-4 text-center">{renderCell(row.enterprise)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -108,9 +108,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
       {/* Pricing FAQs */}
       <section className="py-12 lg:py-16 bg-white">
-        <div className="max-w-[820px] mx-auto px-5 sm:px-8">
-          <div className="text-center mb-8">
-            <h2 className="font-display font-semibold text-[28px] sm:text-[32px] text-[#091B46]">
+        <div className="max-w-[820px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-6 sm:mb-8">
+            <h2 className="font-display font-semibold text-[26px] sm:text-[32px] text-[#091B46]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -124,7 +124,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 font-display font-semibold text-[18px] text-[#091B46] cursor-pointer"
+                    className="w-full text-left flex items-center justify-between gap-4 font-display font-semibold text-[16px] sm:text-[18px] text-[#091B46] cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown

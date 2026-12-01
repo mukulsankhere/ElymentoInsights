@@ -108,7 +108,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
             </div>
 
             {/* Search & Category Controls */}
-            <div className="px-6 py-3.5 bg-[#F8FAFF] border-b border-[#E5EEFD] space-y-3">
+            <div className="px-4 sm:px-6 py-3 sm:py-3.5 bg-[#F8FAFF] border-b border-[#E5EEFD] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="relative flex-1">
                   <Search
@@ -153,7 +153,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
             </div>
 
             {/* ERP Directory Grid */}
-            <div className="p-6 overflow-y-auto flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1">
               {filteredErps.length === 0 ? (
                 <div className="py-10 text-center space-y-2">
                   <p className="text-[15px] font-semibold text-[#091B46]">
@@ -218,11 +218,11 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 bg-[#F8FAFF] border-t border-[#E5EEFD] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#F8FAFF] border-t border-[#E5EEFD] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p className="text-[12.5px] text-[#4C5E7D]">
                 Multi-company Tally &amp; mixed branch ERP consolidation supported out of the box.
               </p>
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                 {!isSignedIn && (
                   <button
                     type="button"

@@ -37,15 +37,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   return (
     <div className="bg-white">
       {/* Page Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#DCE7FA] via-[#EBF1FD] to-white pt-10 pb-12 lg:pt-14 lg:pb-16">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#DCE7FA] via-[#EBF1FD] to-white pt-8 pb-10 lg:pt-14 lg:pb-16">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[780px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[28px] sm:text-[40px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               Built to Turn Raw ERP Ledgers Into Daily Control
             </h1>
             <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
@@ -81,15 +81,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       <AboutSection onOpenDemo={onOpenDemo} onViewPricing={onGoPricing} />
 
       {/* Operating Principles */}
-      <section className="py-14 lg:py-16 bg-white">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+      <section className="py-12 lg:py-16 bg-white">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-[680px] mx-auto">
-            <h2 className="font-display font-semibold text-[30px] sm:text-[38px] leading-[1.15] text-[#091B46] text-balance">
+            <h2 className="font-display font-semibold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] text-[#091B46] text-balance">
               Practical Software Designed Around Real Teams
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {OPERATING_PRINCIPLES.map((item) => {
               const Icon = item.icon;
               return (

@@ -253,8 +253,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </button>
         </div>
 
-        <div className="relative z-10 my-10 lg:my-auto max-w-[440px]">
-          <h1 className="font-display text-[36px] sm:text-[44px] leading-[1.08] tracking-[-0.02em] font-semibold">
+        <div className="relative z-10 my-6 sm:my-10 lg:my-auto max-w-[440px]">
+          <h1 className="font-display text-[30px] sm:text-[44px] leading-[1.08] tracking-[-0.02em] font-semibold">
             <span className="block text-white">Track. Decide.</span>
             <span className="block text-[#8FB3EA]">Make It Happen.</span>
           </h1>
@@ -355,7 +355,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </div>
         </div>
 
-        <div className="w-full max-w-[400px] mx-auto my-12">
+        <div className="w-full max-w-[400px] mx-auto my-6 sm:my-12">
           <AnimatePresence mode="wait">
             {signedInUser ? (
               <motion.div
@@ -370,7 +370,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <div className="w-12 h-12 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center mb-4">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h2 className="font-display text-[30px] font-semibold text-[#091B46] leading-tight">
+                  <h2 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#091B46] leading-tight">
                     Signed In Successfully
                   </h2>
                   <p className="text-[14.5px] text-[#5C6B84] mt-1.5 leading-relaxed">
@@ -460,7 +460,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   })}
                 </div>
 
-                <h2 className="font-display text-[32px] font-semibold text-[#091B46] leading-tight">
+                <h2 className="font-display text-[26px] sm:text-[32px] font-semibold text-[#091B46] leading-tight">
                   {isSignUp ? 'Sign up' : 'Sign in'}
                 </h2>
 
@@ -576,7 +576,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
               >
-                <h2 className="font-display text-[30px] font-semibold text-[#091B46] leading-tight">
+                <h2 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#091B46] leading-tight">
                   Check your email
                 </h2>
                 <p className="text-[14.5px] text-[#5C6B84] mt-1.5">

@@ -156,11 +156,11 @@ export const ContactPage: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center max-w-[820px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[28px] sm:text-[40px] lg:text-[44px] leading-[1.12] tracking-[-0.025em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[44px] leading-[1.12] tracking-[-0.025em] text-[#091B46] text-balance">
               Let&apos;s Talk how Elymento Insights can bring control and clarity
               to your business.
             </h1>
-            <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#24395E] mt-3 max-w-[680px] mx-auto">
+            <p className="text-[14.5px] sm:text-[15.5px] leading-[1.55] text-[#24395E] mt-3 max-w-[680px] mx-auto">
               Connect with our team to streamline your ERP reporting and distribution operations.
             </p>
           </motion.div>
@@ -174,7 +174,7 @@ export const ContactPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12">
               <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-8 sm:gap-10">
                 <div>
-                  <h2 className="font-display font-semibold text-[26px] sm:text-[32px] leading-tight text-[#091B46]">
+                  <h2 className="font-display font-semibold text-[24px] sm:text-[32px] leading-tight text-[#091B46]">
                     Let&apos;s Connect!
                   </h2>
                 </div>
@@ -325,8 +325,8 @@ export const ContactPage: React.FC = () => {
       </section>
 
       {/* Contact Details Section */}
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+      <section className="py-12 lg:py-16 bg-white">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -334,12 +334,12 @@ export const ContactPage: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center"
           >
-            <h2 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46]">
+            <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46]">
               Speak With The Elymento Team
             </h2>
           </motion.div>
 
-          <div className="mt-14 border-t border-[#DCE7FA] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DCE7FA] max-w-[1040px] mx-auto">
+          <div className="mt-8 sm:mt-14 border-t border-[#DCE7FA] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DCE7FA] max-w-[1040px] mx-auto">
             {contactCards.map((card) => {
               const Icon = card.icon;
               const isSelected = activeDetail === card.id;
@@ -395,7 +395,7 @@ export const ContactPage: React.FC = () => {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="max-w-[1040px] mx-auto mt-6 rounded-2xl bg-[#DCE7FA]/55 border border-[#B9CEF4] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13.5px] text-[#091B46]"
+            className="max-w-[1040px] mx-auto mt-5 sm:mt-6 rounded-2xl bg-[#DCE7FA]/55 border border-[#B9CEF4] px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13.5px] text-[#091B46]"
           >
             {activeDetail === 'location' ? (
               <>

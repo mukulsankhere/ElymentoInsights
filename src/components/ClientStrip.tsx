@@ -141,18 +141,18 @@ export const ClientStrip: React.FC = () => {
       {/* Subtle top ocean-sky transition wash */}
       <div
         aria-hidden="true"
-        className="h-12 w-full bg-gradient-to-r from-[#E6F7FA]/80 via-[#F3FAFD] to-[#E6F5FA]/80"
+        className="h-8 sm:h-12 w-full bg-gradient-to-r from-[#E6F7FA]/80 via-[#F3FAFD] to-[#E6F5FA]/80"
       />
 
-      <div className="relative max-w-[1280px] mx-auto py-8 overflow-hidden">
+      <div className="relative max-w-[1280px] mx-auto py-5 sm:py-8 overflow-hidden">
         {/* Soft edge fade masks */}
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10"
+          className="absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10"
+          className="absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
         />
 
         {/* Continuous left-to-right marquee track */}

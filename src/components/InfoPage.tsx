@@ -91,7 +91,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
 
   return (
     <div className="bg-white min-h-[70vh]">
-      <div className="max-w-[1000px] mx-auto px-5 sm:px-8 py-10 lg:py-12">
+      <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeDoc}
@@ -103,7 +103,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'About Us' && (
               <div className="space-y-10">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
                     Building the Control Layer for Modern Distribution
                   </h1>
                 </div>
@@ -140,7 +140,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ))}
                 </div>
 
-                <div className="rounded-2xl bg-[#DCE7FA]/65 border border-[#AEC7F3] p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="rounded-2xl bg-[#DCE7FA]/65 border border-[#AEC7F3] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div>
                     <h2 className="font-display font-semibold text-[22px] text-[#091B46]">
                       Want to see how Elymento fits your network?
@@ -166,7 +166,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === "We're Hiring" && (
               <div className="space-y-8">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
                     Join the Team Engineering Distribution Clarity
                   </h1>
                 </div>
@@ -220,7 +220,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Our Story' && (
               <div className="space-y-9">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
                     From Fragmented Spreadsheets to Real-Time Business Control
                   </h1>
                 </div>
@@ -265,7 +265,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Security Statement' && (
               <div className="space-y-9">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
                     Enterprise-Grade Security for Your Financial &amp; Channel Data
                   </h1>
                 </div>
@@ -313,7 +313,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'ToS' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.15] text-[#091B46]">
                     Terms of Service
                   </h1>
                 </div>
@@ -358,7 +358,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Privacy Policy' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.15] text-[#091B46]">
                     Privacy Policy
                   </h1>
                 </div>
@@ -408,7 +408,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Blogs' && (
               <div className="space-y-8">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
                     Insights &amp; Field Notes
                   </h1>
                 </div>
@@ -459,7 +459,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Newsletter' && (
               <div className="space-y-9">
                 <div>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
                     The Elymento Distribution Brief
                   </h1>
                 </div>

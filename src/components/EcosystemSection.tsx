@@ -21,8 +21,8 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
   const [hoveredId, setHoveredId] = useState<string>('onfield');
 
   return (
-    <section id="ecosystem" className="scroll-mt-[76px] py-14 lg:py-16 bg-white">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+    <section id="ecosystem" className="scroll-mt-[76px] py-12 lg:py-16 bg-white">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -30,12 +30,12 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[700px] mx-auto"
         >
-          <h2 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+          <h2 className="font-display font-semibold text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Complete Business Visibility.
           </h2>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
           {ECOSYSTEM_PRODUCTS.map((product, idx) => {
             const isHovered = hoveredId === product.id;
             const Icon = PRODUCT_ICONS[product.iconType];
@@ -58,7 +58,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                     onOpenProductPage(product.id as ProductPageId);
                   }
                 }}
-                className={`rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-6 min-h-[268px] ${
+                className={`rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-5 sm:p-6 sm:min-h-[248px] lg:min-h-[268px] ${
                   isHovered
                     ? 'bg-[#DCE7FA]/65 border-[#2865B0] shadow-[0_20px_48px_-16px_rgba(9,27,70,0.18)] -translate-y-1'
                     : 'bg-[#F2F6FE] border-[#C2D4F6] hover:border-[#2865B0]'

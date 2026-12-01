@@ -25,14 +25,14 @@ export const TestimonialsSection: React.FC = () => {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="py-14 lg:py-16 bg-[#F2F6FE] border-y border-[#DCE7FA]"
+      className="py-12 lg:py-16 bg-[#F2F6FE] border-y border-[#DCE7FA]"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
           <div className="max-w-[660px]">
             <h2
               id="testimonials-heading"
-              className="font-display font-semibold text-[32px] sm:text-[40px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance"
+              className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[40px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance"
             >
               Trusted by Distribution Leaders Across India
             </h2>
@@ -41,7 +41,7 @@ export const TestimonialsSection: React.FC = () => {
           <div
             role="tablist"
             aria-label="Filter partner testimonials by product"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-[#DCE7FA] self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-[#DCE7FA] self-start lg:self-auto max-w-full"
           >
             {FILTER_OPTIONS.map((option) => {
               const isSelected = filter === option.id;

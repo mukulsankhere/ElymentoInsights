@@ -35,8 +35,8 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
   };
 
   return (
-    <section id="roles" className="scroll-mt-[76px] py-14 lg:py-16 bg-white">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+    <section id="roles" className="scroll-mt-[76px] py-12 lg:py-16 bg-white">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -45,13 +45,13 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[760px] mx-auto"
         >
-          <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+          <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Built For Every Role That Runs Your Business
           </h2>
         </motion.div>
 
         {/* 3 Role Cards */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
           {ROLE_ITEMS.map((role, idx) => {
             const isActive = activeRoleId === role.id;
             return (
@@ -79,7 +79,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                     <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
                       {renderRoleIcon(role.iconType)}
                     </span>
-                    <h3 className="font-display font-semibold text-[18px] leading-tight truncate text-white">
+                    <h3 className="font-display font-semibold text-[17px] sm:text-[18px] leading-snug text-white">
                       {role.title}
                     </h3>
                   </div>
@@ -137,13 +137,13 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] p-6 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="mt-6 sm:mt-7 rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="text-[12px] font-semibold uppercase tracking-wider text-[#2865B0]">
                   Daily Workflow · {expandedRoleDetail.title}
                 </div>
-                <ul className="mt-2.5 grid grid-cols-1 md:grid-cols-3 gap-3">
+                <ul className="mt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {expandedRoleDetail.outcomes.map((outcome, i) => (
                     <li
                       key={outcome}

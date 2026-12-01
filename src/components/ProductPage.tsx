@@ -71,7 +71,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     <div className="bg-white">
       {/* SECTION 1: Product Hero */}
       <section className="scroll-mt-[76px] relative overflow-hidden bg-gradient-to-b from-[#DCE7FA] via-[#EBF1FD] to-white hero-grid-bg pt-8 pb-10 lg:pt-10 lg:pb-12">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             key={`hero-${spec.id}`}
             initial={{ opacity: 0, y: 12 }}
@@ -79,10 +79,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center max-w-[780px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               {spec.headline}
             </h1>
-            <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
+            <p className="text-[14.5px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
               {spec.subtitle}
             </p>
 
@@ -108,9 +108,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-[980px] mx-auto"
+              className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center max-w-[980px] mx-auto"
             >
-              <div className="lg:col-span-4 bg-white rounded-2xl border border-[#DCE7FA] shadow-[0_18px_48px_-16px_rgba(9,27,70,0.14)] p-6 space-y-4">
+              <div className="lg:col-span-4 bg-white rounded-2xl border border-[#DCE7FA] shadow-[0_18px_48px_-16px_rgba(9,27,70,0.14)] p-4 sm:p-6 space-y-3 sm:space-y-4">
                 {ERP_PREVIEW_LIST.map((erp, i) => (
                   <motion.div
                     key={erp.name}
@@ -145,8 +145,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 </motion.div>
               </div>
 
-              <div className="lg:col-span-7 bg-[#091B46] rounded-[22px] p-4 shadow-[0_24px_60px_-18px_rgba(9,27,70,0.35)]">
-                <div className="bg-[#F8FAFC] rounded-2xl p-4 space-y-3">
+              <div className="lg:col-span-7 bg-[#091B46] rounded-[20px] sm:rounded-[22px] p-3 sm:p-4 shadow-[0_24px_60px_-18px_rgba(9,27,70,0.35)]">
+                <div className="bg-[#F8FAFC] rounded-2xl p-3.5 sm:p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-[13px] font-bold text-[#091B46]">Snap View</div>
                     <div className="text-[10.5px] font-medium text-[#2865B0]">Live ERP Sync</div>
@@ -194,7 +194,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 max-w-[780px] mx-auto bg-white rounded-[26px] border border-[#DCE7FA] shadow-[0_24px_60px_-20px_rgba(9,27,70,0.16)] p-5 sm:p-6"
+              className="mt-6 sm:mt-7 max-w-[780px] mx-auto bg-white rounded-[22px] sm:rounded-[26px] border border-[#DCE7FA] shadow-[0_24px_60px_-20px_rgba(9,27,70,0.16)] p-4 sm:p-6"
             >
               <div className="flex items-center justify-center flex-wrap gap-1.5 mb-5">
                 {DASHBOARD_TABS.map((tab) => {
@@ -204,7 +204,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`relative px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                      className={`relative px-3 sm:px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                         isCurrent ? 'text-white' : 'text-[#091B46]/80 hover:bg-[#F2F6FE]'
                       }`}
                     >
@@ -248,8 +248,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       </section>
 
       {/* SECTION 2: Problem Statement */}
-      <section className="py-18 lg:py-22 bg-white">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -257,12 +257,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             transition={{ duration: 0.45 }}
             className="text-center max-w-[740px] mx-auto"
           >
-            <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.15] text-[#091B46] text-balance">
+            <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.15] text-[#091B46] text-balance">
               {spec.problemTitle}
             </h2>
           </motion.div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {spec.problemCards.map((card, idx) => {
               const Icon = PROBLEM_ICONS[idx] ?? LayoutGrid;
               return (
@@ -273,7 +273,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl border border-[#DCE7FA] bg-white p-7 text-center shadow-[0_10px_28px_-14px_rgba(9,27,70,0.08)]"
+                  className="rounded-2xl border border-[#DCE7FA] bg-white p-5 sm:p-7 text-center shadow-[0_10px_28px_-14px_rgba(9,27,70,0.08)]"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl mx-auto flex items-center justify-center ${
@@ -306,8 +306,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       />
 
       {/* SECTION 4: Dark Navy Winning Cards */}
-      <section className="py-20 lg:py-24 bg-[#091B46] text-white relative overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#091B46] text-white relative overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -315,12 +315,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             transition={{ duration: 0.45 }}
             className="text-center max-w-[780px] mx-auto"
           >
-            <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.15] text-white text-balance">
+            <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.15] text-white text-balance">
               {spec.winningTitle}
             </h2>
           </motion.div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {spec.winningCards.map((item, idx) => {
               const Icon = WINNING_ICONS[idx] ?? Tv;
               return (
@@ -331,7 +331,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
                   whileHover={{ y: -4 }}
-                  className="rounded-2xl border border-[#2865B0]/35 bg-[#12346A]/65 hover:border-[#AEC7F3]/60 p-6 flex flex-col justify-between min-h-[240px] transition-colors"
+                  className="last:sm:col-span-2 last:lg:col-span-1 rounded-2xl border border-[#2865B0]/35 bg-[#12346A]/65 hover:border-[#AEC7F3]/60 p-5 sm:p-6 flex flex-col justify-between min-h-0 lg:min-h-[240px] transition-colors"
                 >
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center ${
@@ -341,11 +341,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     <Icon className="w-4 h-4" />
                   </div>
 
-                  <div className="mt-8">
-                    <h3 className="font-display font-semibold text-[20px] leading-snug text-white">
+                  <div className="mt-6 sm:mt-8">
+                    <h3 className="font-display font-semibold text-[18px] sm:text-[20px] leading-snug text-white">
                       {item.title}
                     </h3>
-                    <p className="text-[13.5px] leading-[1.6] text-[#DCE7FA]/85 mt-2.5">
+                    <p className="text-[13.5px] leading-[1.6] text-[#DCE7FA]/85 mt-2">
                       {item.copy}
                     </p>
                   </div>

@@ -276,7 +276,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="pt-4 space-y-3"
             >
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 {(
                   [
                     { id: 'industries', label: '25+ Industries', icon: Zap, fillActive: true },
@@ -292,7 +292,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       onClick={() =>
                         setHeroStatDetail((prev) => (prev === item.id ? null : item.id))
                       }
-                      className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
+                      className={`flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
                           : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
@@ -580,7 +580,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
 
                         <div className="flex items-end justify-between gap-2 mt-3">
-                          <div className="pb-1">
+                          <div className="pb-1 min-w-0">
                             <motion.div
                               key={`${timeframe}-${erpFilter}`}
                               initial={{ opacity: 0, y: 6 }}
@@ -623,7 +623,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46] mb-2.5">
                           Where am I Losing Money?
                         </h2>
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-col min-[380px]:flex-row items-center gap-3">
                           <div className="relative w-[84px] h-[84px] shrink-0">
                             <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
                               {segments.map((seg, idx) => (
@@ -948,9 +948,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           return (
                             <div
                               key={wf.id}
-                              className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3"
+                              className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                             >
-                              <div>
+                              <div className="min-w-0">
                                 <div className="text-[12.5px] font-semibold text-[#091B46]">
                                   {wf.title}
                                 </div>
@@ -1005,9 +1005,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         {automationRules.map((rule) => (
                           <div
                             key={rule.id}
-                            className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3"
+                            className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                           >
-                            <div>
+                            <div className="min-w-0">
                               <div className="text-[12.5px] font-semibold text-[#091B46]">
                                 {rule.name}
                               </div>

@@ -37,7 +37,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
         }}
       />
 
-      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 pt-14 pb-10">
+      <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10">
         {/* Top Row: Brand Blurb */}
         <div className="max-w-[540px]">
           <button
@@ -59,7 +59,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
         </div>
 
         {/* Middle Links Grid */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
+        <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           {/* Email, Location + Scroll to top button */}
           <div className="lg:col-span-5 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -144,7 +144,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 pt-6 border-t border-[#B9CEF4]/70 text-center text-[13px] text-[#4E5E7A]">
+        <div className="mt-8 sm:mt-12 pt-6 border-t border-[#B9CEF4]/70 text-center text-[13px] text-[#4E5E7A]">
           © {new Date().getFullYear()} Elymento Insights Pvt. Ltd. Built with
           clarity and precision.
         </div>

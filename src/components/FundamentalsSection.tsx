@@ -95,9 +95,9 @@ export const FundamentalsSection: React.FC = () => {
   ];
 
   return (
-    <section id="fundamentals" className="scroll-mt-[76px] py-14 lg:py-16 bg-white">
+    <section id="fundamentals" className="scroll-mt-[76px] py-12 lg:py-16 bg-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* LEFT: Visual Staggered Floating Signal Cards Panel */}
           <div className="lg:col-span-6 min-w-0">
             <motion.div
@@ -107,6 +107,12 @@ export const FundamentalsSection: React.FC = () => {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => setIsPaused(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setIsPaused(false);
+                }
+              }}
               className="rounded-[24px] sm:rounded-[28px] bg-white border border-[#DCE7FA] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.12)] p-4 sm:p-7"
             >
               {/* Card Header */}
@@ -142,7 +148,7 @@ export const FundamentalsSection: React.FC = () => {
               </div>
 
               {/* Inner Lavender-Ice Canvas */}
-              <div className="rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-4 sm:p-7 overflow-hidden">
+              <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-3.5 sm:p-7 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePillar.id}
@@ -150,7 +156,7 @@ export const FundamentalsSection: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22 }}
-                    className="space-y-3.5 sm:space-y-4 max-w-[360px] sm:max-w-[390px] mx-auto px-2 sm:px-3"
+                    className="space-y-3 sm:space-y-4 max-w-[340px] sm:max-w-[390px] mx-auto px-3 sm:px-4"
                   >
                     {activePillar.cards.map((card, idx) => {
                       const wave = floatWaves[idx] || floatWaves[0];
@@ -228,17 +234,17 @@ export const FundamentalsSection: React.FC = () => {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="font-display font-semibold text-[34px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+              <h2 className="font-display font-semibold text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
                 Built Around Business Fundamentals
               </h2>
 
-              <div className="mt-10 divide-y divide-[#DCE7FA] border-y border-[#DCE7FA]">
+              <div className="mt-7 sm:mt-10 divide-y divide-[#DCE7FA] border-y border-[#DCE7FA]">
                 {FUNDAMENTAL_PILLARS.map((pillar) => {
                   const isOpen = activePillarId === pillar.id;
                   return (
                     <div
                       key={pillar.id}
-                      className={`py-5 px-4 transition-colors duration-200 ${
+                      className={`py-4 sm:py-5 px-3 sm:px-4 transition-colors duration-200 ${
                         isOpen ? 'bg-[#F2F6FE]' : 'bg-white'
                       }`}
                     >
@@ -249,7 +255,7 @@ export const FundamentalsSection: React.FC = () => {
                         className="w-full text-left flex items-center justify-between gap-4 group cursor-pointer focus:outline-none"
                       >
                         <span
-                          className={`font-display font-semibold text-[22px] transition-colors ${
+                          className={`font-display font-semibold text-[19px] sm:text-[22px] transition-colors ${
                             isOpen
                               ? 'text-[#091B46]'
                               : 'text-[#12346A] group-hover:text-[#091B46]'

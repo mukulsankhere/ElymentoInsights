@@ -411,10 +411,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'insights':
         return (
           <motion.div
-            initial={{ rotate: -4 }}
-            whileHover={{ rotate: -1, scale: 1.01 }}
+            whileHover={{ scale: 1.01 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-[320px] rounded-[36px] bg-[#091B46] p-2.5 shadow-[0_28px_64px_-16px_rgba(9,27,70,0.35)]"
+            className="w-full max-w-[290px] sm:max-w-[320px] sm:-rotate-2 rounded-[36px] bg-[#091B46] p-2.5 shadow-[0_28px_64px_-16px_rgba(9,27,70,0.35)]"
           >
             <div className="rounded-[28px] bg-white p-4 space-y-3.5">
               <div className="flex items-center justify-between text-[10px] font-semibold text-slate-700">
@@ -508,7 +507,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'onfield':
         return (
-          <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] p-5 space-y-4">
+          <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EBF1FD]">
               <div>
                 <div className="text-[11px] font-semibold text-[#2865B0]">LIVE ROUTE TRACKER</div>
@@ -591,7 +590,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'workflow':
         return (
-          <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] p-5 space-y-4">
+          <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EBF1FD]">
               <div>
                 <div className="text-[11px] font-semibold text-[#2865B0]">APPROVAL QUEUE</div>
@@ -673,8 +672,8 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               </span>
             </div>
 
-            <div className="p-4.5 space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+            <div className="p-4 sm:p-4.5 space-y-4">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="rounded-xl bg-[#F2F6FE] border border-[#DCE7FA] p-3">
                   <div className="text-[10.5px] text-[#5C6B84]">Channel Sales</div>
                   <div className="text-[15px] font-bold text-[#091B46] mt-0.5 tabular-nums truncate">
@@ -695,8 +694,8 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                   <span className="text-[#2865B0]">Live Sync</span>
                 </div>
                 {DMS_DEPOT_HEALTH.map((item) => (
-                  <div key={item.depot} className="flex items-center gap-2.5 text-[11px]">
-                    <span className="w-28 text-[#4E5E7A] truncate">{item.depot}</span>
+                  <div key={item.depot} className="flex items-center gap-2 sm:gap-2.5 text-[11px]">
+                    <span className="w-20 sm:w-28 text-[#4E5E7A] truncate">{item.depot}</span>
                     <div className="flex-1 h-1.5 rounded-full bg-[#EBF1FD] overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
@@ -746,10 +745,10 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
   };
 
   return (
-    <section className="py-16 lg:py-20 bg-white">
+    <section className="py-10 sm:py-16 lg:py-20 bg-white">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-6 min-w-0 flex flex-col gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+          <div className="lg:col-span-6 min-w-0 flex flex-col gap-4 sm:gap-6">
             <motion.div
               key={`top-${spec.id}`}
               initial={{ opacity: 0, y: 14 }}

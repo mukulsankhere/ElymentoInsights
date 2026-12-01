@@ -103,11 +103,11 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-white/90 border-b border-slate-100'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[76px] flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
+      <div className="max-w-[1280px] mx-auto px-3.5 sm:px-6 lg:px-8 h-[64px] sm:h-[76px] flex items-center justify-between gap-2.5 sm:gap-6 lg:gap-8">
         <button
           type="button"
           onClick={() => closeMenusAndRun(() => onNavigate('home'))}
-          className="flex items-center whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46] rounded-lg cursor-pointer"
+          className="flex items-center min-w-0 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46] rounded-lg cursor-pointer"
         >
           <BrandLogo />
         </button>

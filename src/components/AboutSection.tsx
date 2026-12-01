@@ -56,7 +56,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             className="lg:col-span-6 space-y-4"
           >
             <div>
-              <h2 className="font-display font-semibold text-[30px] sm:text-[34px] lg:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+              <h2 className="font-display font-semibold text-[26px] sm:text-[34px] lg:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
                 Engineering Operational Clarity for Distribution Businesses
               </h2>
             </div>
