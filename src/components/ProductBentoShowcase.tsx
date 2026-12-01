@@ -83,13 +83,13 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'insights': {
         const bars = INSIGHTS_QUARTER_BARS[insightsPeriod];
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-7 sm:p-8 flex-1 flex flex-col justify-between">
-            <div className="flex items-start justify-between gap-3">
+          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="font-display font-semibold text-[24px] text-[#091B46]">
+                <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
                   {spec.bento.visibilityTitle}
                 </h3>
-                <p className="text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
+                <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
               </div>
               <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#DCE7FA] shrink-0">
                 {(['MTD', 'QTD'] as const).map((period) => (
@@ -111,7 +111,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             </div>
 
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-4">
-              <div className="grid grid-cols-3 gap-3 pb-3 border-b border-[#EBF1FD]">
+              <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pb-3 border-b border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
                   <div key={kpi.label}>
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
@@ -155,16 +155,16 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'onfield':
         return (
-          <div className="rounded-[24px] bg-[#F2F6FE] border border-[#DCE7FA] p-7 sm:p-8 flex-1 flex flex-col justify-between">
+          <div className="rounded-[24px] bg-[#F2F6FE] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
             <div>
-              <h3 className="font-display font-semibold text-[24px] text-[#091B46]">
+              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
-              <p className="text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
+              <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
             </div>
 
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-3.5">
-              <div className="grid grid-cols-3 gap-3 pb-3 border-b border-[#EBF1FD]">
+              <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pb-3 border-b border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
                   <div key={kpi.label}>
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
@@ -199,19 +199,19 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'workflow':
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-7 sm:p-8 flex-1 flex flex-col justify-between">
+          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
             <div>
-              <h3 className="font-display font-semibold text-[24px] text-[#091B46]">
+              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
-              <p className="text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
+              <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
             </div>
 
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-4">
-              <div className="grid grid-cols-3 gap-2 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
                 {WORKFLOW_PIPELINE.map((step, idx) => (
-                  <div key={step.stage} className="flex items-center gap-1.5">
-                    <div className="flex-1 rounded-xl bg-[#F2F6FE] border border-[#DCE7FA] p-2.5">
+                  <div key={step.stage} className="flex flex-col sm:flex-row sm:items-center gap-1.5">
+                    <div className="w-full flex-1 rounded-xl bg-[#F2F6FE] border border-[#DCE7FA] p-2.5">
                       <div className="text-[9.5px] font-semibold text-[#2865B0]">{step.stage}</div>
                       <div className="text-[11.5px] font-bold text-[#091B46] mt-0.5 truncate tabular-nums">
                         {step.value}
@@ -219,13 +219,13 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                       <div className="text-[9.5px] text-[#5C6B84] truncate">{step.metric}</div>
                     </div>
                     {idx < WORKFLOW_PIPELINE.length - 1 && (
-                      <ArrowRight className="w-3.5 h-3.5 text-[#8FB3EA] shrink-0" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#8FB3EA] shrink-0 rotate-90 sm:rotate-0 mx-auto sm:mx-0" aria-hidden="true" />
                     )}
                   </div>
                 ))}
               </div>
 
-              <div className="grid grid-cols-3 gap-3 pt-2 border-t border-[#EBF1FD]">
+              <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pt-2 border-t border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
                   <div key={kpi.label}>
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
@@ -241,16 +241,16 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'dms':
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-7 sm:p-8 flex-1 flex flex-col justify-between">
+          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
             <div>
-              <h3 className="font-display font-semibold text-[24px] text-[#091B46]">
+              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
-              <p className="text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
+              <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
             </div>
 
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-4">
-              <div className="grid grid-cols-3 gap-3 pb-3 border-b border-[#EBF1FD]">
+              <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pb-3 border-b border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
                   <div key={kpi.label}>
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
@@ -353,7 +353,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
     return (
       <div
-        className={`relative overflow-hidden rounded-[24px] bg-gradient-to-br ${gradientMap[spec.id]} text-white p-7 sm:p-8 flex-1 flex flex-col justify-between min-h-[250px]`}
+        className={`relative overflow-hidden rounded-[24px] bg-gradient-to-br ${gradientMap[spec.id]} text-white p-5 sm:p-8 flex-1 flex flex-col justify-between min-h-[240px] sm:min-h-[250px]`}
       >
         <div
           aria-hidden="true"
@@ -538,7 +538,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                 <circle cx="218" cy="24" r="8" fill="#091B46" />
                 <circle cx="336" cy="22" r="7" fill="#FFFFFF" stroke="#2865B0" strokeWidth="2.5" />
               </svg>
-              <div className="grid grid-cols-2 gap-2.5 mt-1 text-[11px]">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2.5 mt-1 text-[11px]">
                 <div className="rounded-lg bg-white border border-[#DCE7FA] px-2.5 py-1.5">
                   <span className="text-[#5C6B84]">Route Sales · </span>
                   <strong className="text-[#091B46] tabular-nums">{spec.bento.mobileSales}</strong>
@@ -646,7 +646,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                   {completedCount}/{mobileTasks.length} Cleared
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2 text-[11px]">
                 <div className="bg-white rounded-lg border border-[#DCE7FA] px-2.5 py-1.5">
                   <span className="text-[#5C6B84]">Processed Volume · </span>
                   <strong className="text-[#091B46] tabular-nums">{spec.bento.mobileSales}</strong>
@@ -663,7 +663,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'dms':
         return (
           <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] overflow-hidden">
-            <div className="bg-[#091B46] text-white px-4 py-3 flex items-center justify-between">
+            <div className="bg-[#091B46] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-1.5">
               <div className="flex items-center gap-2">
                 <Store className="w-4 h-4 text-[#8FB3EA]" aria-hidden="true" />
                 <span className="text-[12.5px] font-semibold">Distributor Portal · Live Ledger</span>
@@ -747,9 +747,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
   return (
     <section className="py-16 lg:py-20 bg-white">
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-6 flex flex-col gap-6">
+          <div className="lg:col-span-6 min-w-0 flex flex-col gap-6">
             <motion.div
               key={`top-${spec.id}`}
               initial={{ opacity: 0, y: 14 }}
@@ -779,7 +779,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-6 rounded-[24px] bg-[#DCE7FA]/75 border border-[#C2D4F6] p-6 sm:p-8 flex items-center justify-center overflow-hidden"
+            className="lg:col-span-6 min-w-0 rounded-[24px] bg-[#DCE7FA]/75 border border-[#C2D4F6] p-4 sm:p-8 flex items-center justify-center overflow-hidden"
           >
             {renderRightShowcase()}
           </motion.div>

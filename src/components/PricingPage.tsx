@@ -59,12 +59,12 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[760px] mx-auto"
           >
-            <span className="inline-block text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
-              SIMPLE, PREDICTABLE PLANS
-            </span>
             <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               Start With Daily Sync or Scale to Real-Time Intelligence
             </h1>
+            <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
+              Transparent per-company plans with automatic ERP sync and zero migration friction.
+            </p>
           </motion.div>
         </div>
       </section>

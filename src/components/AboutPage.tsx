@@ -45,16 +45,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[780px] mx-auto"
           >
-            <span className="inline-block text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
-              ABOUT ELYMENTO INSIGHTS
-            </span>
             <h1 className="font-display font-semibold text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               Built to Turn Raw ERP Ledgers Into Daily Control
             </h1>
-            <p className="text-[15.5px] leading-[1.65] text-[#4E5E7A] mt-4">
-              We help distribution-led businesses eliminate weekly spreadsheet
-              merges and run sales, working capital, and channel execution from
-              one connected workspace.
+            <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
+              Unify accounting ledgers, field teams, and channel networks in one workspace.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -89,9 +84,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       <section className="py-14 lg:py-16 bg-white">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-[680px] mx-auto">
-            <span className="inline-block text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
-              HOW WE OPERATE
-            </span>
             <h2 className="font-display font-semibold text-[30px] sm:text-[38px] leading-[1.15] text-[#091B46] text-balance">
               Practical Software Designed Around Real Teams
             </h2>

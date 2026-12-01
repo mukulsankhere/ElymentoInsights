@@ -30,17 +30,9 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[700px] mx-auto"
         >
-          <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2.5">
-            ELYMENTO ECOSYSTEM
-          </span>
           <h2 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Complete Business Visibility.
           </h2>
-          <p className="text-[15.5px] leading-[1.65] text-[#5C6B84] mt-4">
-            Bring reporting, field execution, workflows and distributor
-            operations into one connected ecosystem, so your teams can see what
-            matters, act faster and stay in control.
-          </p>
         </motion.div>
 
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">

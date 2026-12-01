@@ -79,14 +79,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center max-w-[780px] mx-auto"
           >
-            <span className="inline-block text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
-              {spec.kicker}
-            </span>
-            <h1 className="font-display font-semibold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               {spec.headline}
             </h1>
-            <p className="text-[15px] text-[#4E5E7A] mt-3 leading-relaxed">
-              {spec.subheadline}
+            <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
+              {spec.subtitle}
             </p>
 
             {!isSignedIn && (
@@ -155,11 +152,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     <div className="text-[10.5px] font-medium text-[#2865B0]">Live ERP Sync</div>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {SNAP_VIEW_TILES.map((tile) => (
                       <div
                         key={tile.k}
-                        className="bg-white rounded-lg border border-slate-200/80 p-2"
+                        className="bg-white rounded-lg border border-slate-200/80 p-2 min-w-0"
                       >
                         <div className="text-[9px] text-slate-500 truncate">{tile.k}</div>
                         <div className="text-[13px] font-bold text-[#091B46] mt-0.5 tabular-nums">
@@ -169,7 +166,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     ))}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {SNAP_VIEW_CHARTS.map((chart) => (
                       <div
                         key={chart.title}
@@ -263,9 +260,6 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.15] text-[#091B46] text-balance">
               {spec.problemTitle}
             </h2>
-            <p className="text-[15px] leading-[1.65] text-[#5C6B84] mt-4">
-              {spec.problemSubtitle}
-            </p>
           </motion.div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -324,9 +318,6 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.15] text-white text-balance">
               {spec.winningTitle}
             </h2>
-            <p className="text-[14.5px] leading-[1.65] text-[#DCE7FA]/85 mt-4">
-              {spec.winningSubtitle}
-            </p>
           </motion.div>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md';
@@ -11,52 +11,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 }) => {
   const isSmall = size === 'sm';
   const isInverted = variant === 'inverted';
-  const gradId = useId();
 
   return (
     <span
-      className="inline-flex items-center gap-3 select-none"
+      className="inline-flex items-center select-none"
       aria-label="Elymento Insights"
     >
-      {/* Geometric Layered Intelligence Mark */}
-      <svg
-        width={isSmall ? 30 : 34}
-        height={isSmall ? 30 : 34}
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <defs>
-          <linearGradient
-            id={gradId}
-            x1="2"
-            y1="2"
-            x2="34"
-            y2="34"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor={isInverted ? '#2865B0' : '#12346A'} />
-            <stop offset="100%" stopColor={isInverted ? '#12346A' : '#091B46'} />
-          </linearGradient>
-        </defs>
-        <rect
-          x="1"
-          y="1"
-          width="34"
-          height="34"
-          rx="10"
-          fill={`url(#${gradId})`}
-        />
-        {/* Three precision ascending layers echoing the ELYMΞNTO signature */}
-        <rect x="8.5" y="10" width="13.5" height="2.6" rx="1.3" fill="#DCE7FA" />
-        <rect x="8.5" y="16.7" width="19" height="2.6" rx="1.3" fill="#FFFFFF" />
-        <rect x="8.5" y="23.4" width="15.5" height="2.6" rx="1.3" fill="#2865B0" />
-        {/* Precision insight node */}
-        <circle cx="25.8" cy="11.3" r="2.1" fill="#FFFFFF" />
-      </svg>
-
       {/* Signature ELYMΞNTO INSIGHTS Wordmark */}
       <span className="inline-flex items-baseline gap-2.5 leading-none">
         <span

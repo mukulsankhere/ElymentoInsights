@@ -5,13 +5,11 @@ export type ProductPageId = 'insights' | 'onfield' | 'workflow' | 'dms';
 export interface ProductPageSpec {
   id: ProductPageId;
   name: string;
-  kicker: string;
   headline: string;
-  subheadline: string;
+  subtitle: string;
   heroVariant: 'erp-snap' | 'dashboard';
   defaultTab: DashboardTabId;
   problemTitle: string;
-  problemSubtitle: string;
   problemCards: {
     title: string;
     copy: string;
@@ -30,7 +28,6 @@ export interface ProductPageSpec {
     mobileOutletCount: string;
   };
   winningTitle: string;
-  winningSubtitle: string;
   winningCards: {
     title: string;
     copy: string;
@@ -42,15 +39,11 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   insights: {
     id: 'insights',
     name: 'Elymento Insights',
-    kicker: 'ACTIONABLE INSIGHTS',
     headline: 'Powerful Insights & Reports that drive Sales Growth',
-    subheadline:
-      'No more wasting time preparing and analyzing reports on spreadsheets',
+    subtitle: 'Replace manual spreadsheet merges with live sales, margin, and stock clarity.',
     heroVariant: 'erp-snap',
     defaultTab: 'insights',
     problemTitle: 'ERPs store everything. They explain nothing.',
-    problemSubtitle:
-      'Millions of distribution businesses run on Tally, SAP, Zoho, Busy, and dozens of other ERPs. But when it comes to actually understanding performance — growth levers, team output, inventory health — everyone falls back to spreadsheets.',
     problemCards: [
       {
         title: 'Decision Makers',
@@ -91,8 +84,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       mobileOutletCount: '26',
     },
     winningTitle: 'Why Our Customers Are Winning with Elymento Insights',
-    winningSubtitle:
-      'Turn Tally, Busy, SAP, and Zoho ledgers into daily clarity across every territory, depot, and distributor tier.',
     winningCards: [
       {
         title: 'Faster Decisions',
@@ -121,15 +112,11 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   onfield: {
     id: 'onfield',
     name: 'Elymento OnField',
-    kicker: 'FIELD SALES MANAGEMENT',
     headline: 'Complete visibility and control over every field sales activity',
-    subheadline:
-      'Plan journeys, track teams, validate outlet visits and capture orders in real time.',
+    subtitle: 'Plan beat routes, verify outlet check-ins, and capture field orders live.',
     heroVariant: 'dashboard',
     defaultTab: 'onfield',
     problemTitle: 'Field teams stay busy. Coverage stays invisible.',
-    problemSubtitle:
-      'When beat plans live in WhatsApp groups and spreadsheets, managers never know which territories are covered, which outlets were skipped, or where follow-ups stalled.',
     problemCards: [
       {
         title: 'Sales Leaders',
@@ -170,8 +157,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       mobileOutletCount: '142',
     },
     winningTitle: 'Why Our Customers Are Winning with Elymento OnField',
-    winningSubtitle:
-      'Connect every sales rep’s mobile check-in directly with ERP stock, credit limits, and daily revenue targets.',
     winningCards: [
       {
         title: 'Verified Coverage',
@@ -200,15 +185,11 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   workflow: {
     id: 'workflow',
     name: 'Elymento Workflow',
-    kicker: 'PROCESS AUTOMATION',
     headline: 'Automated workflows that move approvals and tasks forward',
-    subheadline:
-      'Eliminate bottlenecks across credit limits, scheme claims, dispatches, and daily follow-ups.',
+    subtitle: 'Automate credit approvals, scheme overrides, and exception follow-ups effortlessly.',
     heroVariant: 'dashboard',
     defaultTab: 'workflow',
     problemTitle: 'Approvals stall in chats. Operations slow down.',
-    problemSubtitle:
-      'Critical credit extensions, scheme overrides, and overdue escalations get buried in emails and calls—delaying dispatches and leaving ownership unclear.',
     problemCards: [
       {
         title: 'Finance & Credit',
@@ -249,8 +230,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       mobileOutletCount: '38',
     },
     winningTitle: 'Why Our Customers Are Winning with Elymento Workflow',
-    winningSubtitle:
-      'Replace ad-hoc follow-ups with rule-based approvals and clear accountability tied to your ERP.',
     winningCards: [
       {
         title: '4x Faster Approvals',
@@ -279,15 +258,11 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
   dms: {
     id: 'dms',
     name: 'Elymento DMS',
-    kicker: 'DISTRIBUTOR MANAGEMENT',
     headline: 'Connected distributor operations from order to collection',
-    subheadline:
-      'Unite secondary sales, channel inventory, schemes, and dealer payments in one portal.',
+    subtitle: 'Sync primary billing, distributor closing stock, and claim settlements in one portal.',
     heroVariant: 'dashboard',
     defaultTab: 'automation',
     problemTitle: 'Primary billing is visible. Channel stock is a blind spot.',
-    problemSubtitle:
-      'Brands see what leaves the factory, but lose sight of distributor closing stock, secondary pull-through, and scheme claims across hundreds of partners.',
     problemCards: [
       {
         title: 'Channel Heads',
@@ -328,8 +303,6 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       mobileOutletCount: '412',
     },
     winningTitle: 'Why Our Customers Are Winning with Elymento DMS',
-    winningSubtitle:
-      'Give every distributor a seamless ordering and ledger experience while keeping full channel visibility.',
     winningCards: [
       {
         title: 'Self-Serve Ordering',

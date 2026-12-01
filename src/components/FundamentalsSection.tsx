@@ -96,10 +96,10 @@ export const FundamentalsSection: React.FC = () => {
 
   return (
     <section id="fundamentals" className="scroll-mt-[76px] py-14 lg:py-16 bg-white">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* LEFT: Visual Staggered Floating Signal Cards Panel */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -107,7 +107,7 @@ export const FundamentalsSection: React.FC = () => {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
-              className="rounded-[28px] bg-white border border-[#DCE7FA] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.12)] p-6 sm:p-7"
+              className="rounded-[24px] sm:rounded-[28px] bg-white border border-[#DCE7FA] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.12)] p-4 sm:p-7"
             >
               {/* Card Header */}
               <div className="flex items-center justify-between mb-6">
@@ -142,7 +142,7 @@ export const FundamentalsSection: React.FC = () => {
               </div>
 
               {/* Inner Lavender-Ice Canvas */}
-              <div className="rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-5 sm:p-7 overflow-hidden">
+              <div className="rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-4 sm:p-7 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePillar.id}
@@ -150,7 +150,7 @@ export const FundamentalsSection: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22 }}
-                    className="space-y-4 max-w-[390px] mx-auto"
+                    className="space-y-3.5 sm:space-y-4 max-w-[360px] sm:max-w-[390px] mx-auto px-2 sm:px-3"
                   >
                     {activePillar.cards.map((card, idx) => {
                       const wave = floatWaves[idx] || floatWaves[0];
@@ -190,22 +190,22 @@ export const FundamentalsSection: React.FC = () => {
                               setActiveSignalIdx(idx);
                             }
                           }}
-                          className={`bg-white rounded-2xl border px-5 py-4 flex items-center justify-between gap-4 transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
+                          className={`bg-white rounded-2xl border px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
                             isFocused
                               ? 'border-[#2865B0] shadow-[0_14px_34px_-10px_rgba(9,27,70,0.18)]'
                               : 'border-[#DCE7FA] shadow-[0_10px_28px_-10px_rgba(9,27,70,0.1)]'
                           }`}
                         >
-                          <div>
-                            <div className="text-[15.5px] font-semibold text-[#091B46] leading-snug">
+                          <div className="min-w-0">
+                            <div className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#091B46] leading-snug">
                               {card.title}
                             </div>
-                            <div className="text-[12.5px] text-[#5C6B84] mt-0.5 leading-snug">
+                            <div className="text-[12px] sm:text-[12.5px] text-[#5C6B84] mt-0.5 leading-snug">
                               {card.subtitle}
                             </div>
                           </div>
                           <div
-                            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                            className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                               isFocused ? 'bg-[#091B46]' : 'bg-[#DCE7FA]'
                             }`}
                           >
@@ -221,16 +221,13 @@ export const FundamentalsSection: React.FC = () => {
           </div>
 
           {/* RIGHT: Clean Architectural Business Fundamentals Accordion */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2.5">
-                BUSINESS FUNDAMENTALS
-              </span>
               <h2 className="font-display font-semibold text-[34px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
                 Built Around Business Fundamentals
               </h2>

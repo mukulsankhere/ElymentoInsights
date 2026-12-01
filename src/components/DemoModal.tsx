@@ -112,33 +112,30 @@ export const DemoModal: React.FC<DemoModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[520px] bg-white rounded-3xl border border-[#C2D4F6] shadow-[0_28px_64px_-16px_rgba(9,27,70,0.3)] p-6 sm:p-8 z-10"
+            className="relative w-full max-w-[520px] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain bg-white rounded-3xl border border-[#C2D4F6] shadow-[0_28px_64px_-16px_rgba(9,27,70,0.3)] p-5 sm:p-8 z-10"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#DCE7FA] flex items-center justify-center text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE] transition-colors cursor-pointer"
+              className="sticky sm:absolute top-0 sm:top-5 right-0 sm:right-5 ml-auto w-9 h-9 rounded-full border border-[#DCE7FA] bg-white flex items-center justify-center text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {!submitted ? (
               <>
-                <div className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-1.5">
-                  SCHEDULE A WALKTHROUGH
-                </div>
                 <h3
                   id="demo-modal-title"
                   className="font-display font-semibold text-[28px] leading-tight text-[#091B46]"
                 >
                   See Elymento Insights on Your Data
                 </h3>
-                <p className="text-[14px] text-[#5C6B84] mt-2 leading-relaxed">
-                  {initialFocus
-                    ? `Focused walkthrough for ${initialFocus}. Connect your ERP and see live territory signals in 20 minutes.`
-                    : 'Connect your ERP, field teams, and distributor network in a personalized 20-minute walkthrough.'}
-                </p>
+                {initialFocus && (
+                  <div className="mt-2 inline-block text-[12.5px] font-semibold text-[#2865B0]">
+                    {initialFocus}
+                  </div>
+                )}
 
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

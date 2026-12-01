@@ -68,8 +68,8 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const navLinkClass = (isActive: boolean) =>
-    `py-1 transition-colors whitespace-nowrap shrink-0 font-serif cursor-pointer ${
-      isActive ? 'text-[#091B46] font-semibold' : 'text-[#12346A] hover:text-[#091B46]'
+    `py-1 transition-colors whitespace-nowrap shrink-0 font-sans tracking-[-0.01em] cursor-pointer ${
+      isActive ? 'text-[#091B46] font-semibold' : 'text-[#24395E] font-medium hover:text-[#091B46]'
     }`;
 
   const primaryNavItems = [
@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-white/90 border-b border-slate-100'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[76px] flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
         <button
           type="button"
           onClick={() => closeMenusAndRun(() => onNavigate('home'))}
@@ -264,9 +264,9 @@ export const Header: React.FC<HeaderProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-slate-100 bg-white overflow-hidden"
+            className="lg:hidden border-t border-slate-100 bg-white overflow-y-auto max-h-[calc(100dvh-68px)] overscroll-contain"
           >
-            <div className="px-5 py-4 space-y-3">
+            <div className="px-4 sm:px-5 py-4 space-y-3">
               <button
                 type="button"
                 onClick={primaryNavItems[0].onSelect}

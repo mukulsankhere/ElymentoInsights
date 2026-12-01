@@ -43,10 +43,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   return (
     <section
       id="about"
-      className="scroll-mt-[76px] py-8 lg:min-h-[calc(100vh-76px)] lg:flex lg:items-center bg-[#DCE7FA] border-y border-[#AEC7F3]"
+      className="scroll-mt-[76px] py-12 lg:py-16 bg-[#DCE7FA] border-y border-[#AEC7F3]"
     >
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* LEFT: Story & Mission */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -56,22 +56,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             className="lg:col-span-6 space-y-4"
           >
             <div>
-              <span className="inline-block text-[12px] font-semibold tracking-[0.14em] uppercase text-[#2865B0] mb-1.5">
-                ABOUT US
-              </span>
               <h2 className="font-display font-semibold text-[30px] sm:text-[34px] lg:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
                 Engineering Operational Clarity for Distribution Businesses
               </h2>
             </div>
 
-            <p className="text-[14.5px] sm:text-[15px] leading-[1.65] text-[#24395E]">
-              Elymento Insights was built to solve a daily bottleneck inside
-              growing distribution companies: financial data sits locked in ERPs,
-              field updates scatter across chats, and leaders wait days for
-              Excel MIS packs before spotting margin leaks or silent dealers.
-            </p>
-
-            <div className="grid grid-cols-3 gap-3 pt-0.5">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3 pt-0.5">
               {[
                 { val: '25+', label: 'Industries Served' },
                 { val: '21+', label: 'ERP Connectors' },

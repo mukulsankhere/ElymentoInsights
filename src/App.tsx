@@ -110,7 +110,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-[#091B46]">
+      <div className="min-h-dvh flex flex-col bg-white text-[#091B46] overflow-x-clip">
         <Header
           activePage={activePage}
           activeProductId={activeProductId}
@@ -123,7 +123,7 @@ export default function App() {
           onSignOut={handleSignOut}
         />
 
-        <main className="flex-1">
+        <main className="flex-1 min-w-0">
           <AnimatePresence mode="wait">
             {activePage === 'home' && (
               <motion.div

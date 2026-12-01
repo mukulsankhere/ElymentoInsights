@@ -30,19 +30,12 @@ export const TestimonialsSection: React.FC = () => {
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-[660px]">
-            <span className="inline-block text-[12px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
-              PARTNER STORIES
-            </span>
             <h2
               id="testimonials-heading"
               className="font-display font-semibold text-[32px] sm:text-[40px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance"
             >
               Trusted by Distribution Leaders Across India
             </h2>
-            <p className="text-[15px] leading-[1.6] text-[#4E5E7A] mt-3">
-              See how finance, sales, and channel teams replace spreadsheet guesswork
-              with daily ERP visibility.
-            </p>
           </div>
 
           <div
@@ -73,51 +66,47 @@ export const TestimonialsSection: React.FC = () => {
         </div>
 
         <div
-          className={`mt-10 grid gap-5 ${
+          className={`mt-8 grid gap-4 ${
             visibleTestimonials.length === 1
-              ? 'grid-cols-1 max-w-[720px]'
-              : 'grid-cols-1 md:grid-cols-2'
+              ? 'grid-cols-1 max-w-[600px]'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
           }`}
         >
           {visibleTestimonials.map((item, idx) => (
             <motion.figure
               key={item.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl bg-white border border-[#DCE7FA] shadow-[0_14px_34px_-18px_rgba(9,27,70,0.12)] p-6 sm:p-7 flex flex-col justify-between gap-6"
+              transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl bg-white border border-[#DCE7FA] shadow-[0_10px_28px_-16px_rgba(9,27,70,0.12)] p-4 sm:p-5 flex flex-col justify-between gap-4"
             >
               <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <Quote className="w-5 h-5 text-[#2865B0] shrink-0" aria-hidden="true" />
-                  <div className="text-[12px] font-medium text-[#5C6B84] flex items-center gap-1.5 tabular-nums truncate">
-                    <span className="font-semibold text-[#091B46]">{item.outcome}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{item.erp}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{item.productLabel}</span>
-                  </div>
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <Quote className="w-4 h-4 text-[#2865B0] shrink-0" aria-hidden="true" />
+                  <span className="text-[11.5px] font-semibold text-[#091B46] tabular-nums">
+                    {item.outcome}
+                  </span>
                 </div>
 
-                <blockquote className="text-[15.5px] leading-[1.65] text-[#091B46]">
+                <blockquote className="text-[14px] leading-[1.5] text-[#091B46]">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <figcaption className="pt-4 border-t border-[#EBF1FD] flex items-center gap-3.5">
+              <figcaption className="pt-3 border-t border-[#EBF1FD] flex items-center gap-2.5">
                 <div
                   aria-hidden="true"
-                  className="w-10 h-10 rounded-full bg-[#DCE7FA] text-[#091B46] font-display font-semibold text-[13.5px] flex items-center justify-center shrink-0"
+                  className="w-8 h-8 rounded-full bg-[#DCE7FA] text-[#091B46] font-display font-semibold text-[12px] flex items-center justify-center shrink-0"
                 >
                   {item.initials}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[14.5px] font-semibold text-[#091B46] truncate">
+                  <div className="text-[13.5px] font-semibold text-[#091B46] truncate">
                     {item.author}
                   </div>
-                  <div className="text-[12.5px] text-[#5C6B84] truncate">
-                    {item.role}, {item.company} · {item.city}
+                  <div className="text-[11.5px] text-[#5C6B84] truncate">
+                    {item.role}, {item.company}
                   </div>
                 </div>
               </figcaption>

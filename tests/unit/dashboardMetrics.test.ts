@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ALL_SUPPORTED_ERPS,
   DASHBOARD_TABS,
   ECOSYSTEM_PRODUCTS,
   ERP_CONNECTORS,
@@ -89,6 +90,8 @@ describe('dashboard metrics & domain data integrity (unit)', () => {
 
     expect(DASHBOARD_TABS).toHaveLength(6);
     expect(ERP_CONNECTORS).toHaveLength(5);
+    expect(ALL_SUPPORTED_ERPS).toHaveLength(21);
+    expect(new Set(ALL_SUPPORTED_ERPS.map((e) => e.id)).size).toBe(21);
     expect(CONNECTOR_BRANCHES).toHaveLength(5);
     expect(ECOSYSTEM_PRODUCTS).toHaveLength(4);
     expect(ROLE_ITEMS).toHaveLength(3);

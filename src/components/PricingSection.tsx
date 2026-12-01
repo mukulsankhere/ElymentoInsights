@@ -89,9 +89,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className="scroll-mt-[76px] py-6 lg:min-h-[calc(100vh-76px)] lg:flex lg:items-center bg-white"
+      className="scroll-mt-[76px] py-10 lg:py-14 bg-white"
     >
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -100,16 +100,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[860px] mx-auto"
         >
-          <span className="inline-block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#2865B0] mb-1">
-            PRICING PLANS
-          </span>
           <h2 className="font-display font-semibold text-[26px] sm:text-[30px] lg:text-[32px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Transparent Pricing Built to Scale With Your Network
           </h2>
-          <p className="text-[13.5px] leading-[1.45] text-slate-600 mt-1.5 max-w-[740px] mx-auto">
-            Start with daily ERP reporting or upgrade to hourly and near
-            real-time intelligence as your distribution operations expand.
-          </p>
         </motion.div>
 
         {/* 3 Pricing Cards */}
@@ -150,7 +143,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                 <div>
                   {/* Plan Header + Sync Tag */}
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display font-semibold text-[20px] text-[#091B46]">
                       {tier.name}
                     </h3>

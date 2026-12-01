@@ -27,6 +27,7 @@ import {
   computePlanRows,
   computeZoneDealerStats,
 } from '../lib/dashboardMetrics';
+import { ErpDirectoryModal } from './ErpDirectoryModal';
 
 interface HeroSectionProps {
   activeTab: DashboardTabId;
@@ -157,6 +158,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [hoveredPlanIdx, setHoveredPlanIdx] = useState<number | null>(null);
   const [actionedInsightIds, setActionedInsightIds] = useState<string[]>([]);
+  const [showAllErps, setShowAllErps] = useState(false);
 
   const toggleRule = (id: string) => {
     setAutomationRules((prev) =>
@@ -225,19 +227,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <circle cx="145" cy="200" r="3" fill="#2865B0" fillOpacity="0.4" />
       </svg>
 
-      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* LEFT COLUMN */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-3">
-                BUSINESS CONTROL
-              </span>
-              <h1 className="font-display font-semibold text-[40px] sm:text-[50px] xl:text-[58px] leading-[1.06] tracking-[-0.025em] text-[#091B46] text-balance">
+              <h1 className="font-display font-semibold text-[30px] min-[390px]:text-[36px] sm:text-[48px] xl:text-[56px] leading-[1.08] tracking-[-0.025em] text-[#091B46] text-balance">
                 The Intelligence Layer for Your Distribution Business
               </h1>
             </motion.div>
@@ -246,11 +245,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[16px] leading-[1.65] text-[#24395E] max-w-[485px]"
+              className="text-[15.5px] sm:text-[16px] leading-[1.5] text-[#24395E] max-w-[580px]"
             >
-              Connect your ERP, field teams, workflows and distributor network,
-              turning scattered business data into clear priorities and
-              measurable execution.
+              Turn scattered ERP and field data into clear priorities and execution.
             </motion.p>
 
             {!isSignedIn && (
@@ -346,12 +343,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* RIGHT COLUMN: Interactive Console */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative bg-white rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-4 sm:p-5 text-[#091B46]"
+              className="relative bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-3.5 sm:p-5 text-[#091B46]"
             >
               <div className="space-y-2.5 mb-3.5">
                 <div
@@ -453,8 +450,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           )}
                         </div>
 
-                        <div className="relative flex items-center justify-between gap-2">
-                          <div className="w-[166px] h-[178px] shrink-0">
+                        <div className="relative flex flex-col min-[420px]:flex-row items-center min-[420px]:items-stretch justify-between gap-3">
+                          <div className="w-[144px] sm:w-[162px] h-[156px] sm:h-[174px] shrink-0">
                             <svg
                               viewBox="0 0 252 276"
                               className="w-full h-full drop-shadow-xs"
@@ -510,7 +507,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </svg>
                           </div>
 
-                          <div className="flex-1 space-y-2">
+                          <div className="w-full min-w-0 flex-1 space-y-2">
                             <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
                               <div>
                                 <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
@@ -872,7 +869,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       transition={{ duration: 0.2 }}
                       className="space-y-3"
                     >
-                      <div className="grid grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2 sm:gap-2.5">
                         {[
                           { label: 'Active Reps', val: '38 / 42' },
                           { label: 'Outlet Check-ins', val: '142' },
@@ -880,12 +877,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ].map((stat) => (
                           <div
                             key={stat.label}
-                            className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3 text-center"
+                            className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 text-center min-w-0"
                           >
-                            <div className="text-[18px] font-bold text-[#091B46] tabular-nums">
+                            <div className="text-[16px] sm:text-[18px] font-bold text-[#091B46] tabular-nums">
                               {stat.val}
                             </div>
-                            <div className="text-[11px] text-[#5C6B84]">{stat.label}</div>
+                            <div className="text-[11px] text-[#5C6B84] truncate">{stat.label}</div>
                           </div>
                         ))}
                       </div>
@@ -897,20 +894,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         {FIELD_VISITS.map((visit) => (
                           <div
                             key={visit.rep}
-                            className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border border-[#DCE7FA]"
+                            className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-[#DCE7FA]"
                           >
-                            <div className="flex items-start gap-2.5">
+                            <div className="flex items-start gap-2.5 min-w-0">
                               <div className="w-7 h-7 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
                                 <MapPin className="w-3.5 h-3.5" />
                               </div>
-                              <div>
+                              <div className="min-w-0">
                                 <div className="text-[12px] font-semibold text-[#091B46]">
                                   {visit.rep}
                                 </div>
-                                <div className="text-[11px] text-[#5C6B84]">{visit.outlet}</div>
+                                <div className="text-[11px] text-[#5C6B84] truncate">{visit.outlet}</div>
                               </div>
                             </div>
-                            <div className="text-right">
+                            <div className="text-left sm:text-right shrink-0">
                               <div className="text-[11px] font-semibold text-[#15803D]">
                                 {visit.order}
                               </div>
@@ -1125,7 +1122,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               {/* Bottom Interactive ERP Connector Tree */}
               <div className="relative pt-3">
-                <div className="relative h-10 w-full flex items-start justify-center">
+                <div className="relative hidden sm:flex h-10 w-full items-start justify-center">
                   <svg
                     viewBox="0 0 460 44"
                     fill="none"
@@ -1169,7 +1166,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </svg>
                 </div>
 
-                <div className="grid grid-cols-5 gap-2 max-w-[460px] mx-auto">
+                <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-5 gap-2 max-w-[460px] mx-auto">
                   {ERP_CONNECTORS.map((erp) => {
                     const isMore = erp.id === 'more';
                     const isFilteredHere =
@@ -1185,12 +1182,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             const key = erp.id as ErpFilterKey;
                             setErpFilter((prev) => (prev === key ? 'all' : key));
                           } else if (isMore) {
-                            setErpFilter('all');
+                            setShowAllErps(true);
                           }
                         }}
-                        className={`px-2 py-2 rounded-full border text-center flex flex-col items-center justify-center transition-all ${
+                        aria-haspopup={isMore ? 'dialog' : undefined}
+                        aria-expanded={isMore ? showAllErps : undefined}
+                        aria-label={isMore ? 'View all 21+ supported ERPs (& 15 more)' : undefined}
+                        className={`px-2.5 py-2 rounded-full border text-center flex flex-col items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
                           canToggleErp ? 'cursor-pointer' : 'cursor-default'
-                        } ${
+                        } ${isMore ? 'col-span-2 sm:col-span-1' : ''} ${
                           isMore
                             ? 'bg-[#091B46] text-white border-[#091B46] shadow-sm hover:bg-[#12346A]'
                             : isFilteredHere
@@ -1215,6 +1215,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
       </div>
+
+      <ErpDirectoryModal
+        isOpen={showAllErps}
+        activeErpFilter={erpFilter}
+        isSignedIn={isSignedIn}
+        onClose={() => setShowAllErps(false)}
+        onSelectPreviewFilter={(filter) => setErpFilter(filter)}
+        onRequestConnector={() => onOpenDemo('Custom ERP Connector')}
+      />
     </section>
   );
 };

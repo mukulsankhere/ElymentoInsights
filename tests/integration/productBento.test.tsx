@@ -13,6 +13,7 @@ describe('product page Section 3 Bento differentiation', () => {
     );
 
     // 1. Insights: ERP Billing chart + MTD/QTD toggle + Tilted Phone ("Good Morning!")
+    expect(screen.getByText(/Replace manual spreadsheet merges with live sales, margin, and stock clarity\./i)).toBeInTheDocument();
     expect(screen.getByText(/ERP Billing vs Target \(QTD\)/i)).toBeInTheDocument();
     expect(screen.getByText(/Good Morning!/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'MTD' }));
@@ -20,6 +21,7 @@ describe('product page Section 3 Bento differentiation', () => {
 
     // 2. OnField: Live Beat Coverage + Live Route Tracker + Field Visit Execution Log
     rerender(<ProductPage productId="onfield" onOpenDemo={onOpenDemo} />);
+    expect(screen.getByText(/Plan beat routes, verify outlet check-ins, and capture field orders live\./i)).toBeInTheDocument();
     expect(screen.getByText(/Pune South Territory Beat/i)).toBeInTheDocument();
     expect(screen.getByText(/Field Visit Execution Log/i)).toBeInTheDocument();
     expect(screen.queryByText(/Good Morning!/i)).not.toBeInTheDocument();
@@ -31,6 +33,7 @@ describe('product page Section 3 Bento differentiation', () => {
 
     // 3. Workflow: Rule pipeline + Approval Queue + interactive Approve toggle
     rerender(<ProductPage productId="workflow" onOpenDemo={onOpenDemo} />);
+    expect(screen.getByText(/Automate credit approvals, scheme overrides, and exception follow-ups effortlessly\./i)).toBeInTheDocument();
     expect(screen.getByText(/Automated Exception Sign-Offs/i)).toBeInTheDocument();
     expect(screen.getByText(/Workflow Throughput/i)).toBeInTheDocument();
     expect(screen.queryByText(/Pune South Territory Beat/i)).not.toBeInTheDocument();
@@ -42,6 +45,7 @@ describe('product page Section 3 Bento differentiation', () => {
 
     // 4. DMS: Distributor Portal + Depot Stock Fill-Rate + Claims & Dispatch Ledger
     rerender(<ProductPage productId="dms" onOpenDemo={onOpenDemo} />);
+    expect(screen.getByText(/Sync primary billing, distributor closing stock, and claim settlements in one portal\./i)).toBeInTheDocument();
     expect(screen.getByText(/Distributor Portal · Live Ledger/i)).toBeInTheDocument();
     expect(screen.getByText(/Depot Stock Fill-Rate/i)).toBeInTheDocument();
     expect(screen.queryByText(/Automated Exception Sign-Offs/i)).not.toBeInTheDocument();

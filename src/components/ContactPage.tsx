@@ -149,42 +149,42 @@ export const ContactPage: React.FC = () => {
           className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] h-[240px] rounded-full bg-[#2865B0]/15 blur-3xl"
         />
 
-        <div className="relative max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div className="relative max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center max-w-[820px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[32px] sm:text-[40px] lg:text-[44px] leading-[1.12] tracking-[-0.025em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[28px] sm:text-[40px] lg:text-[44px] leading-[1.12] tracking-[-0.025em] text-[#091B46] text-balance">
               Let&apos;s Talk how Elymento Insights can bring control and clarity
               to your business.
             </h1>
+            <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#24395E] mt-3 max-w-[680px] mx-auto">
+              Connect with our team to streamline your ERP reporting and distribution operations.
+            </p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-7 sm:mt-8 rounded-[26px] bg-white border border-[#DCE7FA] shadow-[0_24px_70px_-20px_rgba(9,27,70,0.16)] p-6 sm:p-9 lg:p-10"
+            className="mt-7 sm:mt-8 rounded-[24px] sm:rounded-[26px] bg-white border border-[#DCE7FA] shadow-[0_24px_70px_-20px_rgba(9,27,70,0.16)] p-5 sm:p-9 lg:p-10"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-              <div className="lg:col-span-5 flex flex-col justify-between gap-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12">
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-8 sm:gap-10">
                 <div>
-                  <h2 className="font-display font-semibold text-[28px] sm:text-[32px] leading-tight text-[#091B46]">
+                  <h2 className="font-display font-semibold text-[26px] sm:text-[32px] leading-tight text-[#091B46]">
                     Let&apos;s Connect!
                   </h2>
-                  <p className="text-[16px] leading-[1.7] text-[#24395E] mt-4 max-w-[330px]">
-                    Tell us what you&apos;re looking to improve, and our team will get in touch.
-                  </p>
                 </div>
 
                 <div>
                   <div className="text-[14px] text-[#5C6B84]">Connect with us for support</div>
-                  <div className="mt-1.5 flex items-center gap-3">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3">
                     <a
                       href={`tel:${SUPPORT_PHONE}`}
-                      className="font-display font-semibold text-[24px] sm:text-[26px] text-[#091B46] hover:text-[#2865B0] transition-colors tabular-nums"
+                      className="font-display font-semibold text-[21px] min-[380px]:text-[24px] sm:text-[26px] text-[#091B46] hover:text-[#2865B0] transition-colors tabular-nums"
                     >
                       {SUPPORT_PHONE}
                     </a>
@@ -205,7 +205,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 min-w-0">
                 {!submitted ? (
                   <form onSubmit={handleSubmit} noValidate className="space-y-6">
                     <div>
@@ -334,9 +334,6 @@ export const ContactPage: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center"
           >
-            <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2.5">
-              OUR CONTACT DETAILS
-            </span>
             <h2 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46]">
               Speak With The Elymento Team
             </h2>
@@ -360,7 +357,7 @@ export const ContactPage: React.FC = () => {
                       setActiveDetail(card.id);
                     }
                   }}
-                  className={`group text-left py-9 px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
+                  className={`group text-left py-7 sm:py-9 px-5 sm:px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
                     isSelected
                       ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
                       : 'hover:bg-[#F2F6FE]'
@@ -373,8 +370,8 @@ export const ContactPage: React.FC = () => {
                   >
                     <Icon className="w-5 h-5 stroke-[1.8]" />
                   </div>
-                  <div>
-                    <h3 className="font-display font-semibold text-[21px] text-[#091B46]">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-semibold text-[20px] sm:text-[21px] text-[#091B46]">
                       {card.title}
                     </h3>
                     {card.primary}

@@ -17,10 +17,13 @@ describe('dedicated About, Pricing, and Contact landing pages', () => {
     render(<App />);
 
     const header = screen.getByRole('banner');
-    const desktopNavLabels = within(within(header).getByRole('navigation'))
-      .getAllByRole('button')
-      .map((btn) => btn.textContent?.trim());
+    const desktopNavButtons = within(within(header).getByRole('navigation')).getAllByRole('button');
+    const desktopNavLabels = desktopNavButtons.map((btn) => btn.textContent?.trim());
     expect(desktopNavLabels).toEqual(['Home', 'Products', 'Pricing', 'About', 'Contact']);
+    desktopNavButtons.forEach((btn) => {
+      expect(btn.className).toContain('font-sans');
+      expect(btn.className).not.toContain('font-serif');
+    });
 
     // 1. Dedicated About Landing Page
     await user.click(within(header).getByRole('button', { name: /^About$/i }));
@@ -28,6 +31,9 @@ describe('dedicated About, Pricing, and Contact landing pages', () => {
       await screen.findByRole('heading', {
         name: /Built to Turn Raw ERP Ledgers Into Daily Control/i,
       })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Unify accounting ledgers, field teams, and channel networks in one workspace\./i)
     ).toBeInTheDocument();
     expect(screen.getByText(/Practical Software Designed Around Real Teams/i)).toBeInTheDocument();
 
@@ -40,6 +46,9 @@ describe('dedicated About, Pricing, and Contact landing pages', () => {
       await screen.findByRole('heading', {
         name: /Start With Daily Sync or Scale to Real-Time Intelligence/i,
       })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Transparent per-company plans with automatic ERP sync and zero migration friction\./i)
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Compare Plans at a Glance/i })).toBeInTheDocument();
 
@@ -61,5 +70,8 @@ describe('dedicated About, Pricing, and Contact landing pages', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /Let's Connect!/i })).toBeInTheDocument();
     });
+    expect(
+      screen.getByText(/Connect with our team to streamline your ERP reporting and distribution operations\./i)
+    ).toBeInTheDocument();
   });
 });

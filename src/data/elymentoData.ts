@@ -28,6 +28,20 @@ export interface ErpConnector {
   subtitle?: string;
 }
 
+export type ErpCategory =
+  | 'Accounting & GST'
+  | 'Enterprise ERP'
+  | 'Distribution & Billing'
+  | 'Cloud & D2C';
+
+export interface SupportedErpItem {
+  id: string;
+  name: string;
+  category: ErpCategory;
+  syncMode: string;
+  previewFilter?: 'tally' | 'sap';
+}
+
 export interface EcosystemProduct {
   id: string;
   title: string;
@@ -67,10 +81,7 @@ export interface TestimonialItem {
   initials: string;
   role: string;
   company: string;
-  city: string;
-  erp: string;
   productTag: 'insights' | 'onfield' | 'workflow' | 'dms';
-  productLabel: string;
   outcome: string;
 }
 
@@ -142,6 +153,30 @@ export const ERP_CONNECTORS: ErpConnector[] = [
   { id: 'sap', name: 'SAP', subtitle: 'B1 & S/4HANA' },
   { id: 'zoho', name: 'Zoho', subtitle: 'Books & Inventory' },
   { id: 'more', name: '& 15 more' },
+];
+
+export const ALL_SUPPORTED_ERPS: SupportedErpItem[] = [
+  { id: 'tally-prime', name: 'Tally Prime / ERP 9', category: 'Accounting & GST', syncMode: 'Real-time agent sync', previewFilter: 'tally' },
+  { id: 'busy-accounting', name: 'Busy Accounting', category: 'Accounting & GST', syncMode: 'Bi-directional ledger & stock' },
+  { id: 'sap-b1', name: 'SAP Business One', category: 'Enterprise ERP', syncMode: 'HANA & SQL service layer', previewFilter: 'sap' },
+  { id: 'sap-s4', name: 'SAP S/4HANA', category: 'Enterprise ERP', syncMode: 'OData & RFC bridge', previewFilter: 'sap' },
+  { id: 'zoho-books', name: 'Zoho Books & Inventory', category: 'Cloud & D2C', syncMode: 'Live REST webhook sync' },
+  { id: 'marg-erp', name: 'Marg ERP 9+', category: 'Distribution & Billing', syncMode: 'Batch & GST invoice sync' },
+  { id: 'ms-dynamics', name: 'Microsoft Dynamics 365', category: 'Enterprise ERP', syncMode: 'Dataverse & OData connector' },
+  { id: 'oracle-netsuite', name: 'Oracle NetSuite', category: 'Enterprise ERP', syncMode: 'SuiteTalk API sync' },
+  { id: 'odoo-erp', name: 'Odoo ERP', category: 'Cloud & D2C', syncMode: 'JSON-RPC bi-directional' },
+  { id: 'quickbooks', name: 'QuickBooks Online', category: 'Accounting & GST', syncMode: 'OAuth 2.0 ledger sync' },
+  { id: 'logic-erp', name: 'Logic ERP', category: 'Distribution & Billing', syncMode: 'FMCG & wholesale SQL agent' },
+  { id: 'gofrugal', name: 'Gofrugal POS & DMS', category: 'Distribution & Billing', syncMode: 'Outlet & depot inventory sync' },
+  { id: 'focus-erp', name: 'Focus ERP', category: 'Enterprise ERP', syncMode: 'Multi-branch stock & finance' },
+  { id: 'vyapar', name: 'Vyapar', category: 'Accounting & GST', syncMode: 'GST bill & receivable feed' },
+  { id: 'alignbooks', name: 'AlignBooks', category: 'Cloud & D2C', syncMode: 'Cloud API voucher sync' },
+  { id: 'ramco-erp', name: 'Ramco ERP', category: 'Enterprise ERP', syncMode: 'Enterprise ledger & supply' },
+  { id: 'infor-m3', name: 'Infor M3 / CloudSuite', category: 'Enterprise ERP', syncMode: 'ION API dispatch & orders' },
+  { id: 'swilerp', name: 'SwilERP (Softworld)', category: 'Distribution & Billing', syncMode: 'Pharma & FMCG batch sync' },
+  { id: 'unisolve', name: 'Unisolve (WonderSoft)', category: 'Distribution & Billing', syncMode: 'Distributor claim & billing' },
+  { id: 'profitbooks', name: 'ProfitBooks', category: 'Accounting & GST', syncMode: 'Automated invoice & tax sync' },
+  { id: 'custom-sql', name: 'Custom SQL / REST ERP', category: 'Cloud & D2C', syncMode: 'Scheduled DB view or webhook' },
 ];
 
 export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
@@ -317,58 +352,42 @@ export const FUNDAMENTAL_PILLARS: FundamentalPillar[] = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'velqor',
-    quote:
-      'Before Elymento Insights, our MIS team spent every Monday merging Tally exports in Excel. Now branch margin leaks and 45-day overdue dealers show up at 8 AM automatically.',
+    quote: 'Branch margin leaks and overdue dealers surface at 8 AM automatically.',
     author: 'Rajeshwari Kulkarni',
     initials: 'RK',
     role: 'Director of Operations',
     company: 'Velqor Supply',
-    city: 'Pune',
-    erp: 'Tally Prime',
     productTag: 'insights',
-    productLabel: 'Elymento Insights',
     outcome: '14 hrs/week saved',
   },
   {
     id: 'drayton',
-    quote:
-      'Our regional managers used to rely on evening WhatsApp updates to track beat visits. With OnField, geo-verified outlet check-ins and dormant dealer coverage jumped in six weeks.',
+    quote: 'Geo-verified check-ins lifted dormant dealer coverage in six weeks.',
     author: 'Siddharth Bansal',
     initials: 'SB',
     role: 'VP Sales & Distribution',
     company: 'Drayton Pipes',
-    city: 'Ahmedabad',
-    erp: 'SAP Business One',
     productTag: 'onfield',
-    productLabel: 'Elymento OnField',
     outcome: '+31% beat coverage',
   },
   {
     id: 'solvera',
-    quote:
-      'Credit limit overrides and scheme discounts no longer stall in email threads. Approving exceptions takes minutes with full ledger aging visible right inside Workflow.',
+    quote: 'Credit overrides and scheme approvals moved from email threads to minutes.',
     author: 'Meenakshi Iyer',
     initials: 'MI',
     role: 'Head of Finance & Credit',
     company: 'Solvera Pure Dairy',
-    city: 'Bengaluru',
-    erp: 'Busy Accounting',
     productTag: 'workflow',
-    productLabel: 'Elymento Workflow',
     outcome: '4x faster approvals',
   },
   {
     id: 'krovia',
-    quote:
-      'For the first time we see real closing stock across 380 distributors alongside primary billing. Month-end scheme claim disputes dropped almost overnight.',
+    quote: 'Live closing stock across 380 distributors cut claim disputes overnight.',
     author: 'Harshvardhan Joshi',
     initials: 'HJ',
     role: 'National Channel Lead',
     company: 'Krovia Consumer',
-    city: 'Jaipur',
-    erp: 'Zoho Inventory',
     productTag: 'dms',
-    productLabel: 'Elymento DMS',
     outcome: '99.4% channel sync',
   },
 ];

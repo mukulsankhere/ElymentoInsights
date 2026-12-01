@@ -28,6 +28,7 @@ describe('TestimonialsSection', () => {
 
     await user.click(within(filterList).getByRole('tab', { name: 'All Partners' }));
     expect(screen.getByText(/Rajeshwari Kulkarni/i)).toBeInTheDocument();
+    expect(screen.getByText(/Branch margin leaks and overdue dealers surface at 8 AM automatically\./i)).toBeInTheDocument();
     expect(screen.getByText(/Harshvardhan Joshi/i)).toBeInTheDocument();
   });
 });

@@ -45,9 +45,6 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[760px] mx-auto"
         >
-          <span className="inline-block text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#2865B0] mb-2">
-            WHO IT HELPS
-          </span>
           <h2 className="font-display font-semibold text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Built For Every Role That Runs Your Business
           </h2>

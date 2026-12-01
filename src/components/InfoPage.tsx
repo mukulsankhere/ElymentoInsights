@@ -103,18 +103,9 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'About Us' && (
               <div className="space-y-10">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    ABOUT ELYMENTO INSIGHTS
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
                     Building the Control Layer for Modern Distribution
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[740px]">
-                    Elymento Insights connects ERP ledgers, field sales
-                    activity, internal approvals, and distributor networks into
-                    one operational workspace—helping leaders act on clear
-                    signals instead of chasing spreadsheets.
-                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -175,17 +166,9 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === "We're Hiring" && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    CAREERS AT ELYMENTO
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
                     Join the Team Engineering Distribution Clarity
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[720px]">
-                    We are a focused product and engineering team solving real
-                    operational bottlenecks for high-volume distribution
-                    enterprises.
-                  </p>
                 </div>
 
                 <div className="divide-y divide-[#DCE7FA] border-y border-[#DCE7FA]">
@@ -237,18 +220,9 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Our Story' && (
               <div className="space-y-9">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    OUR STORY
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
                     From Fragmented Spreadsheets to Real-Time Business Control
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[740px]">
-                    Elymento Insights began inside busy distributor warehouses
-                    where business owners had accounting data in Tally or SAP,
-                    field updates in WhatsApp chats, and targets buried in
-                    spreadsheets.
-                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -291,18 +265,9 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Security Statement' && (
               <div className="space-y-9">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    SECURITY &amp; TRUST
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
                     Enterprise-Grade Security for Your Financial &amp; Channel Data
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[740px]">
-                    Distribution intelligence relies on sensitive ledger,
-                    pricing, and dealer receivable records. Every layer of
-                    Elymento Insights is engineered for strict confidentiality
-                    and isolation.
-                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -348,10 +313,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'ToS' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    LEGAL · EFFECTIVE 2026
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46]">
                     Terms of Service
                   </h1>
                 </div>
@@ -396,10 +358,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Privacy Policy' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    PRIVACY · UPDATED 2026
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[44px] leading-[1.15] text-[#091B46]">
                     Privacy Policy
                   </h1>
                 </div>
@@ -449,10 +408,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Blogs' && (
               <div className="space-y-8">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    DISTRIBUTION PLAYBOOKS
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
                     Insights &amp; Field Notes
                   </h1>
                 </div>
@@ -503,17 +459,9 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Newsletter' && (
               <div className="space-y-9">
                 <div>
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#2865B0]">
-                    MONTHLY DISPATCH
-                  </span>
-                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46] mt-2">
+                  <h1 className="font-display font-semibold text-[34px] sm:text-[46px] leading-[1.15] text-[#091B46]">
                     The Elymento Distribution Brief
                   </h1>
-                  <p className="text-[16px] leading-[1.7] text-[#4E5E7A] mt-4 max-w-[700px]">
-                    One concise briefing each month covering dealer retention
-                    benchmarks, credit automation workflows, and ERP reporting
-                    templates.
-                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

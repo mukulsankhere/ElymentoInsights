@@ -234,10 +234,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
+    <div className="min-h-dvh grid grid-cols-1 lg:grid-cols-2 bg-white overflow-x-clip">
       {/* Left Split Pane */}
       <div
-        className="relative overflow-hidden flex flex-col justify-between px-7 sm:px-12 py-8 sm:py-10 text-white"
+        className="relative overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10 text-white"
         style={{
           background:
             'radial-gradient(circle at 82% 28%, rgba(40, 101, 176, 0.45) 0%, rgba(18, 52, 106, 0.85) 38%, #091B46 88%)',
@@ -251,9 +251,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           >
             <BrandLogo size="sm" variant="inverted" />
           </button>
-          <span className="hidden sm:inline-block text-[12.5px] font-medium text-[#DCE7FA]/80 tracking-wide">
-            Smarter Insights. Bigger Impact.
-          </span>
         </div>
 
         <div className="relative z-10 my-10 lg:my-auto max-w-[440px]">
@@ -261,12 +258,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             <span className="block text-white">Track. Decide.</span>
             <span className="block text-[#8FB3EA]">Make It Happen.</span>
           </h1>
-
-          <p className="text-[15px] leading-[1.65] text-[#DCE7FA]/85 mt-4">
-            Unify your ERP ledgers, field sales activity, and distributor network
-            into one workspace. Build clarity, protect margins, and scale growth
-            — all in one place.
-          </p>
 
           <div className="mt-8 space-y-4">
             {AUTH_VALUE_PILLARS.map((pillar) => {
@@ -313,7 +304,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 </div>
               </div>
             </div>
-            <div className="absolute -right-8 bottom-4 w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2865B0] to-[#12346A] border border-[#AEC7F3]/40 shadow-xl flex items-center justify-center text-white">
+            <div className="absolute -right-4 sm:-right-8 bottom-4 w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2865B0] to-[#12346A] border border-[#AEC7F3]/40 shadow-xl flex items-center justify-center text-white">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
@@ -322,7 +313,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
       {/* Right Split Pane */}
       <div
-        className="relative flex flex-col justify-between px-6 sm:px-12 py-8 sm:py-10"
+        className="relative flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10"
         style={{
           background: 'radial-gradient(circle at 90% 10%, rgba(220, 231, 250, 0.9) 0%, #FFFFFF 48%)',
         }}
@@ -472,11 +463,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <h2 className="font-display text-[32px] font-semibold text-[#091B46] leading-tight">
                   {isSignUp ? 'Sign up' : 'Sign in'}
                 </h2>
-                <p className="text-[14.5px] text-[#5C6B84] mt-1.5">
-                  {isSignUp
-                    ? 'Create your workspace and we’ll send you a verification code.'
-                    : "Enter your email and we'll send you a one-time code."}
-                </p>
 
                 <form onSubmit={handleSendCode} noValidate className="mt-6 space-y-4">
                   {isSignUp && (

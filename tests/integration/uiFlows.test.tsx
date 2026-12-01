@@ -65,6 +65,17 @@ describe('full-site user flow integration tests', () => {
     // Logged out state displays Book a Demo CTAs in Header and Hero
     expect(screen.getAllByRole('button', { name: /Book a Demo/i }).length).toBeGreaterThanOrEqual(2);
 
+    // BrandLogo shows wordmark without the rounded-square mark, BUSINESS CONTROL kicker is gone,
+    // and Hero displays only a concise one-liner subtitle
+    const headerBanner = screen.getByRole('banner');
+    expect(within(headerBanner).getByLabelText('Elymento Insights').querySelectorAll('svg')).toHaveLength(1);
+    expect(screen.queryByText(/BUSINESS CONTROL/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ELYMENTO ECOSYSTEM/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/PARTNER STORIES/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/Turn scattered ERP and field data into clear priorities and execution\./i)
+    ).toBeInTheDocument();
+
     // 1. Hero stat detail toggles
     await user.click(screen.getByRole('button', { name: /25\+ Industries/i }));
     expect(screen.getByText(/Pre-built templates for FMCG/i)).toBeInTheDocument();
@@ -178,7 +189,7 @@ describe('full-site user flow integration tests', () => {
     // Footer InfoPage navigation (We're Hiring & Blogs & Newsletter)
     const footer = screen.getByRole('contentinfo');
     await user.click(within(footer).getByRole('button', { name: "We're Hiring" }));
-    expect(await screen.findByText(/CAREERS AT ELYMENTO/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Join the Team Engineering Distribution Clarity/i)).toBeInTheDocument();
     await user.click(screen.getAllByRole('button', { name: /Apply Now/i })[0]);
     expect(screen.getByRole('button', { name: /Interest Noted/i })).toBeInTheDocument();
 
@@ -264,5 +275,56 @@ describe('full-site user flow integration tests', () => {
       '/api/auth/signout',
       expect.objectContaining({ method: 'POST' })
     );
+  });
+
+  it('opens the full 21-ERP directory modal from "& 15 more", supports filtering/search, and dismisses cleanly', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const moreButton = screen.getByRole('button', { name: /& 15 more/i });
+    expect(moreButton).toHaveAttribute('aria-expanded', 'false');
+    await user.click(moreButton);
+
+    const erpDialog = await screen.findByRole('dialog', {
+      name: /All Supported ERPs & Accounting Systems/i,
+    });
+    expect(within(erpDialog).getByText(/Showing 21 of 21 ERPs/i)).toBeInTheDocument();
+    expect(within(erpDialog).getByText('Marg ERP 9+')).toBeInTheDocument();
+    expect(within(erpDialog).getByText('Oracle NetSuite')).toBeInTheDocument();
+
+    // Category filter
+    await user.click(within(erpDialog).getByRole('button', { name: /^Enterprise ERP$/i }));
+    expect(within(erpDialog).getByText(/Showing 7 of 21 ERPs/i)).toBeInTheDocument();
+    expect(within(erpDialog).queryByText('Marg ERP 9+')).not.toBeInTheDocument();
+
+    // Search filter across all categories
+    await user.click(within(erpDialog).getByRole('button', { name: /^All$/i }));
+    await user.type(within(erpDialog).getByLabelText(/Search supported ERPs/i), 'Odoo');
+    expect(within(erpDialog).getByText(/Showing 1 of 21 ERPs/i)).toBeInTheDocument();
+    expect(within(erpDialog).getByText('Odoo ERP')).toBeInTheDocument();
+
+    // Escape closes modal
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('dialog', { name: /All Supported ERPs & Accounting Systems/i })
+      ).not.toBeInTheDocument();
+    });
+
+    // Reopen and use "Preview in console" on Tally Prime
+    await user.click(moreButton);
+    const reopenedDialog = await screen.findByRole('dialog', {
+      name: /All Supported ERPs & Accounting Systems/i,
+    });
+    const previewButtons = within(reopenedDialog).getAllByRole('button', {
+      name: /Preview in console/i,
+    });
+    await user.click(previewButtons[0]);
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('dialog', { name: /All Supported ERPs & Accounting Systems/i })
+      ).not.toBeInTheDocument();
+    });
+    expect(screen.getByText(/Filtered: \(Tally\)/i)).toBeInTheDocument();
   });
 });
