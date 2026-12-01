@@ -17,6 +17,10 @@ describe('dedicated About, Pricing, and Contact landing pages', () => {
     render(<App />);
 
     const header = screen.getByRole('banner');
+    const desktopNavLabels = within(within(header).getByRole('navigation'))
+      .getAllByRole('button')
+      .map((btn) => btn.textContent?.trim());
+    expect(desktopNavLabels).toEqual(['Home', 'Products', 'Pricing', 'About', 'Contact']);
 
     // 1. Dedicated About Landing Page
     await user.click(within(header).getByRole('button', { name: /^About$/i }));

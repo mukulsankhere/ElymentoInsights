@@ -79,14 +79,14 @@ export const Header: React.FC<HeaderProps> = ({
       onSelect: () => closeMenusAndRun(() => onNavigate('home')),
     },
     {
-      label: 'About',
-      isActive: activePage === 'about',
-      onSelect: () => closeMenusAndRun(() => onNavigate('about')),
-    },
-    {
       label: 'Pricing',
       isActive: activePage === 'pricing',
       onSelect: () => closeMenusAndRun(() => onNavigate('pricing')),
+    },
+    {
+      label: 'About',
+      isActive: activePage === 'about',
+      onSelect: () => closeMenusAndRun(() => onNavigate('about')),
     },
     {
       label: 'Contact',
