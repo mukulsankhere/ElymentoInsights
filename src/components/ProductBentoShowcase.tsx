@@ -83,10 +83,10 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'insights': {
         const bars = INSIGHTS_QUARTER_BARS[insightsPeriod];
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
+          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
+              <div className="min-w-0">
+                <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
                   {spec.bento.visibilityTitle}
                 </h3>
                 <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -98,7 +98,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                     type="button"
                     aria-pressed={insightsPeriod === period}
                     onClick={() => setInsightsPeriod(period)}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-3 py-2 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                       insightsPeriod === period
                         ? 'bg-[#091B46] text-white'
                         : 'text-[#4E5E7A] hover:text-[#091B46]'
@@ -113,7 +113,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-4">
               <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pb-3 border-b border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
-                  <div key={kpi.label}>
+                  <div key={kpi.label} className="min-w-0">
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
                     <div className="text-[13px] font-bold text-[#091B46] mt-0.5 tabular-nums">
                       {kpi.value}
@@ -123,7 +123,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-[10.5px] text-[#5C6B84] mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#5C6B84] mb-2">
                   <span>ERP Billing vs Target ({insightsPeriod})</span>
                   <span className="font-semibold text-[#15803D] inline-flex items-center gap-1">
                     <TrendingUp className="w-3 h-3" />
@@ -155,9 +155,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'onfield':
         return (
-          <div className="rounded-[24px] bg-[#F2F6FE] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
+          <div className="rounded-[24px] bg-[#F2F6FE] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
+            <div className="min-w-0">
+              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
               <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -166,7 +166,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-3.5">
               <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pb-3 border-b border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
-                  <div key={kpi.label}>
+                  <div key={kpi.label} className="min-w-0">
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
                     <div className="text-[13px] font-bold text-[#091B46] mt-0.5 tabular-nums">
                       {kpi.value}
@@ -178,9 +178,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               <div className="space-y-2.5">
                 {ONFIELD_BEATS.map((beat) => (
                   <div key={beat.route}>
-                    <div className="flex items-center justify-between text-[11px] mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] mb-1">
                       <span className="font-medium text-[#091B46]">{beat.route}</span>
-                      <span className="text-[#5C6B84] tabular-nums">
+                      <span className="text-[#5C6B84] tabular-nums whitespace-nowrap">
                         {beat.completed}/{beat.total} outlets ({beat.pct}%)
                       </span>
                     </div>
@@ -199,9 +199,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'workflow':
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
+          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
+            <div className="min-w-0">
+              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
               <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -210,8 +210,8 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
                 {WORKFLOW_PIPELINE.map((step, idx) => (
-                  <div key={step.stage} className="flex flex-col sm:flex-row sm:items-center gap-1.5">
-                    <div className="w-full flex-1 rounded-xl bg-[#F2F6FE] border border-[#DCE7FA] p-2.5">
+                  <div key={step.stage} className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1.5">
+                    <div className="w-full min-w-0 flex-1 rounded-xl bg-[#F2F6FE] border border-[#DCE7FA] p-2.5">
                       <div className="text-[9.5px] font-semibold text-[#2865B0]">{step.stage}</div>
                       <div className="text-[11.5px] font-bold text-[#091B46] mt-0.5 truncate tabular-nums">
                         {step.value}
@@ -227,7 +227,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
               <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pt-2 border-t border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
-                  <div key={kpi.label}>
+                  <div key={kpi.label} className="min-w-0">
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
                     <div className="text-[13px] font-bold text-[#091B46] mt-0.5 tabular-nums">
                       {kpi.value}
@@ -241,9 +241,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
 
       case 'dms':
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46]">
+          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
+            <div className="min-w-0">
+              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
               <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -252,7 +252,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             <div className="mt-6 bg-white rounded-2xl border border-[#DCE7FA] p-4 space-y-4">
               <div className="grid grid-cols-1 min-[390px]:grid-cols-3 gap-2.5 sm:gap-3 pb-3 border-b border-[#EBF1FD]">
                 {spec.bento.kpis.map((kpi) => (
-                  <div key={kpi.label}>
+                  <div key={kpi.label} className="min-w-0">
                     <div className="text-[10px] text-[#5C6B84] truncate">{kpi.label}</div>
                     <div className="text-[13px] font-bold text-[#091B46] mt-0.5 tabular-nums">
                       {kpi.value}
@@ -264,9 +264,9 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               <div className="space-y-2.5">
                 {DMS_CHANNEL_TIERS.map((row) => (
                   <div key={row.tier}>
-                    <div className="flex items-center justify-between text-[10.5px] text-[#4E5E7A] mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10.5px] text-[#4E5E7A] mb-1">
                       <span className="font-semibold text-[#091B46]">{row.tier}</span>
-                      <span className="tabular-nums">
+                      <span className="tabular-nums whitespace-nowrap">
                         Primary {row.primary}% · Secondary {row.secondary}%
                       </span>
                     </div>
@@ -362,8 +362,8 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
           {renderVisualGraphic()}
         </div>
 
-        <div className="relative z-10 max-w-[290px]">
-          <h3 className="font-display font-semibold text-[24px] text-white">
+        <div className="relative z-10 max-w-full sm:max-w-[290px]">
+          <h3 className="font-display font-semibold text-[22px] sm:text-[24px] text-white">
             {spec.bento.signalsTitle}
           </h3>
           <p className="text-[14px] text-[#DCE7FA] mt-2 leading-relaxed">
@@ -379,7 +379,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                 type="button"
                 aria-pressed={activeSignalIdx === i}
                 onClick={() => onSelectSignal(i)}
-                className={`px-3 py-1.5 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
+                className={`px-3 py-2 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
                   activeSignalIdx === i
                     ? 'bg-white text-[#091B46] border-white font-semibold'
                     : 'bg-white/10 border-white/20 text-[#DCE7FA] hover:bg-white/20'
@@ -389,14 +389,14 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               </button>
             ))}
           </div>
-          <div className="rounded-xl bg-white/12 border border-white/15 px-3.5 py-2.5 text-[11.5px] text-white flex items-center justify-between gap-2">
-            <span className="truncate">
+          <div className="rounded-xl bg-white/12 border border-white/15 px-3.5 py-2.5 text-[11.5px] text-white flex flex-wrap items-center justify-between gap-2">
+            <span className="min-w-0 truncate">
               Active signal: <strong>{spec.bento.signalBadges[activeSignalIdx]}</strong>
             </span>
             <button
               type="button"
               onClick={onInspect}
-              className="text-[11px] font-semibold text-[#AEC7F3] hover:text-white underline shrink-0 cursor-pointer"
+              className="py-1 text-[11px] font-semibold text-[#AEC7F3] hover:text-white underline shrink-0 cursor-pointer"
             >
               Inspect
             </button>
@@ -508,14 +508,14 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'onfield':
         return (
           <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EBF1FD]">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EBF1FD]">
+              <div className="min-w-0">
                 <div className="text-[11px] font-semibold text-[#2865B0]">LIVE ROUTE TRACKER</div>
                 <div className="font-display font-semibold text-[18px] text-[#091B46]">
                   Pune South Territory Beat
                 </div>
               </div>
-              <div className="text-right">
+              <div className="text-left sm:text-right shrink-0">
                 <div className="text-[10px] text-[#5C6B84]">{spec.bento.mobileOutletLabel}</div>
                 <div className="text-[18px] font-bold text-[#091B46] tabular-nums">
                   {spec.bento.mobileOutletCount}
@@ -591,14 +591,14 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'workflow':
         return (
           <div className="w-full max-w-[440px] rounded-[24px] bg-white border border-[#C2D4F6] shadow-[0_22px_54px_-18px_rgba(9,27,70,0.2)] p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EBF1FD]">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EBF1FD]">
+              <div className="min-w-0">
                 <div className="text-[11px] font-semibold text-[#2865B0]">APPROVAL QUEUE</div>
                 <div className="font-display font-semibold text-[18px] text-[#091B46]">
                   Automated Exception Sign-Offs
                 </div>
               </div>
-              <div className="rounded-xl bg-[#091B46] text-white px-3 py-1.5 text-right">
+              <div className="rounded-xl bg-[#091B46] text-white px-3 py-1.5 text-right shrink-0">
                 <div className="text-[9.5px] text-[#AEC7F3]">{spec.bento.mobileOutletLabel}</div>
                 <div className="text-[15px] font-bold leading-none mt-0.5 tabular-nums">
                   {spec.bento.mobileOutletCount}
@@ -610,14 +610,14 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               {mobileTasks.map((t, idx) => (
                 <div
                   key={t.id}
-                  className="rounded-xl border border-[#DCE7FA] bg-[#F8FAFE] px-3.5 py-3 flex items-center justify-between gap-3"
+                  className="rounded-xl border border-[#DCE7FA] bg-[#F8FAFE] px-3.5 py-3 flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="text-[12.5px] font-semibold text-[#091B46] truncate">
                       {t.label}
                     </div>
                     <div className="text-[10.5px] text-[#5C6B84] flex items-center gap-1.5 mt-0.5">
-                      <Clock className="w-3 h-3 text-[#2865B0]" />
+                      <Clock className="w-3 h-3 text-[#2865B0] shrink-0" />
                       <span>SLA Window: {idx === 0 ? '8 mins' : idx === 1 ? '14 mins' : '22 mins'}</span>
                     </div>
                   </div>
@@ -626,7 +626,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                     role="checkbox"
                     aria-checked={t.done}
                     onClick={() => onToggleTask(t.id)}
-                    className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
+                    className={`px-3 py-2 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
                       t.done
                         ? 'bg-[#E2F6E7] text-[#15803D]'
                         : 'bg-[#091B46] hover:bg-[#12346A] text-white'
@@ -691,12 +691,12 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               <div className="rounded-xl border border-[#DCE7FA] p-3 space-y-2">
                 <div className="flex items-center justify-between text-[11px] font-semibold text-[#091B46]">
                   <span>Depot Stock Fill-Rate</span>
-                  <span className="text-[#2865B0]">Live Sync</span>
+                  <span className="text-[#2865B0] shrink-0">Live Sync</span>
                 </div>
                 {DMS_DEPOT_HEALTH.map((item) => (
                   <div key={item.depot} className="flex items-center gap-2 sm:gap-2.5 text-[11px]">
-                    <span className="w-20 sm:w-28 text-[#4E5E7A] truncate">{item.depot}</span>
-                    <div className="flex-1 h-1.5 rounded-full bg-[#EBF1FD] overflow-hidden">
+                    <span className="w-20 sm:w-28 shrink-0 text-[#4E5E7A] truncate">{item.depot}</span>
+                    <div className="flex-1 min-w-0 h-1.5 rounded-full bg-[#EBF1FD] overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
                           item.fillRate >= 80 ? 'bg-[#2865B0]' : 'bg-[#D97706]'
@@ -704,7 +704,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                         style={{ width: `${item.fillRate}%` }}
                       />
                     </div>
-                    <span className="w-8 text-right font-semibold text-[#091B46] tabular-nums">
+                    <span className="w-8 shrink-0 text-right font-semibold text-[#091B46] tabular-nums">
                       {item.fillRate}%
                     </span>
                   </div>

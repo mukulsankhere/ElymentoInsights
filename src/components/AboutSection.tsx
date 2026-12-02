@@ -53,10 +53,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 space-y-4"
+            className="lg:col-span-6 min-w-0 space-y-4"
           >
             <div>
-              <h2 className="font-display font-semibold text-[26px] sm:text-[34px] lg:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+              <h2 className="font-display font-semibold text-[clamp(1.625rem,3.2vw,2.25rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
                 Engineering Operational Clarity for Distribution Businesses
               </h2>
             </div>
@@ -69,9 +69,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl bg-white border border-[#AEC7F3]/80 px-3.5 py-3 shadow-[0_6px_18px_-10px_rgba(9,27,70,0.14)]"
+                  className="min-w-0 rounded-2xl bg-white border border-[#AEC7F3]/80 px-3.5 py-3 shadow-[0_6px_18px_-10px_rgba(9,27,70,0.14)]"
                 >
-                  <div className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46] leading-none tabular-nums">
+                  <div className="font-display font-semibold text-[22px] sm:text-[24px] text-[#091B46] leading-[1.15] tabular-nums">
                     {stat.val}
                   </div>
                   <div className="text-[11.5px] font-medium text-slate-600 mt-1">
@@ -85,10 +85,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <button
                 type="button"
                 onClick={onViewPricing}
-                className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold transition-all shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] active:scale-[0.97] cursor-pointer"
+                className="group min-h-[44px] inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold transition-all shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] active:scale-[0.97] cursor-pointer"
               >
                 <span>View Pricing Plans</span>
-                <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                 </span>
               </button>
@@ -96,7 +96,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenDemo('About Elymento Overview')}
-                className="px-5 py-2 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#C2D4F6] text-[13.5px] font-semibold transition-colors active:scale-[0.97] cursor-pointer"
+                className="min-h-[44px] px-5 py-2 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#C2D4F6] text-[13.5px] font-semibold transition-colors active:scale-[0.97] cursor-pointer"
               >
                 Talk to Our Team
               </button>
@@ -104,7 +104,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </motion.div>
 
           {/* RIGHT: Interactive 3-Pillar Architecture Cards */}
-          <div className="lg:col-span-6 space-y-2.5">
+          <div className="lg:col-span-6 min-w-0 space-y-2.5">
             {ABOUT_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               const isSelected = selectedPillarId === pillar.id;

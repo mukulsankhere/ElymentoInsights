@@ -146,7 +146,7 @@ export const ContactPage: React.FC = () => {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] h-[240px] rounded-full bg-[#2865B0]/15 blur-3xl"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] max-w-[100vw] h-[240px] rounded-full bg-[#2865B0]/15 blur-3xl"
         />
 
         <div className="relative max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -156,7 +156,7 @@ export const ContactPage: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center max-w-[820px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[44px] leading-[1.12] tracking-[-0.025em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[clamp(1.625rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.025em] text-[#091B46] text-balance">
               Let&apos;s Talk how Elymento Insights can bring control and clarity
               to your business.
             </h1>
@@ -184,7 +184,7 @@ export const ContactPage: React.FC = () => {
                   <div className="mt-1.5 flex flex-wrap items-center gap-3">
                     <a
                       href={`tel:${SUPPORT_PHONE}`}
-                      className="font-display font-semibold text-[21px] min-[380px]:text-[24px] sm:text-[26px] text-[#091B46] hover:text-[#2865B0] transition-colors tabular-nums"
+                      className="font-display font-semibold text-[clamp(1.25rem,4.5vw,1.625rem)] text-[#091B46] hover:text-[#2865B0] transition-colors tabular-nums break-words"
                     >
                       {SUPPORT_PHONE}
                     </a>
@@ -193,7 +193,7 @@ export const ContactPage: React.FC = () => {
                       onClick={handleCopyPhone}
                       aria-label="Copy support phone number"
                       title="Copy number"
-                      className="w-8 h-8 rounded-full border border-[#DCE7FA] flex items-center justify-center text-[#5C6B84] hover:text-[#091B46] hover:border-[#2865B0] transition-colors cursor-pointer"
+                      className="w-11 h-11 rounded-full border border-[#DCE7FA] flex items-center justify-center shrink-0 text-[#5C6B84] hover:text-[#091B46] hover:border-[#2865B0] transition-colors cursor-pointer"
                     >
                       {copiedPhone ? (
                         <Check className="w-3.5 h-3.5 text-[#15803D]" />
@@ -277,11 +277,11 @@ export const ContactPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] active:scale-[0.98] cursor-pointer"
+                        className="group min-h-[44px] inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] active:scale-[0.98] cursor-pointer"
                       >
                         {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                         <span>{isSubmitting ? 'Submitting...' : 'Submit now'}</span>
-                        <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                         </span>
                       </button>
@@ -334,7 +334,7 @@ export const ContactPage: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center"
           >
-            <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46]">
+            <h2 className="font-display font-semibold text-[clamp(1.625rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46]">
               Speak With The Elymento Team
             </h2>
           </motion.div>
@@ -416,20 +416,20 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#091B46] text-white text-[12px] font-semibold hover:bg-[#12346A] transition-colors cursor-pointer self-start sm:self-auto"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#091B46] text-white text-[12px] font-semibold hover:bg-[#12346A] transition-colors cursor-pointer self-start sm:self-auto shrink-0"
                 >
                   {copiedPhone ? 'Copied!' : 'Copy Number'}
                 </button>
               </>
             ) : (
               <>
-                <span>
+                <span className="min-w-0 break-words">
                   <strong>Email Desk:</strong> Send ERP integration requirements or RFPs to{' '}
                   <span className="font-semibold">{SUPPORT_EMAIL}</span>.
                 </span>
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#091B46] text-white text-[12px] font-semibold hover:bg-[#12346A] transition-colors self-start sm:self-auto"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#091B46] text-white text-[12px] font-semibold hover:bg-[#12346A] transition-colors self-start sm:self-auto shrink-0"
                 >
                   Compose Email
                 </a>

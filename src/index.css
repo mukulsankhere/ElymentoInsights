@@ -16,6 +16,18 @@
     max-width: 100%;
   }
 
+  img,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  svg {
+    max-width: 100%;
+  }
+
   h1,
   h2,
   h3,

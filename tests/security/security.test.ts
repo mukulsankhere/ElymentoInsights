@@ -104,11 +104,16 @@ describe('security & vulnerability regression tests', () => {
     });
     expect(forgedMe.status).toBe(401);
 
-    // Sign in legitimately
+    // Sign up legitimately before verifying OTP & testing token security
     await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'sec@apex.in', mode: 'signin' }),
+      body: JSON.stringify({
+        email: 'sec@apex.in',
+        mode: 'signup',
+        fullName: 'Sec Tester',
+        companyName: 'Apex Security',
+      }),
     });
     const verifyRes = await fetch(`${srv.baseUrl}/api/auth/verify-otp`, {
       method: 'POST',

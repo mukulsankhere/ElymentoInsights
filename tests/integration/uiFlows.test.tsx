@@ -214,13 +214,19 @@ describe('full-site user flow integration tests', () => {
     const header = screen.getByRole('banner');
     await user.click(within(header).getAllByRole('button', { name: /^Sign up$/i })[0]);
 
-    // Validation check on empty Sign up submission
+    // Unregistered user trying Sign in is blocked and offered quick switch to Sign up
+    await user.click(screen.getAllByRole('button', { name: /^Sign in$/i })[0]);
+    await user.type(screen.getByLabelText(/^Email$/i), 'mukul@elymento.ai');
+    await user.click(screen.getByRole('button', { name: /Send code/i }));
+    expect(await screen.findByText(/No account found for this email/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Create an account with this email/i }));
+
+    // Validation check on empty Sign up submission (email stays prefilled, full name required)
     await user.click(screen.getByRole('button', { name: /Create account/i }));
     expect(screen.getByText(/Please enter your full name/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Full name/i), 'Mukul Gurjar');
     await user.type(screen.getByLabelText(/Company name/i), 'Elymento Corp');
-    await user.type(screen.getByLabelText(/^Email$/i), 'mukul@elymento.ai');
     await user.click(screen.getByRole('button', { name: /Create account/i }));
 
     // OTP step rendered after POST /api/auth/send-otp

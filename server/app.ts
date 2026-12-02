@@ -3,6 +3,8 @@ import type { NextFunction, Request, Response } from 'express';
 import { createAuthService } from './authService.ts';
 import type { AuthServiceOptions } from './authService.ts';
 import { createLeadsService } from './leadsService.ts';
+import { createDatabase } from './db.ts';
+import type { AppDatabase } from './db.ts';
 import { hasLiveEmailConfig, sendOtpEmail } from './mailer.ts';
 
 export interface CreateApiAppOptions extends Partial<AuthServiceOptions> {
@@ -13,14 +15,16 @@ export interface CreateApiAppOptions extends Partial<AuthServiceOptions> {
 export function createApiApp(options: CreateApiAppOptions = {}) {
   const isProduction = options.isProduction ?? process.env.NODE_ENV === 'production';
   const checkLiveEmail = options.isLiveEmailConfigured ?? hasLiveEmailConfig;
+  const db: AppDatabase = options.db ?? createDatabase(options.dbPath);
 
   const authService = createAuthService({
+    db,
     now: options.now,
     sessionSecret: options.sessionSecret ?? process.env.SESSION_SECRET,
     generateOtp: options.generateOtp,
     mailer: options.mailer ?? sendOtpEmail,
   });
-  const leadsService = createLeadsService({ now: options.now });
+  const leadsService = createLeadsService({ db, now: options.now });
 
   const app = express();
   app.disable('x-powered-by');

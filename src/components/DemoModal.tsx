@@ -114,28 +114,31 @@ export const DemoModal: React.FC<DemoModalProps> = ({
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-[520px] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain bg-white rounded-3xl border border-[#C2D4F6] shadow-[0_28px_64px_-16px_rgba(9,27,70,0.3)] p-5 sm:p-8 z-10"
           >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close modal"
-              className="sticky sm:absolute top-0 sm:top-5 right-0 sm:right-5 ml-auto w-9 h-9 rounded-full border border-[#DCE7FA] bg-white flex items-center justify-center text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE] transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
             {!submitted ? (
               <>
-                <h3
-                  id="demo-modal-title"
-                  className="font-display font-semibold text-[28px] leading-tight text-[#091B46]"
-                >
-                  See Elymento Insights on Your Data
-                </h3>
-                {initialFocus && (
-                  <div className="mt-2 inline-block text-[12.5px] font-semibold text-[#2865B0]">
-                    {initialFocus}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h3
+                      id="demo-modal-title"
+                      className="font-display font-semibold text-[clamp(1.375rem,3vw,1.75rem)] leading-tight text-[#091B46]"
+                    >
+                      See Elymento Insights on Your Data
+                    </h3>
+                    {initialFocus && (
+                      <div className="mt-2 inline-block text-[12.5px] font-semibold text-[#2865B0] break-words max-w-full">
+                        {initialFocus}
+                      </div>
+                    )}
                   </div>
-                )}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close modal"
+                    className="w-11 h-11 rounded-full border border-[#DCE7FA] bg-white flex items-center justify-center text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE] transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
 
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -244,42 +247,54 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-3 py-3 px-6 rounded-full bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[15px] font-semibold transition-all shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] cursor-pointer"
+                    className="min-h-[44px] w-full flex items-center justify-center gap-3 py-3 px-6 rounded-full bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[15px] font-semibold transition-all shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] cursor-pointer"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>{isSubmitting ? 'Submitting...' : 'Confirm Demo Request'}</span>
-                    <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0">
                       <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                     </span>
                   </button>
                 </form>
               </>
             ) : (
-              <div className="py-6 text-center">
-                <div className="w-14 h-14 rounded-full bg-[#E2F6E7] text-[#15803D] flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close modal"
+                    className="w-11 h-11 rounded-full border border-[#DCE7FA] bg-white flex items-center justify-center text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE] transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <h3 className="font-display font-semibold text-[26px] text-[#091B46]">
-                  Demo Request Confirmed
-                </h3>
-                <p className="text-[14px] text-[#5C6B84] mt-2 max-w-[380px] mx-auto leading-relaxed">
-                  Thank you, <span className="font-semibold text-[#091B46]">{name}</span>. Our solutions team has prepared a{' '}
-                  <span className="font-semibold text-[#091B46]">{erp}</span> integration preview for{' '}
-                  <span className="font-semibold text-[#091B46]">{company}</span> and will reach out at{' '}
-                  <span className="font-medium text-[#091B46]">{email}</span>.
-                </p>
-                {referenceId && (
-                  <div className="mt-3 text-[12px] font-semibold text-[#2865B0] tabular-nums">
-                    Reference: {referenceId}
+                <div className="pb-6 pt-1 text-center">
+                  <div className="w-14 h-14 rounded-full bg-[#E2F6E7] text-[#15803D] flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="w-8 h-8" />
                   </div>
-                )}
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="mt-6 px-6 py-2.5 rounded-full bg-[#091B46] text-white text-[14px] font-semibold hover:bg-[#12346A] transition-colors cursor-pointer"
-                >
-                  Back to Elymento Insights
-                </button>
+                  <h3 className="font-display font-semibold text-[clamp(1.375rem,3vw,1.625rem)] text-[#091B46]">
+                    Demo Request Confirmed
+                  </h3>
+                  <p className="text-[14px] text-[#5C6B84] mt-2 max-w-[380px] mx-auto leading-relaxed">
+                    Thank you, <span className="font-semibold text-[#091B46]">{name}</span>. Our solutions team has prepared a{' '}
+                    <span className="font-semibold text-[#091B46]">{erp}</span> integration preview for{' '}
+                    <span className="font-semibold text-[#091B46]">{company}</span> and will reach out at{' '}
+                    <span className="font-medium text-[#091B46]">{email}</span>.
+                  </p>
+                  {referenceId && (
+                    <div className="mt-3 text-[12px] font-semibold text-[#2865B0] tabular-nums">
+                      Reference: {referenceId}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="min-h-[44px] mt-6 px-6 py-2.5 rounded-full bg-[#091B46] text-white text-[14px] font-semibold hover:bg-[#12346A] transition-colors cursor-pointer"
+                  >
+                    Back to Elymento Insights
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>

@@ -6,10 +6,11 @@ import {
   validateContactForm,
   validateDemoForm,
 } from '../src/lib/validation.ts';
+import { createDatabase } from './db.ts';
+import type { AppDatabase } from './db.ts';
 
 export const LEAD_RATE_WINDOW_MS = 15 * 60 * 1000;
 export const MAX_LEADS_PER_IP_WINDOW = 15;
-const MAX_STORED_LEADS = 1000;
 
 const ALLOWED_ERPS = new Set(['Tally', 'Busy', 'SAP', 'Zoho', 'Other']);
 const ALLOWED_SCALES = new Set([
@@ -32,10 +33,32 @@ export interface LeadSubmission {
   createdAt: string;
 }
 
-export function createLeadsService(options: { now?: () => number } = {}) {
+interface LeadRow {
+  id: string;
+  type: 'contact' | 'demo';
+  name: string;
+  email: string;
+  phone: string;
+  company: string | null;
+  erp: string | null;
+  team_size: string | null;
+  focus: string | null;
+  message: string | null;
+  created_at: string;
+}
+
+export function createLeadsService(options: { db?: AppDatabase; dbPath?: string; now?: () => number } = {}) {
+  const db = options.db ?? createDatabase(options.dbPath);
   const now = options.now ?? (() => Date.now());
   const ipRateStore = new Map<string, number[]>();
-  const submissions: LeadSubmission[] = [];
+
+  const insertLeadStmt = db.prepare(`
+    INSERT INTO leads (id, type, name, email, phone, company, erp, team_size, focus, message, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const listLeadsStmt = db.prepare(
+    'SELECT id, type, name, email, phone, company, erp, team_size, focus, message, created_at FROM leads ORDER BY rowid ASC'
+  );
 
   function checkAndRecordRateLimit(clientIp: string): boolean {
     const currentMs = now();
@@ -60,10 +83,19 @@ export function createLeadsService(options: { now?: () => number } = {}) {
   }
 
   function recordLead(entry: LeadSubmission) {
-    submissions.push(entry);
-    if (submissions.length > MAX_STORED_LEADS) {
-      submissions.shift();
-    }
+    insertLeadStmt.run(
+      entry.id,
+      entry.type,
+      entry.name,
+      entry.email,
+      entry.phone,
+      entry.company ?? null,
+      entry.erp ?? null,
+      entry.teamSize ?? null,
+      entry.focus ?? null,
+      entry.message ?? null,
+      entry.createdAt
+    );
   }
 
   function submitContact(
@@ -172,9 +204,26 @@ export function createLeadsService(options: { now?: () => number } = {}) {
     };
   }
 
+  function listSubmissions(): LeadSubmission[] {
+    const rows = listLeadsStmt.all() as unknown as LeadRow[];
+    return rows.map((row) => ({
+      id: row.id,
+      type: row.type,
+      name: row.name,
+      email: row.email,
+      phone: row.phone,
+      company: row.company ?? undefined,
+      erp: row.erp ?? undefined,
+      teamSize: row.team_size ?? undefined,
+      focus: row.focus ?? undefined,
+      message: row.message ?? undefined,
+      createdAt: row.created_at,
+    }));
+  }
+
   return {
     submitContact,
     submitDemo,
-    listSubmissions: () => [...submissions],
+    listSubmissions,
   };
 }

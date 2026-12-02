@@ -6,13 +6,19 @@ export type DashboardTabId =
   | 'automation'
   | 'task';
 
+export type ErpCategory =
+  | 'Accounting & GST'
+  | 'Enterprise ERP'
+  | 'Distribution & Billing'
+  | 'Cloud & D2C';
+
 export interface DashboardTab {
   id: DashboardTabId;
   label: string;
 }
 
 export interface MapZone {
-  id: string;
+  id: 'north' | 'west' | 'central' | 'east' | 'south';
   name: string;
   color: string;
   inactiveDealers: number;
@@ -28,13 +34,7 @@ export interface ErpConnector {
   subtitle?: string;
 }
 
-export type ErpCategory =
-  | 'Accounting & GST'
-  | 'Enterprise ERP'
-  | 'Distribution & Billing'
-  | 'Cloud & D2C';
-
-export interface SupportedErpItem {
+export interface SupportedErp {
   id: string;
   name: string;
   category: ErpCategory;
@@ -43,7 +43,7 @@ export interface SupportedErpItem {
 }
 
 export interface EcosystemProduct {
-  id: string;
+  id: 'insights' | 'onfield' | 'workflow' | 'dms';
   title: string;
   description: string;
   iconType: 'insights' | 'onfield' | 'workflow' | 'dms';
@@ -155,28 +155,136 @@ export const ERP_CONNECTORS: ErpConnector[] = [
   { id: 'more', name: '& 15 more' },
 ];
 
-export const ALL_SUPPORTED_ERPS: SupportedErpItem[] = [
-  { id: 'tally-prime', name: 'Tally Prime / ERP 9', category: 'Accounting & GST', syncMode: 'Real-time agent sync', previewFilter: 'tally' },
-  { id: 'busy-accounting', name: 'Busy Accounting', category: 'Accounting & GST', syncMode: 'Bi-directional ledger & stock' },
-  { id: 'sap-b1', name: 'SAP Business One', category: 'Enterprise ERP', syncMode: 'HANA & SQL service layer', previewFilter: 'sap' },
-  { id: 'sap-s4', name: 'SAP S/4HANA', category: 'Enterprise ERP', syncMode: 'OData & RFC bridge', previewFilter: 'sap' },
-  { id: 'zoho-books', name: 'Zoho Books & Inventory', category: 'Cloud & D2C', syncMode: 'Live REST webhook sync' },
-  { id: 'marg-erp', name: 'Marg ERP 9+', category: 'Distribution & Billing', syncMode: 'Batch & GST invoice sync' },
-  { id: 'ms-dynamics', name: 'Microsoft Dynamics 365', category: 'Enterprise ERP', syncMode: 'Dataverse & OData connector' },
-  { id: 'oracle-netsuite', name: 'Oracle NetSuite', category: 'Enterprise ERP', syncMode: 'SuiteTalk API sync' },
-  { id: 'odoo-erp', name: 'Odoo ERP', category: 'Cloud & D2C', syncMode: 'JSON-RPC bi-directional' },
-  { id: 'quickbooks', name: 'QuickBooks Online', category: 'Accounting & GST', syncMode: 'OAuth 2.0 ledger sync' },
-  { id: 'logic-erp', name: 'Logic ERP', category: 'Distribution & Billing', syncMode: 'FMCG & wholesale SQL agent' },
-  { id: 'gofrugal', name: 'Gofrugal POS & DMS', category: 'Distribution & Billing', syncMode: 'Outlet & depot inventory sync' },
-  { id: 'focus-erp', name: 'Focus ERP', category: 'Enterprise ERP', syncMode: 'Multi-branch stock & finance' },
-  { id: 'vyapar', name: 'Vyapar', category: 'Accounting & GST', syncMode: 'GST bill & receivable feed' },
-  { id: 'alignbooks', name: 'AlignBooks', category: 'Cloud & D2C', syncMode: 'Cloud API voucher sync' },
-  { id: 'ramco-erp', name: 'Ramco ERP', category: 'Enterprise ERP', syncMode: 'Enterprise ledger & supply' },
-  { id: 'infor-m3', name: 'Infor M3 / CloudSuite', category: 'Enterprise ERP', syncMode: 'ION API dispatch & orders' },
-  { id: 'swilerp', name: 'SwilERP (Softworld)', category: 'Distribution & Billing', syncMode: 'Pharma & FMCG batch sync' },
-  { id: 'unisolve', name: 'Unisolve (WonderSoft)', category: 'Distribution & Billing', syncMode: 'Distributor claim & billing' },
-  { id: 'profitbooks', name: 'ProfitBooks', category: 'Accounting & GST', syncMode: 'Automated invoice & tax sync' },
-  { id: 'custom-sql', name: 'Custom SQL / REST ERP', category: 'Cloud & D2C', syncMode: 'Scheduled DB view or webhook' },
+export const ALL_SUPPORTED_ERPS: SupportedErp[] = [
+  {
+    id: 'tally-prime',
+    name: 'Tally Prime / ERP 9',
+    category: 'Accounting & GST',
+    syncMode: 'Real-time agent sync',
+    previewFilter: 'tally',
+  },
+  {
+    id: 'busy-accounting',
+    name: 'Busy Accounting',
+    category: 'Accounting & GST',
+    syncMode: 'Bi-directional ledger & stock',
+  },
+  {
+    id: 'sap-b1',
+    name: 'SAP Business One',
+    category: 'Enterprise ERP',
+    syncMode: 'HANA & SQL service layer',
+    previewFilter: 'sap',
+  },
+  {
+    id: 'sap-s4',
+    name: 'SAP S/4HANA',
+    category: 'Enterprise ERP',
+    syncMode: 'OData & RFC bridge',
+    previewFilter: 'sap',
+  },
+  {
+    id: 'zoho-books',
+    name: 'Zoho Books & Inventory',
+    category: 'Cloud & D2C',
+    syncMode: 'Live REST webhook sync',
+  },
+  {
+    id: 'marg-erp',
+    name: 'Marg ERP 9+',
+    category: 'Distribution & Billing',
+    syncMode: 'Batch & GST invoice sync',
+  },
+  {
+    id: 'ms-dynamics',
+    name: 'Microsoft Dynamics 365',
+    category: 'Enterprise ERP',
+    syncMode: 'Dataverse & OData connector',
+  },
+  {
+    id: 'oracle-netsuite',
+    name: 'Oracle NetSuite',
+    category: 'Enterprise ERP',
+    syncMode: 'SuiteTalk API sync',
+  },
+  {
+    id: 'odoo-erp',
+    name: 'Odoo ERP',
+    category: 'Cloud & D2C',
+    syncMode: 'JSON-RPC bi-directional',
+  },
+  {
+    id: 'quickbooks',
+    name: 'QuickBooks Online',
+    category: 'Accounting & GST',
+    syncMode: 'OAuth 2.0 ledger sync',
+  },
+  {
+    id: 'logic-erp',
+    name: 'Logic ERP',
+    category: 'Distribution & Billing',
+    syncMode: 'FMCG & wholesale SQL agent',
+  },
+  {
+    id: 'gofrugal',
+    name: 'Gofrugal POS & DMS',
+    category: 'Distribution & Billing',
+    syncMode: 'Outlet & depot inventory sync',
+  },
+  {
+    id: 'focus-erp',
+    name: 'Focus ERP',
+    category: 'Enterprise ERP',
+    syncMode: 'Multi-branch stock & finance',
+  },
+  {
+    id: 'vyapar',
+    name: 'Vyapar',
+    category: 'Accounting & GST',
+    syncMode: 'GST bill & receivable feed',
+  },
+  {
+    id: 'alignbooks',
+    name: 'AlignBooks',
+    category: 'Cloud & D2C',
+    syncMode: 'Cloud API voucher sync',
+  },
+  {
+    id: 'ramco-erp',
+    name: 'Ramco ERP',
+    category: 'Enterprise ERP',
+    syncMode: 'Enterprise ledger & supply',
+  },
+  {
+    id: 'infor-m3',
+    name: 'Infor M3 / CloudSuite',
+    category: 'Enterprise ERP',
+    syncMode: 'ION API dispatch & orders',
+  },
+  {
+    id: 'swilerp',
+    name: 'SwilERP (Softworld)',
+    category: 'Distribution & Billing',
+    syncMode: 'Pharma & FMCG batch sync',
+  },
+  {
+    id: 'unisolve',
+    name: 'Unisolve (WonderSoft)',
+    category: 'Distribution & Billing',
+    syncMode: 'Distributor claim & billing',
+  },
+  {
+    id: 'profitbooks',
+    name: 'ProfitBooks',
+    category: 'Accounting & GST',
+    syncMode: 'Automated invoice & tax sync',
+  },
+  {
+    id: 'custom-sql',
+    name: 'Custom SQL / REST ERP',
+    category: 'Cloud & D2C',
+    syncMode: 'Scheduled DB view or webhook',
+  },
 ];
 
 export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [

@@ -201,13 +201,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="home"
-      className="scroll-mt-[76px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-6 pb-9 lg:pt-8 lg:pb-11"
+      className="scroll-mt-[72px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-5 pb-8 lg:py-3.5 lg:min-h-[calc(100dvh-72px)] lg:flex lg:items-center"
     >
       {/* Architectural Circuit Traces */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 w-full h-full opacity-60"
         viewBox="0 0 1440 760"
+        preserveAspectRatio="xMidYMid slice"
         fill="none"
       >
         {CIRCUIT_TRACES.map((trace) => (
@@ -227,16 +228,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <circle cx="145" cy="200" r="3" fill="#2865B0" fillOpacity="0.4" />
       </svg>
 
-      <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="relative w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 xl:gap-14 items-center">
           {/* LEFT COLUMN */}
-          <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-4 sm:space-y-5 xl:space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h1 className="font-display font-semibold text-[30px] min-[390px]:text-[36px] sm:text-[48px] xl:text-[56px] leading-[1.08] tracking-[-0.025em] text-[#091B46] text-balance">
+              <h1 className="font-display font-semibold text-[clamp(1.75rem,3.6vw,4rem)] leading-[1.07] tracking-[-0.025em] text-[#091B46] text-balance">
                 The Intelligence Layer for Your Distribution Business
               </h1>
             </motion.div>
@@ -245,7 +246,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[15.5px] sm:text-[16px] leading-[1.5] text-[#24395E] max-w-[580px]"
+              className="text-[15.5px] sm:text-[16.5px] xl:text-[17px] leading-[1.5] text-[#24395E] max-w-[620px]"
             >
               Turn scattered ERP and field data into clear priorities and execution.
             </motion.p>
@@ -348,9 +349,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-3.5 sm:p-5 text-[#091B46]"
+              className="relative w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-3 sm:p-4 2xl:p-5 text-[#091B46] lg:h-[clamp(560px,calc(100dvh-104px),800px)] lg:flex lg:flex-col lg:justify-between"
             >
-              <div className="space-y-2.5 mb-3.5">
+              <div className="space-y-1.5 mb-2 lg:mb-2.5 shrink-0">
                 <div
                   role="tablist"
                   aria-label="Elymento workspace modules"
@@ -384,7 +385,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   })}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2 border-t border-[#EBF1FD]">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1.5 border-t border-[#EBF1FD]">
                   <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
                     {(['7d', '30d', 'qtd'] as TimeframeKey[]).map((tf) => (
                       <button
@@ -421,7 +422,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
               </div>
 
-              <div className="min-h-[348px]">
+              <div className="lg:flex-1 lg:min-h-0 flex flex-col">
                 <AnimatePresence mode="wait">
                   {activeTab === 'overview' && (
                     <motion.div
@@ -430,31 +431,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-3"
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 2xl:gap-3 lg:h-full lg:grid-rows-[minmax(0,1.22fr)_minmax(0,1fr)]"
                     >
                       {/* India Map Card */}
-                      <div className="sm:col-span-7 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 flex flex-col justify-between">
-                        <div className="flex items-start justify-between gap-2 mb-1">
-                          <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
-                            Where can
-                            <br />I Grow?
+                      <div className="sm:col-span-7 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between overflow-hidden">
+                        <div className="flex items-center justify-between gap-2 mb-1.5 shrink-0">
+                          <h2 className="font-sans text-[13px] 2xl:text-[14.5px] font-semibold text-[#091B46] leading-tight">
+                            Where can I Grow?
                           </h2>
                           {selectedZone && (
                             <button
                               type="button"
                               onClick={() => setSelectedZone(null)}
-                              className="text-[10.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer"
+                              className="text-[10.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer shrink-0"
                             >
                               All India
                             </button>
                           )}
                         </div>
 
-                        <div className="relative flex flex-col min-[420px]:flex-row items-center min-[420px]:items-stretch justify-between gap-3">
-                          <div className="w-[144px] sm:w-[162px] h-[156px] sm:h-[174px] shrink-0">
+                        <div className="relative flex-1 min-h-0 flex flex-col min-[420px]:flex-row items-center justify-between gap-2.5">
+                          <div className="w-[124px] h-[134px] min-[420px]:w-[44%] min-[420px]:max-w-[176px] min-[420px]:h-full min-[420px]:max-h-[196px] flex items-center justify-center shrink-0">
                             <svg
                               viewBox="0 0 252 276"
-                              className="w-full h-full drop-shadow-xs"
+                              preserveAspectRatio="xMidYMid meet"
+                              className="w-full h-full max-w-full max-h-full drop-shadow-xs"
                               role="img"
                               aria-label="Regional dealer growth map of India"
                             >
@@ -507,13 +508,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </svg>
                           </div>
 
-                          <div className="w-full min-w-0 flex-1 space-y-2">
-                            <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
+                          <div className="w-full min-w-0 flex-1 space-y-1.5">
+                            <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-2.5 py-1.5 flex items-center justify-between gap-2">
                               <div>
-                                <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
+                                <span className="block text-[13.5px] font-bold text-[#091B46] tabular-nums leading-none">
                                   {String(inactiveDealers).padStart(2, '0')}
                                 </span>
-                                <span className="block text-[10px] text-[#5C6B84] mt-0.5 leading-tight">
+                                <span className="block text-[9.5px] text-[#5C6B84] mt-0.5 leading-tight">
                                   Inactive dealers
                                 </span>
                               </div>
@@ -522,12 +523,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               </span>
                             </div>
 
-                            <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-3 py-2 flex items-center justify-between gap-2">
+                            <div className="bg-white rounded-xl border border-[#DCE7FA] shadow-[0_4px_12px_-4px_rgba(9,27,70,0.08)] px-2.5 py-1.5 flex items-center justify-between gap-2">
                               <div>
-                                <span className="block text-[14.5px] font-bold text-[#091B46] tabular-nums leading-none">
+                                <span className="block text-[13.5px] font-bold text-[#091B46] tabular-nums leading-none">
                                   {String(lostDealers).padStart(2, '0')}
                                 </span>
-                                <span className="block text-[10px] text-[#5C6B84] mt-0.5 leading-tight">
+                                <span className="block text-[9.5px] text-[#5C6B84] mt-0.5 leading-tight">
                                   Lost dealers
                                 </span>
                               </div>
@@ -537,8 +538,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </div>
 
                             {selectedZone && (
-                              <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#B9CEF4] text-[10px] font-medium text-[#091B46] shadow-xs">
-                                <div className="font-semibold">
+                              <div className="px-2 py-1 rounded-lg bg-white border border-[#B9CEF4] text-[9.5px] font-medium text-[#091B46] shadow-xs">
+                                <div className="font-semibold leading-tight">
                                   {selectedZone.name}: {selectedZone.growthPotential}
                                 </div>
                                 <div className="text-[#5C6B84] truncate">
@@ -549,7 +550,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           </div>
                         </div>
 
-                        <div className="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-[#5C6B84]">
+                        <div className="mt-1.5 shrink-0 flex items-center justify-between gap-2 text-[9px] text-[#5C6B84]">
                           <div className="flex items-center gap-1.5">
                             <span>High</span>
                             <span className="w-2.5 h-1 rounded-full bg-[#8CC63F]" />
@@ -565,9 +566,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       </div>
 
                       {/* Sales Comparison Card */}
-                      <div className="sm:col-span-5 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 flex flex-col justify-between">
+                      <div className="sm:col-span-5 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between">
                         <div>
-                          <h2 className="font-sans text-[14px] font-semibold text-[#091B46] leading-snug">
+                          <h2 className="font-sans text-[13px] 2xl:text-[14.5px] font-semibold text-[#091B46] leading-snug">
                             Compare Sales
                             <br />
                             with Last Year
@@ -579,52 +580,52 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           )}
                         </div>
 
-                        <div className="flex items-end justify-between gap-2 mt-3">
-                          <div className="pb-1 min-w-0">
+                        <div className="flex items-end justify-between gap-2 mt-2">
+                          <div className="pb-0.5 min-w-0">
                             <motion.div
                               key={`${timeframe}-${erpFilter}`}
                               initial={{ opacity: 0, y: 6 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                              className="text-[21px] font-bold text-[#091B46] tracking-tight tabular-nums"
+                              className="text-[19px] 2xl:text-[23px] font-bold text-[#091B46] tracking-tight tabular-nums leading-tight"
                             >
                               {snap.sales}
                             </motion.div>
-                            <div className="mt-1 inline-block rounded-full bg-[#E2F6E7] px-2 py-0.5 text-[10px] font-semibold text-[#15803D] tabular-nums">
+                            <div className="mt-1 inline-block rounded-full bg-[#E2F6E7] px-2 py-0.5 text-[9.5px] 2xl:text-[10.5px] font-semibold text-[#15803D] tabular-nums">
                               {snap.growth}
                             </div>
                           </div>
 
-                          <div className="flex items-end gap-2.5 h-[112px] pr-1">
-                            <div className="flex flex-col items-center gap-1">
+                          <div className="flex items-end gap-2.5 h-[88px] lg:h-[clamp(84px,13dvh,152px)] pr-1">
+                            <div className="h-full flex flex-col justify-end items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
-                                animate={{ height: snap.lyHeight }}
+                                animate={{ height: `${snap.lyHeight}%` }}
                                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-7 rounded-t-lg bg-[#6896D8]"
+                                className="w-6 2xl:w-7 rounded-t-lg bg-[#6896D8]"
                               />
-                              <span className="text-[9.5px] font-semibold text-[#5C6B84]">LY</span>
+                              <span className="text-[9.5px] font-semibold text-[#5C6B84] shrink-0">LY</span>
                             </div>
-                            <div className="flex flex-col items-center gap-1">
+                            <div className="h-full flex flex-col justify-end items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
-                                animate={{ height: snap.cyHeight }}
+                                animate={{ height: `${snap.cyHeight}%` }}
                                 transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-7 rounded-t-lg bg-[#091B46]"
+                                className="w-6 2xl:w-7 rounded-t-lg bg-[#091B46]"
                               />
-                              <span className="text-[9.5px] font-semibold text-[#091B46]">CY</span>
+                              <span className="text-[9.5px] font-semibold text-[#091B46] shrink-0">CY</span>
                             </div>
                           </div>
                         </div>
                       </div>
 
                       {/* Leakage Donut Card */}
-                      <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5">
-                        <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46] mb-2.5">
+                      <div className="sm:col-span-6 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between">
+                        <h2 className="font-sans text-[13px] 2xl:text-[14px] font-semibold text-[#091B46] mb-1.5">
                           Where am I Losing Money?
                         </h2>
-                        <div className="flex flex-col min-[380px]:flex-row items-center gap-3">
-                          <div className="relative w-[84px] h-[84px] shrink-0">
+                        <div className="flex-1 flex flex-col min-[380px]:flex-row items-center gap-2.5 2xl:gap-3.5">
+                          <div className="relative w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] xl:w-[90px] xl:h-[90px] 2xl:w-[112px] 2xl:h-[112px] shrink-0">
                             <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
                               {segments.map((seg, idx) => (
                                 <motion.circle
@@ -634,7 +635,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                   r={30}
                                   fill="none"
                                   stroke={seg.color}
-                                  strokeWidth="12"
+                                  strokeWidth="10"
                                   strokeDashoffset={seg.dashOffset}
                                   initial={{ strokeDasharray: `0 ${circumference}`, opacity: 0.4 }}
                                   animate={{
@@ -648,17 +649,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 />
                               ))}
                             </svg>
-                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                              <span className="text-[12.5px] font-bold text-[#091B46] leading-none tabular-nums">
+                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-2">
+                              <span className="text-[11px] xl:text-[12.5px] 2xl:text-[14px] font-bold text-[#091B46] leading-none tabular-nums">
                                 {centerLeakValue}
                               </span>
-                              <span className="text-[8.5px] text-[#5C6B84] mt-0.5 tabular-nums">
+                              <span className="text-[8px] xl:text-[8.5px] 2xl:text-[9.5px] text-[#5C6B84] mt-0.5 tabular-nums leading-none">
                                 {centerLeakSub}
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex-1 space-y-1">
+                          <div className="w-full min-w-0 flex-1 space-y-1">
                             {segments.map((item, idx) => {
                               const isFocused = hoveredLeakIndex === idx;
                               return (
@@ -681,7 +682,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                     />
                                     <span className="truncate">{item.label}</span>
                                   </div>
-                                  <span className="font-semibold text-[#091B46] tabular-nums">
+                                  <span className="font-semibold text-[#091B46] tabular-nums shrink-0">
                                     {item.pct}%
                                   </span>
                                 </button>
@@ -692,16 +693,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       </div>
 
                       {/* Plan vs Achievement Card */}
-                      <div className="sm:col-span-6 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5">
-                        <div className="flex items-center justify-between mb-2">
-                          <h2 className="font-sans text-[13.5px] font-semibold text-[#091B46]">
+                      <div className="sm:col-span-6 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                          <h2 className="font-sans text-[13px] 2xl:text-[14px] font-semibold text-[#091B46]">
                             Plan vs Achievement
                           </h2>
-                          <span className="text-[9.5px] font-medium text-[#2865B0] tabular-nums">
+                          <span className="text-[9.5px] font-medium text-[#2865B0] tabular-nums shrink-0">
                             {hoveredPlanIdx !== null ? planRows[hoveredPlanIdx]?.detail : 'Live pacing'}
                           </span>
                         </div>
-                        <div className="space-y-2.5">
+                        <div className="flex-1 flex flex-col justify-center space-y-2 2xl:space-y-3.5">
                           {planRows.map((row, idx) => (
                             <div
                               key={row.label}
@@ -709,7 +710,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               onMouseLeave={() => setHoveredPlanIdx(null)}
                               className="cursor-default"
                             >
-                              <div className="flex items-center justify-between text-[11px] mb-1">
+                              <div className="flex items-center justify-between text-[11px] 2xl:text-[12px] mb-1">
                                 <span className="font-medium text-[#24395E]">{row.label}</span>
                                 <span className="font-semibold text-[#091B46] tabular-nums">
                                   {row.pct}%
@@ -742,9 +743,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="space-y-3"
+                      className="lg:h-full flex flex-col gap-2.5"
                     >
-                      <div className="flex items-center justify-between px-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-1 shrink-0">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
                           Live Signal Stream
                         </span>
@@ -772,33 +773,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-2.5 2xl:gap-3">
                         {insightsFilter !== 'dealers' && (
                           <div
-                            className={`bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 ${
+                            className={`bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3 2xl:p-4 flex flex-col justify-between ${
                               insightsFilter === 'inventory' ? 'sm:col-span-2' : ''
                             }`}
                           >
-                            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2865B0]">
-                              Margin &amp; SKU Intelligence
+                            <div>
+                              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#2865B0]">
+                                Margin &amp; SKU Intelligence
+                              </div>
+                              <div className="text-[20px] 2xl:text-[24px] font-bold text-[#091B46] mt-1 tabular-nums leading-tight">
+                                ₹14.6L
+                              </div>
+                              <p className="text-[11.5px] 2xl:text-[12.5px] text-[#5C6B84] mt-0.5 leading-snug">
+                                Recoverable margin across 11 slow-moving SKUs
+                              </p>
                             </div>
-                            <div className="text-[22px] font-bold text-[#091B46] mt-1 tabular-nums">
-                              ₹14.6L
-                            </div>
-                            <p className="text-[12px] text-[#5C6B84] mt-0.5">
-                              Recoverable gross margin across 11 slow-moving SKUs
-                            </p>
-                            <div className="mt-3.5 space-y-2">
+                            <div className="mt-2 2xl:mt-4 space-y-1.5 2xl:space-y-3">
                               {SLOW_SKUS.map((item) => (
                                 <div
                                   key={item.sku}
-                                  className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#DCE7FA] last:border-0"
+                                  className="flex items-center justify-between gap-2 text-[11.5px] 2xl:text-[12.5px] py-1.5 border-b border-[#DCE7FA] last:border-0"
                                 >
-                                  <div>
-                                    <div className="font-semibold text-[#091B46]">{item.sku}</div>
-                                    <div className="text-[11px] text-[#5C6B84]">{item.days}</div>
+                                  <div className="min-w-0">
+                                    <div className="font-semibold text-[#091B46] truncate">{item.sku}</div>
+                                    <div className="text-[10.5px] text-[#5C6B84]">{item.days}</div>
                                   </div>
-                                  <span className="font-semibold text-[#D9381E] tabular-nums">
+                                  <span className="font-semibold text-[#D9381E] tabular-nums shrink-0">
                                     {item.val}
                                   </span>
                                 </div>
@@ -809,50 +812,50 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                         {insightsFilter !== 'inventory' && (
                           <div
-                            className={`bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 flex flex-col justify-between ${
+                            className={`bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3 2xl:p-4 flex flex-col justify-between ${
                               insightsFilter === 'dealers' ? 'sm:col-span-2' : ''
                             }`}
                           >
                             <div>
-                              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#12346A]">
+                              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#12346A]">
                                 Dealer Cohort Shift
                               </div>
-                              <div className="text-[14px] font-semibold text-[#091B46] mt-1">
+                              <div className="text-[13.5px] 2xl:text-[15px] font-semibold text-[#091B46] mt-0.5">
                                 Top Reactivation Priorities
                               </div>
-                              <div className="mt-3 space-y-2">
-                                {REACTIVATION_DEALERS.map((d) => {
-                                  const isQueued = actionedInsightIds.includes(d.id);
-                                  return (
-                                    <div
-                                      key={d.name}
-                                      className="p-2.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-2"
-                                    >
-                                      <div className="min-w-0">
-                                        <div className="text-[12px] font-semibold text-[#091B46] truncate">
-                                          {d.name}
-                                        </div>
-                                        <div className="text-[10.5px] text-[#5C6B84]">
-                                          {d.city} · {d.gap} ({d.potential})
-                                        </div>
+                            </div>
+                            <div className="mt-2 2xl:mt-4 space-y-2 2xl:space-y-3">
+                              {REACTIVATION_DEALERS.map((d) => {
+                                const isQueued = actionedInsightIds.includes(d.id);
+                                return (
+                                  <div
+                                    key={d.name}
+                                    className="p-2 2xl:p-3 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-2"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="text-[12px] font-semibold text-[#091B46] truncate">
+                                        {d.name}
                                       </div>
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          handleQueueInsightTask(d.id, `Reactivate ${d.name} (${d.city})`)
-                                        }
-                                        className={`px-2 py-1 rounded-md text-[10px] font-semibold shrink-0 transition-colors cursor-pointer ${
-                                          isQueued
-                                            ? 'bg-[#E2F6E7] text-[#15803D]'
-                                            : 'bg-[#DCE7FA] text-[#091B46] hover:bg-[#091B46] hover:text-white'
-                                        }`}
-                                      >
-                                        {isQueued ? 'Queued ✓' : '+ Task'}
-                                      </button>
+                                      <div className="text-[10.5px] text-[#5C6B84]">
+                                        {d.city} · {d.gap} ({d.potential})
+                                      </div>
                                     </div>
-                                  );
-                                })}
-                              </div>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleQueueInsightTask(d.id, `Reactivate ${d.name} (${d.city})`)
+                                      }
+                                      className={`px-2 py-1 rounded-md text-[10px] font-semibold shrink-0 transition-colors cursor-pointer ${
+                                        isQueued
+                                          ? 'bg-[#E2F6E7] text-[#15803D]'
+                                          : 'bg-[#DCE7FA] text-[#091B46] hover:bg-[#091B46] hover:text-white'
+                                      }`}
+                                    >
+                                      {isQueued ? 'Queued ✓' : '+ Task'}
+                                    </button>
+                                  </div>
+                                );
+                              })}
                             </div>
                           </div>
                         )}
@@ -867,9 +870,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="space-y-3"
+                      className="lg:h-full flex flex-col gap-2.5 2xl:gap-3"
                     >
-                      <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2 sm:gap-2.5">
+                      <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2 2xl:gap-3 shrink-0">
                         {[
                           { label: 'Active Reps', val: '38 / 42' },
                           { label: 'Outlet Check-ins', val: '142' },
@@ -877,44 +880,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ].map((stat) => (
                           <div
                             key={stat.label}
-                            className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 text-center min-w-0"
+                            className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 2xl:p-3.5 text-center min-w-0"
                           >
-                            <div className="text-[16px] sm:text-[18px] font-bold text-[#091B46] tabular-nums">
+                            <div className="text-[16px] 2xl:text-[20px] font-bold text-[#091B46] tabular-nums">
                               {stat.val}
                             </div>
-                            <div className="text-[11px] text-[#5C6B84] truncate">{stat.label}</div>
+                            <div className="text-[10.5px] 2xl:text-[11.5px] text-[#5C6B84] truncate">{stat.label}</div>
                           </div>
                         ))}
                       </div>
 
-                      <div className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 space-y-2.5">
-                        <div className="text-[12.5px] font-semibold text-[#091B46]">
+                      <div className="lg:flex-1 lg:min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3 2xl:p-4 flex flex-col justify-between">
+                        <div className="text-[13px] 2xl:text-[14px] font-semibold text-[#091B46] shrink-0">
                           Live Field Activity Stream
                         </div>
-                        {FIELD_VISITS.map((visit) => (
-                          <div
-                            key={visit.rep}
-                            className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-[#DCE7FA]"
-                          >
-                            <div className="flex items-start gap-2.5 min-w-0">
-                              <div className="w-7 h-7 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
-                                <MapPin className="w-3.5 h-3.5" />
-                              </div>
-                              <div className="min-w-0">
-                                <div className="text-[12px] font-semibold text-[#091B46]">
-                                  {visit.rep}
+                        <div className="flex-1 flex flex-col justify-evenly gap-2 mt-2">
+                          {FIELD_VISITS.map((visit) => (
+                            <div
+                              key={visit.rep}
+                              className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-2.5 2xl:p-3.5 rounded-xl bg-white border border-[#DCE7FA]"
+                            >
+                              <div className="flex items-start gap-2.5 min-w-0">
+                                <div className="w-7 h-7 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
+                                  <MapPin className="w-3.5 h-3.5" />
                                 </div>
-                                <div className="text-[11px] text-[#5C6B84] truncate">{visit.outlet}</div>
+                                <div className="min-w-0">
+                                  <div className="text-[12px] 2xl:text-[13px] font-semibold text-[#091B46]">
+                                    {visit.rep}
+                                  </div>
+                                  <div className="text-[11px] text-[#5C6B84] truncate">{visit.outlet}</div>
+                                </div>
+                              </div>
+                              <div className="text-left sm:text-right shrink-0">
+                                <div className="text-[11px] 2xl:text-[12px] font-semibold text-[#15803D]">
+                                  {visit.order}
+                                </div>
+                                <div className="text-[10px] text-[#5C6B84]">{visit.time}</div>
                               </div>
                             </div>
-                            <div className="text-left sm:text-right shrink-0">
-                              <div className="text-[11px] font-semibold text-[#15803D]">
-                                {visit.order}
-                              </div>
-                              <div className="text-[10px] text-[#5C6B84]">{visit.time}</div>
-                            </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
                     </motion.div>
                   )}
@@ -926,35 +931,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 space-y-3"
+                      className="lg:h-full bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 2xl:p-5 flex flex-col justify-between"
                     >
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-[13.5px] font-semibold text-[#091B46]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] 2xl:text-[15px] font-semibold text-[#091B46]">
                             Approval Queue
                           </div>
-                          <div className="text-[11.5px] text-[#5C6B84]">
+                          <div className="text-[11.5px] 2xl:text-[12.5px] text-[#5C6B84]">
                             Clear distributor bottlenecks with audit logging
                           </div>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#2865B0] tabular-nums">
+                        <span className="text-[11px] 2xl:text-[12px] font-semibold text-[#2865B0] tabular-nums shrink-0">
                           {WORKFLOW_ITEMS.length - approvedWorkflowIds.length} Pending
                         </span>
                       </div>
 
-                      <div className="space-y-2.5">
+                      <div className="flex-1 flex flex-col justify-evenly gap-2.5 mt-3">
                         {WORKFLOW_ITEMS.map((wf) => {
                           const isApproved = approvedWorkflowIds.includes(wf.id);
                           return (
                             <div
                               key={wf.id}
-                              className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
+                              className="p-3 2xl:p-4 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                             >
                               <div className="min-w-0">
-                                <div className="text-[12.5px] font-semibold text-[#091B46]">
+                                <div className="text-[12.5px] 2xl:text-[13.5px] font-semibold text-[#091B46]">
                                   {wf.title}
                                 </div>
-                                <div className="text-[11px] text-[#5C6B84] mt-0.5">{wf.detail}</div>
+                                <div className="text-[11px] 2xl:text-[12px] text-[#5C6B84] mt-0.5">{wf.detail}</div>
                               </div>
                               <button
                                 type="button"
@@ -987,31 +992,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 space-y-3"
+                      className="lg:h-full bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 2xl:p-5 flex flex-col justify-between"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between shrink-0">
                         <div>
-                          <div className="text-[13.5px] font-semibold text-[#091B46]">
+                          <div className="text-[13.5px] 2xl:text-[15px] font-semibold text-[#091B46]">
                             Active Business Rules
                           </div>
-                          <div className="text-[11.5px] text-[#5C6B84]">
+                          <div className="text-[11.5px] 2xl:text-[12.5px] text-[#5C6B84]">
                             Toggle automated triggers across ERP &amp; WhatsApp
                           </div>
                         </div>
                         <SlidersHorizontal className="w-4 h-4 text-[#2865B0]" />
                       </div>
 
-                      <div className="space-y-2.5">
+                      <div className="flex-1 flex flex-col justify-evenly gap-2.5 mt-3">
                         {automationRules.map((rule) => (
                           <div
                             key={rule.id}
-                            className="p-3 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
+                            className="p-3 2xl:p-4 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                           >
                             <div className="min-w-0">
-                              <div className="text-[12.5px] font-semibold text-[#091B46]">
+                              <div className="text-[12.5px] 2xl:text-[13.5px] font-semibold text-[#091B46]">
                                 {rule.name}
                               </div>
-                              <div className="text-[11px] text-[#5C6B84] mt-0.5">
+                              <div className="text-[11px] 2xl:text-[12px] text-[#5C6B84] mt-0.5">
                                 Trigger channel: {rule.channel}
                               </div>
                             </div>
@@ -1044,41 +1049,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-4 space-y-3"
+                      className="lg:h-full bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-3.5 2xl:p-5 flex flex-col gap-2.5 2xl:gap-3"
                     >
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-[13.5px] font-semibold text-[#091B46]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] 2xl:text-[15px] font-semibold text-[#091B46]">
                             Daily Execution Checklist
                           </div>
-                          <div className="text-[11.5px] text-[#5C6B84]">
+                          <div className="text-[11.5px] 2xl:text-[12.5px] text-[#5C6B84]">
                             Assigned automatically from ERP exceptions
                           </div>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#2865B0] tabular-nums">
+                        <span className="text-[11px] 2xl:text-[12px] font-semibold text-[#2865B0] tabular-nums shrink-0">
                           {tasks.filter((t) => t.done).length}/{tasks.length} Done
                         </span>
                       </div>
 
-                      <form onSubmit={handleAddTask} className="flex gap-2">
+                      <form onSubmit={handleAddTask} className="flex gap-2 shrink-0">
                         <input
                           type="text"
                           aria-label="New dealer follow-up task"
                           value={newTaskTitle}
                           onChange={(e) => setNewTaskTitle(e.target.value)}
                           placeholder="Assign a new dealer follow-up..."
-                          className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#C2D4F6] text-[12px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0]"
+                          className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#C2D4F6] text-[12px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0]"
                         />
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add</span>
                         </button>
                       </form>
 
-                      <div className="space-y-2 max-h-[210px] overflow-y-auto pr-0.5">
+                      <div className="lg:flex-1 lg:min-h-0 lg:max-h-none max-h-[240px] overflow-y-auto space-y-2 2xl:space-y-2.5 pr-0.5">
                         {tasks.map((task) => (
                           <button
                             key={task.id}
@@ -1086,7 +1091,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             role="checkbox"
                             aria-checked={task.done}
                             onClick={() => toggleTask(task.id)}
-                            className="w-full text-left p-2.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3 hover:border-[#2865B0] transition-colors cursor-pointer"
+                            className="w-full text-left p-2.5 2xl:p-3.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3 hover:border-[#2865B0] transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-3">
                               <span
@@ -1100,7 +1105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               </span>
                               <div>
                                 <div
-                                  className={`text-[12.5px] font-medium ${
+                                  className={`text-[12.5px] 2xl:text-[13.5px] font-medium ${
                                     task.done ? 'line-through text-slate-400' : 'text-[#091B46]'
                                   }`}
                                 >
@@ -1121,12 +1126,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {/* Bottom Interactive ERP Connector Tree */}
-              <div className="relative pt-3">
-                <div className="relative hidden sm:flex h-10 w-full items-start justify-center">
+              <div className="relative pt-1">
+                <div className="relative hidden sm:flex h-5 w-full items-start justify-center">
                   <svg
                     viewBox="0 0 460 44"
                     fill="none"
-                    className="w-full max-w-[440px] h-10 overflow-visible"
+                    className="w-full max-w-[460px] h-5 overflow-visible"
                     aria-hidden="true"
                   >
                     {CONNECTOR_BRANCHES.map((branch, idx) => (
@@ -1166,7 +1171,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </svg>
                 </div>
 
-                <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-5 gap-2 max-w-[460px] mx-auto">
+                <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-5 gap-2 max-w-[540px] mx-auto">
                   {ERP_CONNECTORS.map((erp) => {
                     const isMore = erp.id === 'more';
                     const isFilteredHere =
@@ -1188,7 +1193,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         aria-haspopup={isMore ? 'dialog' : undefined}
                         aria-expanded={isMore ? showAllErps : undefined}
                         aria-label={isMore ? 'View all 21+ supported ERPs (& 15 more)' : undefined}
-                        className={`px-2.5 py-2 rounded-full border text-center flex flex-col items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
+                        className={`px-2.5 py-2 min-h-[44px] rounded-full border text-center flex flex-col items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
                           canToggleErp ? 'cursor-pointer' : 'cursor-default'
                         } ${isMore ? 'col-span-2 sm:col-span-1' : ''} ${
                           isMore

@@ -61,25 +61,25 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
         {/* Middle Links Grid */}
         <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           {/* Email, Location + Scroll to top button */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display font-semibold text-[19px] text-[#091B46]">
                   Email
                 </h3>
                 <a
                   href="mailto:info@elymento.ai"
-                  className="inline-block mt-1.5 text-[14px] text-[#2865B0] hover:underline"
+                  className="inline-flex items-center min-h-[40px] py-1.5 mt-0.5 text-[14px] text-[#2865B0] hover:underline break-words"
                 >
                   info@elymento.ai
                 </a>
               </div>
 
-              <div className="flex items-start gap-3">
+              <div className="min-w-0 flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-white/85 border border-[#B9CEF4] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4 stroke-[1.9]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-sans text-[15px] font-semibold text-[#091B46] leading-tight">
                     Location
                   </h3>
@@ -104,7 +104,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
           </div>
 
           {/* Company Links */}
-          <div className="lg:col-span-4 space-y-2.5 text-[14px] text-[#1A2D54]">
+          <div className="lg:col-span-4 min-w-0 space-y-1 text-[14px] text-[#1A2D54]">
             {(
               [
                 'About Us',
@@ -117,7 +117,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDocClick(label)}
-                  className="hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
+                  className="min-h-[40px] py-1.5 inline-flex items-center hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
                 >
                   {label}
                 </button>
@@ -126,7 +126,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
           </div>
 
           {/* Legal & Content Links */}
-          <div className="lg:col-span-3 space-y-2.5 text-[14px] text-[#1A2D54]">
+          <div className="lg:col-span-3 min-w-0 space-y-1 text-[14px] text-[#1A2D54]">
             {(
               ['ToS', 'Privacy Policy', 'Blogs', 'Newsletter'] as FooterDocKey[]
             ).map((label) => (
@@ -134,7 +134,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDocClick(label)}
-                  className="hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
+                  className="min-h-[40px] py-1.5 inline-flex items-center hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
                 >
                   {label}
                 </button>

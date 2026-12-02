@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-white/90 border-b border-slate-100'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-3.5 sm:px-6 lg:px-8 h-[64px] sm:h-[76px] flex items-center justify-between gap-2.5 sm:gap-6 lg:gap-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 h-[64px] sm:h-[72px] flex items-center justify-between gap-2.5 sm:gap-6 lg:gap-8">
         <button
           type="button"
           onClick={() => closeMenusAndRun(() => onNavigate('home'))}
@@ -148,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[240px] bg-white rounded-2xl border border-slate-200/80 shadow-[0_18px_42px_-12px_rgba(9,27,70,0.18)] p-2 z-50 space-y-0.5"
+                  className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[240px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-slate-200/80 shadow-[0_18px_42px_-12px_rgba(9,27,70,0.18)] p-2 z-50 space-y-0.5"
                 >
                   {ECOSYSTEM_PRODUCTS.map((item) => {
                     const isSelectedProduct =
@@ -250,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-[#091B46] hover:bg-slate-50 cursor-pointer"
+            className="lg:hidden w-11 h-11 rounded-xl border border-slate-200 flex items-center justify-center text-[#091B46] hover:bg-slate-50 cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -266,16 +266,16 @@ export const Header: React.FC<HeaderProps> = ({
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden border-t border-slate-100 bg-white overflow-y-auto max-h-[calc(100dvh-68px)] overscroll-contain"
           >
-            <div className="px-4 sm:px-5 py-4 space-y-3">
+            <div className="px-4 sm:px-5 py-4 space-y-2">
               <button
                 type="button"
                 onClick={primaryNavItems[0].onSelect}
-                className="block w-full text-left py-2 text-[15px] font-medium text-[#091B46]"
+                className="flex items-center w-full min-h-[44px] text-left py-2 text-[15px] font-medium text-[#091B46]"
               >
                 {primaryNavItems[0].label}
               </button>
 
-              <div className="space-y-1 pl-2 border-l border-slate-200">
+              <div className="space-y-1 pl-3 border-l border-slate-200 py-1">
                 <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
                   Products
                 </div>
@@ -288,7 +288,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onSelectProductPage(item.id as ProductPageId)
                       )
                     }
-                    className="block w-full text-left py-1.5 text-[14px] text-slate-700 hover:text-[#091B46]"
+                    className="flex items-center w-full min-h-[44px] text-left py-2 text-[14px] text-slate-700 hover:text-[#091B46]"
                   >
                     {item.title}
                   </button>
@@ -300,35 +300,35 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.label}
                   type="button"
                   onClick={item.onSelect}
-                  className="block w-full text-left py-2 text-[15px] font-medium text-[#091B46]"
+                  className="flex items-center w-full min-h-[44px] text-left py-2 text-[15px] font-medium text-[#091B46]"
                 >
                   {item.label}
                 </button>
               ))}
 
               {signedInUser ? (
-                <div className="grid grid-cols-2 gap-2 sm:hidden">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 pt-2 sm:hidden">
                   <button
                     type="button"
                     onClick={() => closeMenusAndRun(onOpenAccount)}
-                    className="w-full py-2.5 px-3 rounded-full border border-[#AEC7F3] bg-[#DCE7FA]/60 text-[#091B46] text-[13.5px] font-semibold truncate cursor-pointer"
+                    className="w-full min-h-[44px] py-2.5 px-3 rounded-full border border-[#AEC7F3] bg-[#DCE7FA]/60 text-[#091B46] text-[13.5px] font-semibold truncate cursor-pointer"
                   >
                     {signedInUser.fullName}
                   </button>
                   <button
                     type="button"
                     onClick={() => closeMenusAndRun(onSignOut)}
-                    className="w-full py-2.5 px-3 rounded-full border border-[#091B46] text-[#091B46] text-[13.5px] font-semibold cursor-pointer"
+                    className="w-full min-h-[44px] py-2.5 px-3 rounded-full border border-[#091B46] text-[#091B46] text-[13.5px] font-semibold cursor-pointer"
                   >
                     Sign out
                   </button>
                 </div>
               ) : (
-                <>
+                <div className="space-y-2.5 pt-2">
                   <button
                     type="button"
                     onClick={() => closeMenusAndRun(onOpenSignUp)}
-                    className="w-full py-2.5 rounded-full border border-[#091B46] text-[#091B46] text-[14px] font-semibold cursor-pointer sm:hidden"
+                    className="w-full min-h-[44px] py-2.5 rounded-full border border-[#091B46] text-[#091B46] text-[14px] font-semibold cursor-pointer sm:hidden"
                   >
                     Sign up
                   </button>
@@ -336,12 +336,12 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     type="button"
                     onClick={() => closeMenusAndRun(() => onOpenDemo())}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#091B46] text-white text-[14px] font-semibold cursor-pointer"
+                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 rounded-full bg-[#091B46] text-white text-[14px] font-semibold cursor-pointer"
                   >
                     <span>Book a Demo</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
-                </>
+                </div>
               )}
             </div>
           </motion.div>

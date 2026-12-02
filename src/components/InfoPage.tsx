@@ -90,7 +90,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
   const [selectedIssueId, setSelectedIssueId] = useState<string>('Issue #14');
 
   return (
-    <div className="bg-white min-h-[70vh]">
+    <div className="bg-white min-h-[70dvh]">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
         <AnimatePresence mode="wait">
           <motion.div
@@ -103,7 +103,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'About Us' && (
               <div className="space-y-10">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.8vw,2.875rem)] leading-[1.15] text-[#091B46]">
                     Building the Control Layer for Modern Distribution
                   </h1>
                 </div>
@@ -141,7 +141,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                 </div>
 
                 <div className="rounded-2xl bg-[#DCE7FA]/65 border border-[#AEC7F3] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                  <div>
+                  <div className="min-w-0">
                     <h2 className="font-display font-semibold text-[22px] text-[#091B46]">
                       Want to see how Elymento fits your network?
                     </h2>
@@ -152,10 +152,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   <button
                     type="button"
                     onClick={onGoContact}
-                    className="inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold shrink-0 transition-colors cursor-pointer"
+                    className="min-h-[44px] self-start sm:self-auto inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[13.5px] font-semibold shrink-0 transition-colors cursor-pointer"
                   >
                     <span>Contact Us</span>
-                    <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </button>
@@ -166,7 +166,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === "We're Hiring" && (
               <div className="space-y-8">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.8vw,2.875rem)] leading-[1.15] text-[#091B46]">
                     Join the Team Engineering Distribution Clarity
                   </h1>
                 </div>
@@ -179,11 +179,11 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                         key={role.id}
                         className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       >
-                        <div className="flex items-start gap-3.5">
+                        <div className="min-w-0 flex items-start gap-3.5">
                           <div className="w-10 h-10 rounded-xl bg-[#F2F6FE] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
                             <Briefcase className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <h2 className="font-display font-semibold text-[20px] text-[#091B46]">
                               {role.title}
                             </h2>
@@ -202,7 +202,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                                 : [...prev, role.id]
                             )
                           }
-                          className={`px-5 py-2 rounded-full text-[13px] font-semibold transition-colors shrink-0 cursor-pointer ${
+                          className={`min-h-[44px] self-start sm:self-auto px-5 py-2 rounded-full text-[13px] font-semibold transition-colors shrink-0 cursor-pointer ${
                             isApplied
                               ? 'bg-[#E2F6E7] text-[#15803D]'
                               : 'bg-[#091B46] hover:bg-[#12346A] text-white'
@@ -220,7 +220,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Our Story' && (
               <div className="space-y-9">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.8vw,2.875rem)] leading-[1.15] text-[#091B46]">
                     From Fragmented Spreadsheets to Real-Time Business Control
                   </h1>
                 </div>
@@ -265,7 +265,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Security Statement' && (
               <div className="space-y-9">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.8vw,2.875rem)] leading-[1.15] text-[#091B46]">
                     Enterprise-Grade Security for Your Financial &amp; Channel Data
                   </h1>
                 </div>
@@ -291,12 +291,12 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ].map((sec) => (
                     <div
                       key={sec.title}
-                      className="rounded-2xl border border-[#DCE7FA] p-6 flex items-start gap-4"
+                      className="min-w-0 rounded-2xl border border-[#DCE7FA] p-6 flex items-start gap-4"
                     >
                       <div className="w-10 h-10 rounded-xl bg-[#F2F6FE] text-[#091B46] flex items-center justify-center shrink-0">
                         <ShieldCheck className="w-5 h-5" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h2 className="font-display font-semibold text-[19px] text-[#091B46]">
                           {sec.title}
                         </h2>
@@ -313,7 +313,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'ToS' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.6vw,2.75rem)] leading-[1.15] text-[#091B46]">
                     Terms of Service
                   </h1>
                 </div>
@@ -358,7 +358,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Privacy Policy' && (
               <div className="space-y-8 max-w-[780px]">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.6vw,2.75rem)] leading-[1.15] text-[#091B46]">
                     Privacy Policy
                   </h1>
                 </div>
@@ -408,7 +408,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Blogs' && (
               <div className="space-y-8">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.8vw,2.875rem)] leading-[1.15] text-[#091B46]">
                     Insights &amp; Field Notes
                   </h1>
                 </div>
@@ -442,7 +442,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                           onClick={() =>
                             setExpandedBlogId(isOpen ? null : post.id)
                           }
-                          className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer"
+                          className="mt-3 min-h-[44px] inline-flex items-center gap-1.5 py-2 text-[13.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer"
                         >
                           <BookOpen className="w-4 h-4" />
                           <span>
@@ -459,7 +459,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
             {activeDoc === 'Newsletter' && (
               <div className="space-y-9">
                 <div>
-                  <h1 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[46px] leading-[1.15] text-[#091B46]">
+                  <h1 className="font-display font-semibold text-[clamp(1.625rem,3.8vw,2.875rem)] leading-[1.15] text-[#091B46]">
                     The Elymento Distribution Brief
                   </h1>
                 </div>

@@ -89,10 +89,10 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
           >
             {/* Header */}
             <div className="px-4 sm:px-6 pt-5 sm:pt-6 pb-3.5 sm:pb-4 border-b border-[#E5EEFD] flex items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h2
                   id="erp-directory-title"
-                  className="font-display font-semibold text-[22px] sm:text-[25px] text-[#091B46]"
+                  className="font-display font-semibold text-[clamp(1.25rem,2.8vw,1.5625rem)] leading-tight text-[#091B46]"
                 >
                   All Supported ERPs &amp; Accounting Systems
                 </h2>
@@ -101,7 +101,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close ERP directory"
-                className="w-9 h-9 rounded-full bg-[#F1F5FD] hover:bg-[#DCE7FA] text-[#091B46] flex items-center justify-center transition-colors shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46]"
+                className="w-11 h-11 rounded-full bg-[#F1F5FD] hover:bg-[#DCE7FA] text-[#091B46] flex items-center justify-center transition-colors shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -110,7 +110,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
             {/* Search & Category Controls */}
             <div className="px-4 sm:px-6 py-3 sm:py-3.5 bg-[#F8FAFF] border-b border-[#E5EEFD] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="relative flex-1">
+                <div className="relative flex-1 min-w-0">
                   <Search
                     aria-hidden="true"
                     className="w-4 h-4 text-[#5C6B84] absolute left-3.5 top-1/2 -translate-y-1/2"
@@ -122,7 +122,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search ERP (e.g. Tally, SAP, Marg, NetSuite, Odoo...)"
                     aria-label="Search supported ERPs"
-                    className="w-full h-10 pl-10 pr-3.5 rounded-xl bg-white border border-[#C2D4F6] text-[13.5px] text-[#091B46] placeholder:text-[#6B7B96] focus:outline-none focus:border-[#2865B0] focus-visible:ring-2 focus-visible:ring-[#2865B0]/30"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white border border-[#C2D4F6] text-[13.5px] text-[#091B46] placeholder:text-[#6B7B96] focus:outline-none focus:border-[#2865B0] focus-visible:ring-2 focus-visible:ring-[#2865B0]/30"
                   />
                 </div>
                 <div className="text-[12px] font-medium text-[#4C5E7D] tabular-nums shrink-0">
@@ -139,7 +139,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
                       type="button"
                       onClick={() => setSelectedCategory(category)}
                       aria-pressed={isActive}
-                      className={`px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46] ${
+                      className={`px-3 py-2 rounded-lg text-[12px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46] ${
                         isActive
                           ? 'bg-[#091B46] text-white'
                           : 'bg-white text-[#24395E] border border-[#DCE7FA] hover:border-[#2865B0]'

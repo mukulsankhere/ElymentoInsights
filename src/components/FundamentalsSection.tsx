@@ -148,7 +148,7 @@ export const FundamentalsSection: React.FC = () => {
               </div>
 
               {/* Inner Lavender-Ice Canvas */}
-              <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-3.5 sm:p-7 overflow-hidden">
+              <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-4 sm:p-7 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePillar.id}
@@ -156,7 +156,7 @@ export const FundamentalsSection: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22 }}
-                    className="space-y-3 sm:space-y-4 max-w-[340px] sm:max-w-[390px] mx-auto px-3 sm:px-4"
+                    className="space-y-3 sm:space-y-4 max-w-[340px] sm:max-w-[390px] mx-auto px-5 sm:px-6"
                   >
                     {activePillar.cards.map((card, idx) => {
                       const wave = floatWaves[idx] || floatWaves[0];
@@ -234,7 +234,7 @@ export const FundamentalsSection: React.FC = () => {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="font-display font-semibold text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+              <h2 className="font-display font-semibold text-[clamp(1.625rem,3.5vw,2.625rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
                 Built Around Business Fundamentals
               </h2>
 
@@ -252,10 +252,10 @@ export const FundamentalsSection: React.FC = () => {
                         type="button"
                         onClick={() => setActivePillarId(pillar.id)}
                         aria-expanded={isOpen}
-                        className="w-full text-left flex items-center justify-between gap-4 group cursor-pointer focus:outline-none"
+                        className="w-full min-h-[44px] text-left flex items-center justify-between gap-4 group cursor-pointer focus:outline-none"
                       >
                         <span
-                          className={`font-display font-semibold text-[19px] sm:text-[22px] transition-colors ${
+                          className={`min-w-0 font-display font-semibold text-[19px] sm:text-[22px] transition-colors ${
                             isOpen
                               ? 'text-[#091B46]'
                               : 'text-[#12346A] group-hover:text-[#091B46]'
@@ -264,7 +264,7 @@ export const FundamentalsSection: React.FC = () => {
                           {pillar.title}
                         </span>
                         <ChevronRight
-                          className={`w-5 h-5 transition-transform duration-200 ${
+                          className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
                             isOpen
                               ? 'rotate-90 text-[#091B46]'
                               : 'text-[#8FB3EA] group-hover:text-[#091B46]'

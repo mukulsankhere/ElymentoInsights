@@ -78,6 +78,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   const [email, setEmail] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [formError, setFormError] = useState('');
+  const [suggestedMode, setSuggestedMode] = useState<AuthMode | null>(null);
   const [resendMessage, setResendMessage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
@@ -110,6 +111,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     onChangeMode(nextMode);
     setStep('form');
     setFormError('');
+    setSuggestedMode(null);
     setOtpCode('');
     setResendMessage(false);
     setDeliveryType(null);
@@ -140,10 +142,18 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       if (typeof data.retryAfterSeconds === 'number') {
         setResendCooldown(data.retryAfterSeconds);
       }
+      if (res.status === 404) {
+        setSuggestedMode('signup');
+      } else if (res.status === 409) {
+        setSuggestedMode('signin');
+      } else {
+        setSuggestedMode(null);
+      }
       setFormError(data.error || 'Could not send verification email. Please try again.');
       return false;
     }
 
+    setSuggestedMode(null);
     setDeliveryType(data.delivery || 'email');
     setPreviewUrl(isSafePreviewUrl(data.previewUrl) ? data.previewUrl : null);
     setResendCooldown(data.cooldownSeconds || 30);
@@ -156,11 +166,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
     const validationError = validateAuthForm({ mode, fullName, companyName, email });
     if (validationError) {
+      setSuggestedMode(null);
       setFormError(validationError);
       return;
     }
 
     setFormError('');
+    setSuggestedMode(null);
     setResendMessage(false);
     setIsSubmitting(true);
     try {
@@ -237,7 +249,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     <div className="min-h-dvh grid grid-cols-1 lg:grid-cols-2 bg-white overflow-x-clip">
       {/* Left Split Pane */}
       <div
-        className="relative overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10 text-white"
+        className="relative min-w-0 overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10 text-white"
         style={{
           background:
             'radial-gradient(circle at 82% 28%, rgba(40, 101, 176, 0.45) 0%, rgba(18, 52, 106, 0.85) 38%, #091B46 88%)',
@@ -247,14 +259,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AEC7F3] rounded-lg"
+            className="min-h-[44px] flex items-center text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AEC7F3] rounded-lg"
           >
             <BrandLogo size="sm" variant="inverted" />
           </button>
         </div>
 
         <div className="relative z-10 my-6 sm:my-10 lg:my-auto max-w-[440px]">
-          <h1 className="font-display text-[30px] sm:text-[44px] leading-[1.08] tracking-[-0.02em] font-semibold">
+          <h1 className="font-display text-[clamp(1.875rem,3.6vw,2.75rem)] leading-[1.08] tracking-[-0.02em] font-semibold">
             <span className="block text-white">Track. Decide.</span>
             <span className="block text-[#8FB3EA]">Make It Happen.</span>
           </h1>
@@ -267,7 +279,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <div className="w-10 h-10 rounded-full bg-[#12346A] border border-[#2865B0]/70 text-[#DCE7FA] flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[14.5px] font-semibold text-white">{pillar.title}</div>
                     <div className="text-[13px] text-[#DCE7FA]/75">{pillar.subtitle}</div>
                   </div>
@@ -278,11 +290,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         </div>
 
         {/* Bottom Preview Card Illustration */}
-        <div className="relative z-10 flex justify-center pt-2">
-          <div className="relative flex items-center justify-center">
+        <div className="relative z-10 flex justify-center pt-2 px-6">
+          <div className="relative max-w-full flex items-center justify-center">
             <div
               aria-hidden="true"
-              className="w-[180px] h-[180px] rounded-full border border-dashed border-[#8FB3EA]/35 flex items-center justify-center"
+              className="w-[180px] max-w-full h-[180px] rounded-full border border-dashed border-[#8FB3EA]/35 flex items-center justify-center"
             />
             <div className="absolute w-[112px] h-[164px] rounded-[22px] bg-gradient-to-b from-[#12346A] to-[#091B46] p-2 shadow-[0_24px_50px_-10px_rgba(0,0,0,0.65)] border border-[#2865B0]/65">
               <div className="w-full h-full rounded-[15px] bg-white p-2.5 flex flex-col justify-between text-[#091B46]">
@@ -313,16 +325,16 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
       {/* Right Split Pane */}
       <div
-        className="relative flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10"
+        className="relative min-w-0 flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10"
         style={{
           background: 'radial-gradient(circle at 90% 10%, rgba(220, 231, 250, 0.9) 0%, #FFFFFF 48%)',
         }}
       >
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#091B46] hover:text-[#2865B0] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#091B46] hover:text-[#2865B0] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
@@ -333,7 +345,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#091B46] hover:text-[#2865B0] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[44px] inline-flex items-center gap-1.5 font-semibold text-[#091B46] hover:text-[#2865B0] hover:underline cursor-pointer whitespace-nowrap shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign out</span>
@@ -346,7 +358,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <button
                   type="button"
                   onClick={onGoContact}
-                  className="font-semibold text-[#2865B0] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                  className="min-h-[44px] inline-flex items-center font-semibold text-[#2865B0] hover:underline cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Contact Support
                 </button>
@@ -355,7 +367,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </div>
         </div>
 
-        <div className="w-full max-w-[400px] mx-auto my-6 sm:my-12">
+        <div className="w-full max-w-[400px] mx-auto my-6 sm:my-12 min-w-0">
           <AnimatePresence mode="wait">
             {signedInUser ? (
               <motion.div
@@ -370,7 +382,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <div className="w-12 h-12 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center mb-4">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h2 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#091B46] leading-tight">
+                  <h2 className="font-display text-[clamp(1.5rem,3vw,1.875rem)] font-semibold text-[#091B46] leading-tight">
                     Signed In Successfully
                   </h2>
                   <p className="text-[14.5px] text-[#5C6B84] mt-1.5 leading-relaxed">
@@ -403,7 +415,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <button
                     type="button"
                     onClick={onBackHome}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] cursor-pointer whitespace-nowrap"
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] cursor-pointer whitespace-nowrap"
                   >
                     <span>Go to Home</span>
                     <ArrowRight className="w-4 h-4" />
@@ -412,7 +424,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <button
                     type="button"
                     onClick={onSignOut}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Sign out</span>
@@ -425,7 +437,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
               </motion.div>
             ) : step === 'form' ? (
               <motion.div
-                key={`auth-form-${mode}`}
+                key="auth-form"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -448,7 +460,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                         key={tab}
                         type="button"
                         onClick={() => switchMode(tab)}
-                        className={`py-2 text-[13.5px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`min-h-[44px] py-2 text-[13.5px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                           active
                             ? 'bg-[#091B46] text-white shadow-xs'
                             : 'text-[#24395E] hover:text-[#091B46]'
@@ -460,7 +472,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   })}
                 </div>
 
-                <h2 className="font-display text-[26px] sm:text-[32px] font-semibold text-[#091B46] leading-tight">
+                <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold text-[#091B46] leading-tight">
                   {isSignUp ? 'Sign up' : 'Sign in'}
                 </h2>
 
@@ -521,15 +533,29 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   </div>
 
                   {formError && (
-                    <p role="alert" className="text-[12.5px] font-medium text-rose-600">
-                      {formError}
-                    </p>
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[12.5px] font-medium text-rose-700 space-y-1.5"
+                    >
+                      <p>{formError}</p>
+                      {suggestedMode && (
+                        <button
+                          type="button"
+                          onClick={() => switchMode(suggestedMode)}
+                          className="font-semibold text-[#091B46] underline underline-offset-2 hover:text-[#2865B0] cursor-pointer"
+                        >
+                          {suggestedMode === 'signup'
+                            ? 'Create an account with this email →'
+                            : 'Sign in with this email →'}
+                        </button>
+                      )}
+                    </div>
                   )}
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] active:scale-[0.99] cursor-pointer"
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] active:scale-[0.99] cursor-pointer"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>
@@ -549,7 +575,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       <button
                         type="button"
                         onClick={() => switchMode('signin')}
-                        className="font-semibold text-[#2865B0] underline underline-offset-2 cursor-pointer"
+                        className="py-2 font-semibold text-[#2865B0] underline underline-offset-2 cursor-pointer"
                       >
                         Sign in
                       </button>
@@ -560,7 +586,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       <button
                         type="button"
                         onClick={() => switchMode('signup')}
-                        className="font-semibold text-[#2865B0] underline underline-offset-2 cursor-pointer"
+                        className="py-2 font-semibold text-[#2865B0] underline underline-offset-2 cursor-pointer"
                       >
                         Create one
                       </button>
@@ -576,7 +602,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
               >
-                <h2 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#091B46] leading-tight">
+                <h2 className="font-display text-[clamp(1.5rem,3vw,1.875rem)] font-semibold text-[#091B46] leading-tight">
                   Check your email
                 </h2>
                 <p className="text-[14.5px] text-[#5C6B84] mt-1.5">
@@ -644,7 +670,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] cursor-pointer"
+                    className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-colors shadow-[0_10px_24px_-8px_rgba(9,27,70,0.4)] cursor-pointer"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>
@@ -657,7 +683,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   </button>
                 </form>
 
-                <div className="mt-5 flex items-center justify-between text-[13px] text-[#091B46]">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#091B46]">
                   <button
                     type="button"
                     onClick={() => {
@@ -666,7 +692,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       setFormError('');
                       setResendMessage(false);
                     }}
-                    className="hover:underline cursor-pointer"
+                    className="py-2 hover:underline cursor-pointer"
                   >
                     Change email
                   </button>
@@ -674,7 +700,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     disabled={isResending || resendCooldown > 0}
                     onClick={handleResend}
-                    className="font-semibold text-[#2865B0] hover:underline disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed cursor-pointer"
+                    className="py-2 font-semibold text-[#2865B0] hover:underline disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed cursor-pointer"
                   >
                     {isResending
                       ? 'Sending...'

@@ -45,7 +45,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[760px] mx-auto"
         >
-          <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+          <h2 className="font-display font-semibold text-[clamp(1.625rem,3.5vw,2.625rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Built For Every Role That Runs Your Business
           </h2>
         </motion.div>
@@ -64,7 +64,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                 whileHover={{ y: -3 }}
                 onMouseEnter={() => setActiveRoleId(role.id)}
                 onClick={() => setActiveRoleId(role.id)}
-                className={`rounded-[22px] border bg-white overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                className={`min-w-0 rounded-[22px] border bg-white overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                   isActive
                     ? 'border-[#2865B0] ring-1 ring-[#2865B0]/25 shadow-[0_20px_44px_-16px_rgba(9,27,70,0.2)]'
                     : 'border-[#DCE7FA] hover:border-[#AEC7F3]'
@@ -147,7 +147,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                   {expandedRoleDetail.outcomes.map((outcome, i) => (
                     <li
                       key={outcome}
-                      className="bg-white rounded-xl px-4 py-3 border border-[#C2D4F6] text-[13.5px] text-[#091B46]"
+                      className="min-w-0 bg-white rounded-xl px-4 py-3 border border-[#C2D4F6] text-[13.5px] text-[#091B46]"
                     >
                       <span className="font-semibold text-[#2865B0] mr-1.5 tabular-nums">
                         0{i + 1}.

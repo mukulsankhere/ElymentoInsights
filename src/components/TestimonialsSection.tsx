@@ -29,10 +29,10 @@ export const TestimonialsSection: React.FC = () => {
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
-          <div className="max-w-[660px]">
+          <div className="max-w-[660px] min-w-0">
             <h2
               id="testimonials-heading"
-              className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[40px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance"
+              className="font-display font-semibold text-[clamp(1.625rem,3.4vw,2.5rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance"
             >
               Trusted by Distribution Leaders Across India
             </h2>
@@ -52,7 +52,7 @@ export const TestimonialsSection: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setFilter(option.id)}
-                  className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-2 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? 'bg-[#091B46] text-white'
                       : 'text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE]'
@@ -79,10 +79,10 @@ export const TestimonialsSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl bg-white border border-[#DCE7FA] shadow-[0_10px_28px_-16px_rgba(9,27,70,0.12)] p-4 sm:p-5 flex flex-col justify-between gap-4"
+              className="min-w-0 rounded-2xl bg-white border border-[#DCE7FA] shadow-[0_10px_28px_-16px_rgba(9,27,70,0.12)] p-4 sm:p-5 flex flex-col justify-between gap-4"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <Quote className="w-4 h-4 text-[#2865B0] shrink-0" aria-hidden="true" />
                   <span className="text-[11.5px] font-semibold text-[#091B46] tabular-nums">
                     {item.outcome}

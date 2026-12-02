@@ -30,7 +30,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[700px] mx-auto"
         >
-          <h2 className="font-display font-semibold text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+          <h2 className="font-display font-semibold text-[clamp(1.625rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Complete Business Visibility.
           </h2>
         </motion.div>
@@ -58,13 +58,13 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                     onOpenProductPage(product.id as ProductPageId);
                   }
                 }}
-                className={`rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-5 sm:p-6 sm:min-h-[248px] lg:min-h-[268px] ${
+                className={`min-w-0 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-5 sm:p-6 sm:min-h-[248px] lg:min-h-[268px] ${
                   isHovered
                     ? 'bg-[#DCE7FA]/65 border-[#2865B0] shadow-[0_20px_48px_-16px_rgba(9,27,70,0.18)] -translate-y-1'
                     : 'bg-[#F2F6FE] border-[#C2D4F6] hover:border-[#2865B0]'
                 }`}
               >
-                <div>
+                <div className="min-w-0">
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
                       isHovered ? 'bg-white border border-[#B9CEF4]' : 'bg-[#DCE7FA]'
@@ -82,13 +82,13 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 flex items-center justify-between">
+                <div className="mt-6 pt-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[12px] font-semibold text-[#2865B0] tabular-nums">
                     {product.metricValue}
                   </span>
 
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[13px] font-semibold transition-all duration-200 ${
+                    className={`inline-flex items-center gap-1.5 text-[13px] font-semibold transition-all duration-200 whitespace-nowrap ${
                       isHovered ? 'text-[#091B46] opacity-100' : 'text-[#2865B0] opacity-80'
                     }`}
                   >

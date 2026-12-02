@@ -45,7 +45,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[780px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[28px] sm:text-[40px] lg:text-[48px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[clamp(1.75rem,4vw,3rem)] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               Built to Turn Raw ERP Ledgers Into Daily Control
             </h1>
             <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
@@ -57,10 +57,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenDemo('About Elymento Overview')}
-                  className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[14px] font-semibold transition-all shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] cursor-pointer"
+                  className="group min-h-[44px] inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[14px] font-semibold transition-all shadow-[0_10px_24px_-8px_rgba(9,27,70,0.45)] cursor-pointer"
                 >
                   <span>Book a Demo</span>
-                  <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
                   </span>
                 </button>
@@ -68,7 +68,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <button
                 type="button"
                 onClick={onGoContact}
-                className="px-5 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[14px] font-semibold transition-colors cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[14px] font-semibold transition-colors cursor-pointer"
               >
                 Contact Our Team
               </button>
@@ -84,7 +84,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-[680px] mx-auto">
-            <h2 className="font-display font-semibold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] text-[#091B46] text-balance">
+            <h2 className="font-display font-semibold text-[clamp(1.5rem,3.2vw,2.375rem)] leading-[1.15] text-[#091B46] text-balance">
               Practical Software Designed Around Real Teams
             </h2>
           </div>
@@ -95,7 +95,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#DCE7FA] bg-[#F2F6FE] p-6 space-y-3"
+                  className="min-w-0 rounded-2xl border border-[#DCE7FA] bg-[#F2F6FE] p-6 space-y-3"
                 >
                   <div className="w-11 h-11 rounded-xl bg-white border border-[#C2D4F6] text-[#091B46] flex items-center justify-center">
                     <Icon className="w-5 h-5" />

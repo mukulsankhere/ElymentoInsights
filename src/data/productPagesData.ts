@@ -2,6 +2,36 @@ import { DashboardTabId } from './elymentoData';
 
 export type ProductPageId = 'insights' | 'onfield' | 'workflow' | 'dms';
 
+export interface ProductProblemCard {
+  title: string;
+  copy: string;
+  variant: 'sky' | 'navy';
+}
+
+export interface ProductBentoKpi {
+  label: string;
+  value: string;
+}
+
+export interface ProductBentoSpec {
+  visibilityTitle: string;
+  visibilityCopy: string;
+  kpis: ProductBentoKpi[];
+  signalsTitle: string;
+  signalsCopy: string;
+  signalBadges: string[];
+  mobileSales: string;
+  mobileOrders: string;
+  mobileOutletLabel: string;
+  mobileOutletCount: string;
+}
+
+export interface ProductWinningCard {
+  title: string;
+  copy: string;
+  highlight?: boolean;
+}
+
 export interface ProductPageSpec {
   id: ProductPageId;
   name: string;
@@ -10,29 +40,10 @@ export interface ProductPageSpec {
   heroVariant: 'erp-snap' | 'dashboard';
   defaultTab: DashboardTabId;
   problemTitle: string;
-  problemCards: {
-    title: string;
-    copy: string;
-    variant: 'sky' | 'navy';
-  }[];
-  bento: {
-    visibilityTitle: string;
-    visibilityCopy: string;
-    kpis: { label: string; value: string }[];
-    signalsTitle: string;
-    signalsCopy: string;
-    signalBadges: string[];
-    mobileSales: string;
-    mobileOrders: string;
-    mobileOutletLabel: string;
-    mobileOutletCount: string;
-  };
+  problemCards: ProductProblemCard[];
+  bento: ProductBentoSpec;
   winningTitle: string;
-  winningCards: {
-    title: string;
-    copy: string;
-    highlight?: boolean;
-  }[];
+  winningCards: ProductWinningCard[];
 }
 
 export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
@@ -40,7 +51,8 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
     id: 'insights',
     name: 'Elymento Insights',
     headline: 'Powerful Insights & Reports that drive Sales Growth',
-    subtitle: 'Replace manual spreadsheet merges with live sales, margin, and stock clarity.',
+    subtitle:
+      'Replace manual spreadsheet merges with live sales, margin, and stock clarity.',
     heroVariant: 'erp-snap',
     defaultTab: 'insights',
     problemTitle: 'ERPs store everything. They explain nothing.',
@@ -63,8 +75,7 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
     ],
     bento: {
       visibilityTitle: 'Real-Time Visibility',
-      visibilityCopy:
-        'Track sales, stock, payments and team activity as it happens.',
+      visibilityCopy: 'Track sales, stock, payments and team activity as it happens.',
       kpis: [
         { label: 'Sales Today', value: '₹3,45,000' },
         { label: 'Stock Value', value: '₹12,75,800' },
@@ -108,12 +119,12 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       },
     ],
   },
-
   onfield: {
     id: 'onfield',
     name: 'Elymento OnField',
     headline: 'Complete visibility and control over every field sales activity',
-    subtitle: 'Plan beat routes, verify outlet check-ins, and capture field orders live.',
+    subtitle:
+      'Plan beat routes, verify outlet check-ins, and capture field orders live.',
     heroVariant: 'dashboard',
     defaultTab: 'onfield',
     problemTitle: 'Field teams stay busy. Coverage stays invisible.',
@@ -181,12 +192,12 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       },
     ],
   },
-
   workflow: {
     id: 'workflow',
     name: 'Elymento Workflow',
     headline: 'Automated workflows that move approvals and tasks forward',
-    subtitle: 'Automate credit approvals, scheme overrides, and exception follow-ups effortlessly.',
+    subtitle:
+      'Automate credit approvals, scheme overrides, and exception follow-ups effortlessly.',
     heroVariant: 'dashboard',
     defaultTab: 'workflow',
     problemTitle: 'Approvals stall in chats. Operations slow down.',
@@ -254,12 +265,12 @@ export const PRODUCT_PAGE_SPECS: Record<ProductPageId, ProductPageSpec> = {
       },
     ],
   },
-
   dms: {
     id: 'dms',
     name: 'Elymento DMS',
     headline: 'Connected distributor operations from order to collection',
-    subtitle: 'Sync primary billing, distributor closing stock, and claim settlements in one portal.',
+    subtitle:
+      'Sync primary billing, distributor closing stock, and claim settlements in one portal.',
     heroVariant: 'dashboard',
     defaultTab: 'automation',
     problemTitle: 'Primary billing is visible. Channel stock is a blind spot.',

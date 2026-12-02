@@ -59,7 +59,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[760px] mx-auto"
           >
-            <h1 className="font-display font-semibold text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
+            <h1 className="font-display font-semibold text-[clamp(1.75rem,3.8vw,2.75rem)] leading-[1.1] tracking-[-0.02em] text-[#091B46] text-balance">
               Start With Daily Sync or Scale to Real-Time Intelligence
             </h1>
             <p className="text-[15px] sm:text-[15.5px] leading-[1.55] text-[#4E5E7A] mt-3 max-w-[680px] mx-auto">
@@ -75,11 +75,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({
       {/* Plan Comparison Matrix */}
       <section className="py-12 lg:py-16 bg-[#F2F6FE] border-y border-[#DCE7FA]">
         <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display font-semibold text-[26px] sm:text-[34px] text-[#091B46] text-center mb-6 sm:mb-8">
+          <h2 className="font-display font-semibold text-[clamp(1.5rem,3vw,2.125rem)] text-[#091B46] text-center mb-6 sm:mb-8">
             Compare Plans at a Glance
           </h2>
 
-          <div className="rounded-2xl bg-white border border-[#DCE7FA] overflow-x-auto shadow-[0_12px_32px_-16px_rgba(9,27,70,0.12)]">
+          <div className="max-w-full rounded-2xl bg-white border border-[#DCE7FA] overflow-x-auto shadow-[0_12px_32px_-16px_rgba(9,27,70,0.12)]">
             <table className="w-full text-left border-collapse min-w-[480px] sm:min-w-[560px]">
               <thead>
                 <tr className="border-b border-[#DCE7FA] bg-[#F8FAFE]">
@@ -110,7 +110,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
       <section className="py-12 lg:py-16 bg-white">
         <div className="max-w-[820px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6 sm:mb-8">
-            <h2 className="font-display font-semibold text-[26px] sm:text-[32px] text-[#091B46]">
+            <h2 className="font-display font-semibold text-[clamp(1.5rem,3vw,2rem)] text-[#091B46]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -119,14 +119,14 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             {PRICING_FAQS.map((faq, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
-                <div key={faq.q} className="py-4">
+                <div key={faq.q} className="py-3">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 font-display font-semibold text-[16px] sm:text-[18px] text-[#091B46] cursor-pointer"
+                    className="min-h-[44px] py-1.5 w-full text-left flex items-center justify-between gap-4 font-display font-semibold text-[16px] sm:text-[18px] text-[#091B46] cursor-pointer"
                   >
-                    <span>{faq.q}</span>
+                    <span className="min-w-0">{faq.q}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#2865B0] shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
@@ -134,7 +134,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#4E5E7A] pr-6">
+                    <p className="mt-2 pb-1 text-[14.5px] leading-[1.6] text-[#4E5E7A] pr-6">
                       {faq.a}
                     </p>
                   )}
@@ -147,7 +147,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             <button
               type="button"
               onClick={onGoContact}
-              className="px-6 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+              className="min-h-[44px] px-6 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
             >
               Need custom multi-entity pricing? Contact Us
             </button>

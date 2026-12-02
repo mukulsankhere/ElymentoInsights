@@ -100,13 +100,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[860px] mx-auto"
         >
-          <h2 className="font-display font-semibold text-[26px] sm:text-[30px] lg:text-[32px] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
+          <h2 className="font-display font-semibold text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
             Transparent Pricing Built to Scale With Your Network
           </h2>
         </motion.div>
 
         {/* 3 Pricing Cards */}
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-5 items-stretch">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-5 items-stretch">
           {PRICING_TIERS.map((tier, idx) => {
             const isSelected = selectedTierId === tier.id;
             const isPopular = Boolean(tier.popular);
@@ -125,7 +125,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => setSelectedTierId(tier.id)}
-                className={`relative rounded-[20px] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 cursor-pointer ${
+                className={`relative rounded-[20px] p-5 pt-6 sm:p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer min-w-0 ${
                   isSelected
                     ? 'bg-[#F2F6FE] border-2 border-[#091B46] ring-2 ring-[#091B46]/15 shadow-[0_20px_48px_-18px_rgba(9,27,70,0.26)]'
                     : isPopular
@@ -135,16 +135,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               >
                 {/* Popular Badge */}
                 {isPopular && (
-                  <div className="absolute -top-2.5 right-5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#091B46] text-white text-[10.5px] font-semibold tracking-wide shadow-sm">
+                  <div className="absolute -top-3 right-5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#091B46] text-white text-[10.5px] font-semibold tracking-wide shadow-sm whitespace-nowrap">
                     <Sparkles className="w-2.5 h-2.5" />
                     <span>Popular</span>
                   </div>
                 )}
 
-                <div>
+                <div className="min-w-0">
                   {/* Plan Header + Sync Tag */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display font-semibold text-[20px] text-[#091B46]">
+                    <h3 className="font-display font-semibold text-[20px] leading-snug text-[#091B46]">
                       {tier.name}
                     </h3>
                     <span
@@ -160,20 +160,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   </div>
 
                   {/* Price */}
-                  <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="font-display text-[30px] sm:text-[32px] font-bold tracking-tight text-[#091B46] tabular-nums leading-none">
+                  <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="font-display text-[30px] sm:text-[32px] font-bold tracking-tight text-[#091B46] tabular-nums leading-[1.15] whitespace-nowrap">
                       {tier.price}
                     </span>
-                    <span className="text-[12.5px] font-medium text-slate-500">
+                    <span className="text-[12.5px] font-medium text-slate-500 leading-normal whitespace-nowrap">
                       {tier.cadence}
                     </span>
                   </div>
 
-                  <p className="text-[12.5px] text-slate-600 mt-1">
+                  <p className="text-[12.5px] leading-[1.45] text-slate-600 mt-2">
                     {tier.subtitle}
                   </p>
 
-                  <div className="my-2.5 h-px bg-slate-200/80" />
+                  <div className="my-3 h-px bg-slate-200/80" />
 
                   {/* Feature List */}
                   <ul className="space-y-1.5">
@@ -206,7 +206,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       setSelectedTierId(tier.id);
                       onOpenDemo(`${tier.name} Plan (${tier.price} / month)`);
                     }}
-                    className={`group w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-full text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer ${
+                    className={`group min-h-[44px] w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-[13px] font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       isSelected
                         ? 'bg-[#091B46] hover:bg-[#12346A] text-white shadow-[0_10px_24px_-6px_rgba(9,27,70,0.45)]'
                         : 'border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white'
@@ -214,7 +214,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   >
                     <span>{tier.ctaLabel}</span>
                     <span
-                      className={`w-5.5 h-5.5 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      className={`w-5.5 h-5.5 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                         isSelected
                           ? 'bg-white text-[#091B46]'
                           : 'bg-[#091B46] text-white group-hover:bg-white group-hover:text-[#091B46]'

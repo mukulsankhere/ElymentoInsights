@@ -188,15 +188,28 @@ describe('server OTP authentication & API integration', () => {
     expect(afterSignOutMe.status).toBe(401);
   });
 
-  it('enforces resend cooldown, 15m send cap, OTP expiry, attempt lockout, and session TTL', async () => {
+  it('enforces sign-up-first, resend cooldown, 15m send cap, OTP expiry, attempt lockout, and session TTL', async () => {
     const srv = await startTestServer({ fixedOtp: '112233' });
     activeServers.push(srv);
 
-    // Send #1 succeeds
-    const first = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
+    // 0. Unregistered user cannot sign in before signing up
+    const unregisteredSignin = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: 'ops@apex.in', mode: 'signin' }),
+    });
+    expect(unregisteredSignin.status).toBe(404);
+
+    // Send #1 (signup) succeeds
+    const first = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'ops@apex.in',
+        mode: 'signup',
+        fullName: 'Ops Lead',
+        companyName: 'Apex Ops',
+      }),
     });
     expect(first.status).toBe(200);
 
@@ -204,7 +217,12 @@ describe('server OTP authentication & API integration', () => {
     const immediateResend = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'ops@apex.in', mode: 'signin' }),
+      body: JSON.stringify({
+        email: 'ops@apex.in',
+        mode: 'signup',
+        fullName: 'Ops Lead',
+        companyName: 'Apex Ops',
+      }),
     });
     expect(immediateResend.status).toBe(429);
 
@@ -229,7 +247,12 @@ describe('server OTP authentication & API integration', () => {
     const second = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'ops@apex.in', mode: 'signin' }),
+      body: JSON.stringify({
+        email: 'ops@apex.in',
+        mode: 'signup',
+        fullName: 'Ops Lead',
+        companyName: 'Apex Ops',
+      }),
     });
     expect(second.status).toBe(200);
 
@@ -247,7 +270,12 @@ describe('server OTP authentication & API integration', () => {
       const okSend = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: 'ops@apex.in', mode: 'signin' }),
+        body: JSON.stringify({
+          email: 'ops@apex.in',
+          mode: 'signup',
+          fullName: 'Ops Lead',
+          companyName: 'Apex Ops',
+        }),
       });
       expect(okSend.status).toBe(200);
     }
@@ -255,23 +283,54 @@ describe('server OTP authentication & API integration', () => {
     const capped = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'ops@apex.in', mode: 'signin' }),
+      body: JSON.stringify({
+        email: 'ops@apex.in',
+        mode: 'signup',
+        fullName: 'Ops Lead',
+        companyName: 'Apex Ops',
+      }),
     });
     expect(capped.status).toBe(429);
 
-    // Verify session expires after SESSION_TTL_MS for a fresh user
-    const freshSend = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
+    // Verify signup -> subsequent signin -> session expires after SESSION_TTL_MS
+    const freshSignup = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'leader@apex.in', mode: 'signin' }),
+      body: JSON.stringify({
+        email: 'leader@apex.in',
+        mode: 'signup',
+        fullName: 'Leader',
+        companyName: 'Apex Group',
+      }),
     });
-    expect(freshSend.status).toBe(200);
+    expect(freshSignup.status).toBe(200);
     const freshVerify = await fetch(`${srv.baseUrl}/api/auth/verify-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: 'leader@apex.in', otp: '112233' }),
     });
     const { token } = await freshVerify.json();
+
+    // Duplicate signup blocked with 409, while signin succeeds
+    srv.advanceTime(RESEND_COOLDOWN_MS + 100);
+    const dupRes = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'leader@apex.in',
+        mode: 'signup',
+        fullName: 'Leader',
+        companyName: 'Apex Group',
+      }),
+    });
+    expect(dupRes.status).toBe(409);
+
+    const registeredSignin = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'leader@apex.in', mode: 'signin' }),
+    });
+    expect(registeredSignin.status).toBe(200);
 
     srv.advanceTime(SESSION_TTL_MS + 1000);
     const expiredSession = await fetch(`${srv.baseUrl}/api/auth/me`, {
@@ -287,7 +346,12 @@ describe('server OTP authentication & API integration', () => {
     const res = await fetch(`${srv.baseUrl}/api/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'user@apex.in', mode: 'signin' }),
+      body: JSON.stringify({
+        email: 'user@apex.in',
+        mode: 'signup',
+        fullName: 'Test User',
+        companyName: 'Apex Co',
+      }),
     });
     expect(res.status).toBe(503);
     const data = await res.json();
