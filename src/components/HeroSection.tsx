@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
   Zap,
@@ -146,6 +146,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenDemo,
   isSignedIn = false,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
   const [selectedZone, setSelectedZone] = useState<MapZone | null>(null);
   const [hoveredLeakIndex, setHoveredLeakIndex] = useState<number | null>(null);
   const [timeframe, setTimeframe] = useState<TimeframeKey>('30d');
@@ -159,6 +160,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [hoveredPlanIdx, setHoveredPlanIdx] = useState<number | null>(null);
   const [actionedInsightIds, setActionedInsightIds] = useState<string[]>([]);
   const [showAllErps, setShowAllErps] = useState(false);
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, currentIndex: number) => {
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % DASHBOARD_TABS.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + DASHBOARD_TABS.length) % DASHBOARD_TABS.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = DASHBOARD_TABS.length - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const nextTab = DASHBOARD_TABS[nextIndex];
+      onChangeTab(nextTab.id);
+      const tablist = (e.currentTarget as HTMLElement).parentElement;
+      const buttons = tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      buttons?.[nextIndex]?.focus();
+    }
+  };
 
   const toggleRule = (id: string) => {
     setAutomationRules((prev) =>
@@ -201,7 +219,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="home"
-      className="scroll-mt-[72px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-5 pb-8 lg:py-3.5 lg:min-h-[calc(100dvh-72px)] lg:flex lg:items-center"
+      className="scroll-mt-[72px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-5 pb-8 lg:py-3.5 lg:min-h-[calc(100dvh-72px)] dvh-hero-section lg:flex lg:items-center"
     >
       {/* Architectural Circuit Traces */}
       <svg
@@ -214,14 +232,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {CIRCUIT_TRACES.map((trace) => (
           <React.Fragment key={trace.d}>
             <path d={trace.d} stroke="#CBD5E1" strokeWidth="1" />
-            <motion.path
-              d={trace.d}
-              stroke="#2865B0"
-              strokeWidth="1.5"
-              strokeDasharray={trace.dashArray}
-              animate={{ strokeDashoffset: [trace.offset, 0] }}
-              transition={{ duration: trace.duration, repeat: Infinity, ease: 'linear' }}
-            />
+            {!prefersReducedMotion && (
+              <motion.path
+                d={trace.d}
+                stroke="#2865B0"
+                strokeWidth="1.5"
+                strokeDasharray={trace.dashArray}
+                animate={{ strokeDashoffset: [trace.offset, 0] }}
+                transition={{ duration: trace.duration, repeat: Infinity, ease: 'linear' }}
+              />
+            )}
           </React.Fragment>
         ))}
         <path d="M145 80 V200" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="3 4" />
@@ -261,11 +281,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenDemo()}
-                  className="group inline-flex items-center gap-3.5 pl-6 pr-2.5 py-2.5 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[15px] font-semibold transition-all duration-200 shadow-[0_12px_28px_-8px_rgba(9,27,70,0.45)] active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#091B46]"
+                  className="group min-h-[44px] inline-flex items-center gap-3.5 pl-6 pr-2.5 py-2.5 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white text-[15px] font-semibold transition-all duration-200 shadow-[0_12px_28px_-8px_rgba(9,27,70,0.45)] active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#091B46]"
                 >
                   <span>Book a Demo</span>
-                  <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                  <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight aria-hidden="true" className="w-4 h-4 stroke-[2.2]" />
                   </span>
                 </button>
               </motion.div>
@@ -293,14 +313,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       onClick={() =>
                         setHeroStatDetail((prev) => (prev === item.id ? null : item.id))
                       }
-                      className={`flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
+                      className={`min-h-[44px] flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl backdrop-blur-xs border transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#091B46] text-white border-[#091B46] shadow-[0_10px_24px_-8px_rgba(9,27,70,0.35)]'
                           : 'bg-white/75 text-[#091B46] border-[#B9CEF4] hover:border-[#2865B0] shadow-[0_6px_20px_-10px_rgba(9,27,70,0.12)]'
                       }`}
                     >
                       <Icon
-                        className={`w-5 h-5 ${
+                        aria-hidden="true"
+                        className={`w-5 h-5 shrink-0 ${
                           isActive
                             ? item.fillActive
                               ? 'text-white fill-white'
@@ -333,7 +354,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setHeroStatDetail(null)}
-                      className="text-[11px] font-semibold text-[#2865B0] hover:underline shrink-0 cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center px-2 -my-1.5 text-[11px] font-semibold text-[#2865B0] hover:underline shrink-0 cursor-pointer"
                     >
                       Close
                     </button>
@@ -349,7 +370,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-3 sm:p-4 2xl:p-5 text-[#091B46] lg:h-[clamp(560px,calc(100dvh-104px),800px)] lg:flex lg:flex-col lg:justify-between"
+              className="relative w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-3 sm:p-4 2xl:p-5 text-[#091B46] lg:min-h-[clamp(520px,calc(100dvh-104px),780px)] dvh-hero-console lg:flex lg:flex-col lg:justify-between"
             >
               <div className="space-y-1.5 mb-2 lg:mb-2.5 shrink-0">
                 <div
@@ -357,7 +378,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   aria-label="Elymento workspace modules"
                   className="flex items-center justify-center flex-wrap gap-1 pt-0.5"
                 >
-                  {DASHBOARD_TABS.map((tab) => {
+                  {DASHBOARD_TABS.map((tab, idx) => {
                     const isActive = activeTab === tab.id;
                     return (
                       <button
@@ -365,8 +386,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         type="button"
                         role="tab"
                         aria-selected={isActive}
+                        tabIndex={isActive ? 0 : -1}
+                        onKeyDown={(e) => handleTabKeyDown(e, idx)}
                         onClick={() => onChangeTab(tab.id)}
-                        className={`relative px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`relative min-h-[36px] px-2.5 sm:px-3 xl:px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
                           isActive
                             ? 'text-white font-semibold'
                             : 'text-[#091B46]/80 hover:text-[#091B46] hover:bg-[#F2F6FE]'
@@ -392,7 +415,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         key={tf}
                         type="button"
                         onClick={() => setTimeframe(tf)}
-                        className={`px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`min-h-[30px] px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold uppercase transition-colors cursor-pointer whitespace-nowrap ${
                           timeframe === tf
                             ? 'bg-[#091B46] text-white shadow-xs'
                             : 'text-[#4E5E7A] hover:text-[#091B46]'
@@ -409,7 +432,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         key={erp.id}
                         type="button"
                         onClick={() => setErpFilter(erp.id)}
-                        className={`px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`min-h-[30px] px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                           erpFilter === erp.id
                             ? 'bg-white text-[#091B46] shadow-xs border border-[#C2D4F6]'
                             : 'text-[#4E5E7A] hover:text-[#091B46]'
@@ -587,22 +610,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               initial={{ opacity: 0, y: 6 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                              className="text-[19px] 2xl:text-[23px] font-bold text-[#091B46] tracking-tight tabular-nums leading-tight"
+                              className="text-[17px] xl:text-[20px] 2xl:text-[23px] font-bold text-[#091B46] tracking-tight tabular-nums leading-tight whitespace-nowrap"
                             >
                               {snap.sales}
                             </motion.div>
-                            <div className="mt-1 inline-block rounded-full bg-[#E2F6E7] px-2 py-0.5 text-[9.5px] 2xl:text-[10.5px] font-semibold text-[#15803D] tabular-nums">
+                            <div className="mt-1 inline-block rounded-full bg-[#E2F6E7] px-2 py-0.5 text-[9.5px] 2xl:text-[10.5px] font-semibold text-[#15803D] tabular-nums whitespace-nowrap">
                               {snap.growth}
                             </div>
                           </div>
 
-                          <div className="flex items-end gap-2.5 h-[88px] lg:h-[clamp(84px,13dvh,152px)] pr-1">
+                          <div className="flex items-end gap-2 xl:gap-2.5 h-[88px] lg:h-[clamp(84px,13dvh,152px)] pr-0.5 shrink-0">
                             <div className="h-full flex flex-col justify-end items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
                                 animate={{ height: `${snap.lyHeight}%` }}
                                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-6 2xl:w-7 rounded-t-lg bg-[#6896D8]"
+                                className="w-5 xl:w-6 2xl:w-7 rounded-t-lg bg-[#6896D8]"
                               />
                               <span className="text-[9.5px] font-semibold text-[#5C6B84] shrink-0">LY</span>
                             </div>
@@ -611,7 +634,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                 initial={{ height: 0 }}
                                 animate={{ height: `${snap.cyHeight}%` }}
                                 transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-6 2xl:w-7 rounded-t-lg bg-[#091B46]"
+                                className="w-5 xl:w-6 2xl:w-7 rounded-t-lg bg-[#091B46]"
                               />
                               <span className="text-[9.5px] font-semibold text-[#091B46] shrink-0">CY</span>
                             </div>
@@ -624,8 +647,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         <h2 className="font-sans text-[13px] 2xl:text-[14px] font-semibold text-[#091B46] mb-1.5">
                           Where am I Losing Money?
                         </h2>
-                        <div className="flex-1 flex flex-col min-[380px]:flex-row items-center gap-2.5 2xl:gap-3.5">
-                          <div className="relative w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] xl:w-[90px] xl:h-[90px] 2xl:w-[112px] 2xl:h-[112px] shrink-0">
+                        <div className="flex-1 flex flex-col min-[380px]:flex-row items-center gap-2 xl:gap-2.5 2xl:gap-3.5">
+                          <div className="relative w-[76px] h-[76px] lg:w-[68px] lg:h-[68px] xl:w-[88px] xl:h-[88px] 2xl:w-[112px] 2xl:h-[112px] shrink-0">
                             <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
                               {segments.map((seg, idx) => (
                                 <motion.circle
@@ -902,7 +925,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             >
                               <div className="flex items-start gap-2.5 min-w-0">
                                 <div className="w-7 h-7 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
-                                  <MapPin className="w-3.5 h-3.5" />
+                                  <MapPin aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                                 </div>
                                 <div className="min-w-0">
                                   <div className="text-[12px] 2xl:text-[13px] font-semibold text-[#091B46]">
@@ -1003,7 +1026,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             Toggle automated triggers across ERP &amp; WhatsApp
                           </div>
                         </div>
-                        <SlidersHorizontal className="w-4 h-4 text-[#2865B0]" />
+                        <SlidersHorizontal aria-hidden="true" className="w-4 h-4 text-[#2865B0] shrink-0" />
                       </div>
 
                       <div className="flex-1 flex flex-col justify-evenly gap-2.5 mt-3">
@@ -1065,25 +1088,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </span>
                       </div>
 
-                      <form onSubmit={handleAddTask} className="flex gap-2 shrink-0">
+                      <form onSubmit={handleAddTask} className="flex flex-col min-[360px]:flex-row gap-2 shrink-0">
                         <input
                           type="text"
                           aria-label="New dealer follow-up task"
+                          enterKeyHint="done"
                           value={newTaskTitle}
                           onChange={(e) => setNewTaskTitle(e.target.value)}
                           placeholder="Assign a new dealer follow-up..."
-                          className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#C2D4F6] text-[12px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0]"
+                          className="flex-1 min-w-0 min-h-[44px] lg:min-h-[36px] px-3 py-2 lg:py-1.5 rounded-lg bg-white border border-[#C2D4F6] text-base sm:text-[12px] text-[#091B46] placeholder:text-slate-400 focus:outline-none focus:border-[#2865B0]"
                         />
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0"
+                          className="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center gap-1 px-3 py-2 lg:py-1.5 rounded-lg bg-[#091B46] hover:bg-[#12346A] text-white text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0"
                         >
-                          <Plus className="w-3.5 h-3.5" />
+                          <Plus aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                           <span>Add</span>
                         </button>
                       </form>
 
-                      <div className="lg:flex-1 lg:min-h-0 lg:max-h-none max-h-[240px] overflow-y-auto space-y-2 2xl:space-y-2.5 pr-0.5">
+                      <div className="lg:flex-1 lg:min-h-0 lg:max-h-none max-h-[240px] overflow-y-auto overscroll-contain space-y-2 2xl:space-y-2.5 pr-0.5">
                         {tasks.map((task) => (
                           <button
                             key={task.id}
@@ -1093,7 +1117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             onClick={() => toggleTask(task.id)}
                             className="w-full text-left p-2.5 2xl:p-3.5 rounded-xl bg-white border border-[#DCE7FA] flex items-center justify-between gap-3 hover:border-[#2865B0] transition-colors cursor-pointer"
                           >
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-3 min-w-0 flex-1">
                               <span
                                 className={`w-5 h-5 rounded-md flex items-center justify-center border transition-colors shrink-0 ${
                                   task.done
@@ -1101,18 +1125,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                                     : 'border-[#B9CEF4] bg-white'
                                 }`}
                               >
-                                {task.done && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                                {task.done && <Check aria-hidden="true" className="w-3.5 h-3.5 stroke-[2.5]" />}
                               </span>
-                              <div>
+                              <div className="min-w-0 flex-1">
                                 <div
-                                  className={`text-[12.5px] 2xl:text-[13.5px] font-medium ${
+                                  className={`text-[12.5px] 2xl:text-[13.5px] font-medium break-words ${
                                     task.done ? 'line-through text-slate-400' : 'text-[#091B46]'
                                   }`}
                                 >
                                   {task.title}
                                 </div>
                                 <div className="text-[10.5px] text-[#5C6B84] flex items-center gap-1 mt-0.5">
-                                  <Clock className="w-3 h-3" />
+                                  <Clock aria-hidden="true" className="w-3 h-3 shrink-0" />
                                   <span>Owner: {task.owner}</span>
                                 </div>
                               </div>
@@ -1142,31 +1166,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           strokeWidth="1.2"
                           strokeDasharray="2 2"
                         />
-                        <motion.path
-                          d={branch.d}
-                          stroke="#091B46"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeDasharray="16 200"
-                          animate={{ strokeDashoffset: [216, 0] }}
-                          transition={{
-                            duration: 2.6,
-                            delay: branch.delay,
-                            repeat: Infinity,
-                            ease: 'linear',
-                          }}
-                        />
+                        {!prefersReducedMotion && (
+                          <motion.path
+                            d={branch.d}
+                            stroke="#091B46"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeDasharray="16 200"
+                            animate={{ strokeDashoffset: [216, 0] }}
+                            transition={{
+                              duration: 2.6,
+                              delay: branch.delay,
+                              repeat: Infinity,
+                              ease: 'linear',
+                            }}
+                          />
+                        )}
                       </React.Fragment>
                     ))}
-                    <motion.circle
-                      cx="230"
-                      cy="4"
-                      r="7"
-                      fill="#091B46"
-                      fillOpacity="0.22"
-                      animate={{ scale: [0.85, 1.35, 0.85], opacity: [0.35, 0.08, 0.35] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                    />
+                    {!prefersReducedMotion && (
+                      <motion.circle
+                        cx="230"
+                        cy="4"
+                        r="7"
+                        fill="#091B46"
+                        fillOpacity="0.22"
+                        animate={{ scale: [0.85, 1.35, 0.85], opacity: [0.35, 0.08, 0.35] }}
+                        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                      />
+                    )}
                     <circle cx="230" cy="4" r="4" fill="#091B46" />
                   </svg>
                 </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 const BrandLogosSet: React.FC = () => (
   <div className="flex items-center shrink-0">
@@ -133,6 +133,8 @@ const BrandLogosSet: React.FC = () => (
 );
 
 export const ClientStrip: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       aria-label="Trusted distribution brands"
@@ -158,12 +160,16 @@ export const ClientStrip: React.FC = () => {
         {/* Continuous left-to-right marquee track */}
         <motion.div
           className="flex items-center w-max"
-          animate={{ x: ['-50%', '0%'] }}
-          transition={{
-            duration: 38,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
+          animate={prefersReducedMotion ? undefined : { x: ['-50%', '0%'] }}
+          transition={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  duration: 38,
+                  repeat: Infinity,
+                  ease: 'linear',
+                }
+          }
         >
           <BrandLogosSet />
           <BrandLogosSet />

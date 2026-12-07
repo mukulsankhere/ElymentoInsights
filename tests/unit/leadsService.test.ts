@@ -45,6 +45,14 @@ describe('leadsService unit tests', () => {
     expect(saved[0].message).not.toContain('<');
     expect(saved[1].erp).toBe('Tally');
     expect(saved[1].teamSize).toBe('15–50 Distributors');
+
+    const demos = service.listDemoRequests();
+    expect(demos).toHaveLength(1);
+    expect(demos[0].company).toBe('Patel FMCG');
+    expect(demos[0].erp).toBe('Tally');
+    expect(demos[0].status).toBe('confirmed');
+    expect(service.listDemoRequests('VIKRAM@PATEL.IN')).toHaveLength(1);
+    expect(service.listDemoRequests('other@company.in')).toHaveLength(0);
   });
 
   it('enforces sliding-window per-IP lead submission rate limits and resets after expiry', () => {

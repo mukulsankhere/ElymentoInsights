@@ -61,7 +61,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 >
                   <span>Book a Demo</span>
                   <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                    <ArrowUpRight aria-hidden="true" className="w-4 h-4 stroke-[2.2] shrink-0" />
                   </span>
                 </button>
               )}
@@ -98,7 +98,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   className="min-w-0 rounded-2xl border border-[#DCE7FA] bg-[#F2F6FE] p-6 space-y-3"
                 >
                   <div className="w-11 h-11 rounded-xl bg-white border border-[#C2D4F6] text-[#091B46] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                    <Icon aria-hidden="true" className="w-5 h-5 shrink-0" />
                   </div>
                   <h3 className="font-display font-semibold text-[20px] text-[#091B46]">
                     {item.title}

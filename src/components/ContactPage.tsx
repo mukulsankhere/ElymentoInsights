@@ -146,7 +146,7 @@ export const ContactPage: React.FC = () => {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] max-w-[100vw] h-[240px] rounded-full bg-[#2865B0]/15 blur-3xl"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[130px] w-[960px] max-w-full h-[240px] rounded-full bg-[#2865B0]/15 blur-3xl"
         />
 
         <div className="relative max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -196,9 +196,9 @@ export const ContactPage: React.FC = () => {
                       className="w-11 h-11 rounded-full border border-[#DCE7FA] flex items-center justify-center shrink-0 text-[#5C6B84] hover:text-[#091B46] hover:border-[#2865B0] transition-colors cursor-pointer"
                     >
                       {copiedPhone ? (
-                        <Check className="w-3.5 h-3.5 text-[#15803D]" />
+                        <Check aria-hidden="true" className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                       )}
                     </button>
                   </div>
@@ -215,10 +215,12 @@ export const ContactPage: React.FC = () => {
                       <input
                         id="contact-name"
                         type="text"
+                        autoComplete="name"
+                        enterKeyHint="next"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Full name*"
-                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors"
+                        className="w-full min-h-[44px] py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-base sm:text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0]/25 focus-visible:rounded-sm transition-colors"
                       />
                     </div>
 
@@ -229,10 +231,15 @@ export const ContactPage: React.FC = () => {
                       <input
                         id="contact-email"
                         type="email"
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        enterKeyHint="next"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="Email address*"
-                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors"
+                        className="w-full min-h-[44px] py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-base sm:text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0]/25 focus-visible:rounded-sm transition-colors"
                       />
                     </div>
 
@@ -243,10 +250,12 @@ export const ContactPage: React.FC = () => {
                       <input
                         id="contact-phone"
                         type="tel"
+                        autoComplete="tel"
+                        enterKeyHint="next"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Phone number*"
-                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors"
+                        className="w-full min-h-[44px] py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-base sm:text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0]/25 focus-visible:rounded-sm transition-colors"
                       />
                     </div>
 
@@ -260,14 +269,14 @@ export const ContactPage: React.FC = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Message"
-                        className="w-full py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none transition-colors resize-y"
+                        className="w-full min-h-[44px] py-3 bg-transparent border-b border-[#DCE7FA] focus:border-[#2865B0] text-base sm:text-[14.5px] text-[#091B46] placeholder:text-[#4E5E7A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0]/25 focus-visible:rounded-sm transition-colors resize-y"
                       />
                     </div>
 
                     {error && (
                       <p
                         role="alert"
-                        className="text-[13px] font-medium text-rose-600 bg-rose-50 px-3.5 py-2 rounded-xl border border-rose-100"
+                        className="text-[13px] font-medium text-rose-600 bg-rose-50 px-3.5 py-2 rounded-xl border border-rose-100 break-words"
                       >
                         {error}
                       </p>
@@ -279,10 +288,10 @@ export const ContactPage: React.FC = () => {
                         disabled={isSubmitting}
                         className="group min-h-[44px] inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#091B46] hover:bg-[#12346A] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[14.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_-6px_rgba(9,27,70,0.4)] active:scale-[0.98] cursor-pointer"
                       >
-                        {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                        {isSubmitting && <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin shrink-0" />}
                         <span>{isSubmitting ? 'Submitting...' : 'Submit now'}</span>
                         <span className="w-8 h-8 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                          <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                          <ArrowUpRight aria-hidden="true" className="w-4 h-4 stroke-[2.2]" />
                         </span>
                       </button>
                     </div>
@@ -294,14 +303,14 @@ export const ContactPage: React.FC = () => {
                     className="py-8 space-y-4"
                   >
                     <div className="w-12 h-12 rounded-full bg-[#E2F6E7] text-[#15803D] flex items-center justify-center">
-                      <CheckCircle2 className="w-7 h-7" />
+                      <CheckCircle2 aria-hidden="true" className="w-7 h-7 shrink-0" />
                     </div>
                     <h3 className="font-display font-semibold text-[26px] text-[#091B46]">
                       Message Received
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-[#5C6B84] max-w-[440px]">
+                    <p className="text-[15px] leading-relaxed text-[#5C6B84] max-w-[440px] break-words">
                       Thank you, <span className="font-semibold text-[#091B46]">{fullName}</span>. Our team will contact you shortly at{' '}
-                      <span className="font-medium text-[#091B46]">{email}</span> or{' '}
+                      <span className="font-medium text-[#091B46] break-all">{email}</span> or{' '}
                       <span className="font-medium text-[#091B46]">{phone}</span>.
                     </p>
                     {referenceId && (
@@ -312,7 +321,7 @@ export const ContactPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-5 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+                      className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
                     >
                       Send another message
                     </button>
@@ -330,7 +339,7 @@ export const ContactPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-center"
           >
@@ -357,7 +366,7 @@ export const ContactPage: React.FC = () => {
                       setActiveDetail(card.id);
                     }
                   }}
-                  className={`group text-left py-7 sm:py-9 px-5 sm:px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none ${
+                  className={`group text-left py-7 sm:py-9 px-5 sm:px-6 md:px-8 flex items-start gap-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2865B0] ${
                     isSelected
                       ? 'bg-[#EBF1FD] ring-1 ring-inset ring-[#2865B0]/35'
                       : 'hover:bg-[#F2F6FE]'
@@ -368,7 +377,7 @@ export const ContactPage: React.FC = () => {
                       isSelected ? 'bg-[#091B46] text-white' : 'bg-[#F2F6FE] text-[#091B46]'
                     }`}
                   >
-                    <Icon className="w-5 h-5 stroke-[1.8]" />
+                    <Icon aria-hidden="true" className="w-5 h-5 stroke-[1.8] shrink-0" />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display font-semibold text-[20px] sm:text-[21px] text-[#091B46]">

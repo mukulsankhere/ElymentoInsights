@@ -42,6 +42,20 @@ function setupApiFetchMock(fixedOtp = '739104') {
       return new Response(JSON.stringify(res.body), { status: res.status });
     }
     if (url.endsWith('/api/demo')) {
+      if ((init?.method || 'GET').toUpperCase() === 'GET') {
+        const headers = new Headers(init?.headers);
+        const session = authService.getSession(headers.get('Authorization') ?? undefined);
+        if (session.status !== 200) {
+          return new Response(JSON.stringify(session.body), { status: session.status });
+        }
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            demoRequests: leadsService.listDemoRequests(session.body.user.email),
+          }),
+          { status: 200 }
+        );
+      }
       const res = leadsService.submitDemo(body);
       return new Response(JSON.stringify(res.body), { status: res.status });
     }

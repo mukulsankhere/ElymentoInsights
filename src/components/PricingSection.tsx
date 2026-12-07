@@ -136,7 +136,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 {/* Popular Badge */}
                 {isPopular && (
                   <div className="absolute -top-3 right-5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#091B46] text-white text-[10.5px] font-semibold tracking-wide shadow-sm whitespace-nowrap">
-                    <Sparkles className="w-2.5 h-2.5" />
+                    <Sparkles aria-hidden="true" className="w-2.5 h-2.5 shrink-0" />
                     <span>Popular</span>
                   </div>
                 )}
@@ -154,7 +154,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                           : 'bg-[#DCE7FA] text-[#12346A]'
                       }`}
                     >
-                      <Clock className="w-2.5 h-2.5" />
+                      <Clock aria-hidden="true" className="w-2.5 h-2.5 shrink-0" />
                       <span>{tier.syncLabel}</span>
                     </span>
                   </div>
@@ -189,7 +189,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                               : 'bg-[#DCE7FA] text-[#091B46]'
                           }`}
                         >
-                          <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                          <Check aria-hidden="true" className="w-2.5 h-2.5 stroke-[2.5] shrink-0" />
                         </span>
                         <span>{feat}</span>
                       </li>
@@ -220,7 +220,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                           : 'bg-[#091B46] text-white group-hover:bg-white group-hover:text-[#091B46]'
                       }`}
                     >
-                      <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                      <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 stroke-[2.2] shrink-0" />
                     </span>
                   </button>
                 </div>

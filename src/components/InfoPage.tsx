@@ -90,7 +90,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
   const [selectedIssueId, setSelectedIssueId] = useState<string>('Issue #14');
 
   return (
-    <div className="bg-white min-h-[70dvh]">
+    <div className="bg-white min-h-[70vh] min-h-[70dvh]">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
         <AnimatePresence mode="wait">
           <motion.div
@@ -128,7 +128,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ].map((item) => (
                     <div
                       key={item.value}
-                      className="rounded-2xl border border-[#DCE7FA] p-6 bg-[#F2F6FE]"
+                      className="min-w-0 rounded-2xl border border-[#DCE7FA] p-6 bg-[#F2F6FE]"
                     >
                       <div className="font-display font-semibold text-[26px] text-[#091B46] tabular-nums">
                         {item.value}
@@ -156,7 +156,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   >
                     <span>Contact Us</span>
                     <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0">
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight aria-hidden="true" className="w-4 h-4 shrink-0" />
                     </span>
                   </button>
                 </div>
@@ -181,7 +181,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                       >
                         <div className="min-w-0 flex items-start gap-3.5">
                           <div className="w-10 h-10 rounded-xl bg-[#F2F6FE] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
-                            <Briefcase className="w-4 h-4" />
+                            <Briefcase aria-hidden="true" className="w-4 h-4 shrink-0" />
                           </div>
                           <div className="min-w-0">
                             <h2 className="font-display font-semibold text-[20px] text-[#091B46]">
@@ -245,7 +245,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                   ].map((step) => (
                     <div
                       key={step.year}
-                      className="rounded-2xl border border-[#DCE7FA] p-6 bg-[#F2F6FE]"
+                      className="min-w-0 rounded-2xl border border-[#DCE7FA] p-6 bg-[#F2F6FE]"
                     >
                       <div className="text-[12px] font-semibold uppercase tracking-wider text-[#2865B0]">
                         {step.year}
@@ -294,7 +294,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                       className="min-w-0 rounded-2xl border border-[#DCE7FA] p-6 flex items-start gap-4"
                     >
                       <div className="w-10 h-10 rounded-xl bg-[#F2F6FE] text-[#091B46] flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-5 h-5" />
+                        <ShieldCheck aria-hidden="true" className="w-5 h-5 shrink-0" />
                       </div>
                       <div className="min-w-0">
                         <h2 className="font-display font-semibold text-[19px] text-[#091B46]">
@@ -394,7 +394,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                       exports, correction, or deletion by emailing{' '}
                       <a
                         href="mailto:info@elymento.ai"
-                        className="text-[#2865B0] font-medium underline"
+                        className="text-[#2865B0] font-medium underline break-all"
                       >
                         info@elymento.ai
                       </a>
@@ -419,7 +419,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                     return (
                       <div
                         key={post.id}
-                        className="rounded-2xl border border-[#DCE7FA] p-6 bg-white"
+                        className="min-w-0 rounded-2xl border border-[#DCE7FA] p-6 bg-white"
                       >
                         <div className="text-[12px] text-[#2865B0] font-medium">
                           {post.category} · {post.readTime}
@@ -444,7 +444,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                           }
                           className="mt-3 min-h-[44px] inline-flex items-center gap-1.5 py-2 text-[13.5px] font-semibold text-[#2865B0] hover:underline cursor-pointer"
                         >
-                          <BookOpen className="w-4 h-4" />
+                          <BookOpen aria-hidden="true" className="w-4 h-4 shrink-0" />
                           <span>
                             {isOpen ? 'Show less' : 'Read full article'}
                           </span>
@@ -491,7 +491,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({
                         key={item.issue}
                         type="button"
                         onClick={() => setSelectedIssueId(item.issue)}
-                        className={`text-left rounded-2xl border p-5 transition-all cursor-pointer ${
+                        className={`min-w-0 min-h-[44px] text-left rounded-2xl border p-5 transition-all cursor-pointer ${
                           isSelected
                             ? 'border-[#2865B0] bg-[#EBF1FD] shadow-sm'
                             : 'border-[#DCE7FA] bg-white hover:border-[#AEC7F3]'

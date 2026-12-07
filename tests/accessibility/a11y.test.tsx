@@ -81,5 +81,43 @@ describe('accessibility & keyboard UX tests', () => {
     signalButtons[1].focus();
     await user.keyboard(' ');
     expect(signalButtons[1]).toHaveAttribute('aria-pressed', 'true');
+
+    // 5. Hero tablist supports ArrowRight, ArrowLeft, End, and Home across desktop OS keyboards
+    const tablist = screen.getByRole('tablist', { name: /Elymento workspace modules/i });
+    const tabs = within(tablist).getAllByRole('tab');
+    tabs[0].focus();
+    await user.keyboard('{ArrowRight}');
+    expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    expect(document.activeElement).toBe(tabs[1]);
+    await user.keyboard('{End}');
+    expect(tabs[tabs.length - 1]).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{Home}');
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('respects OS prefers-reduced-motion without blocking layout or interactive controls', () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(<App />);
+      expect(
+        screen.getByRole('heading', {
+          name: /The Intelligence Layer for Your Distribution Business/i,
+        })
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText(/Trusted distribution brands/i)).toBeInTheDocument();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 });

@@ -47,6 +47,34 @@ interface LeadRow {
   created_at: string;
 }
 
+export interface DemoRequestRecord {
+  id: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  erp: string;
+  teamSize: string;
+  focus?: string;
+  status: string;
+  userEmail?: string;
+  createdAt: string;
+}
+
+interface DemoRequestRow {
+  id: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  erp: string;
+  team_size: string;
+  focus: string | null;
+  status: string;
+  user_email: string | null;
+  created_at: string;
+}
+
 export function createLeadsService(options: { db?: AppDatabase; dbPath?: string; now?: () => number } = {}) {
   const db = options.db ?? createDatabase(options.dbPath);
   const now = options.now ?? (() => Date.now());
@@ -56,8 +84,18 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
     INSERT INTO leads (id, type, name, email, phone, company, erp, team_size, focus, message, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
+  const insertDemoRequestStmt = db.prepare(`
+    INSERT INTO demo_requests (id, name, company, email, phone, erp, team_size, focus, status, user_email, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
   const listLeadsStmt = db.prepare(
     'SELECT id, type, name, email, phone, company, erp, team_size, focus, message, created_at FROM leads ORDER BY rowid ASC'
+  );
+  const listAllDemoRequestsStmt = db.prepare(
+    'SELECT id, name, company, email, phone, erp, team_size, focus, status, user_email, created_at FROM demo_requests ORDER BY rowid DESC'
+  );
+  const listDemoRequestsByEmailStmt = db.prepare(
+    "SELECT id, name, company, email, phone, erp, team_size, focus, status, user_email, created_at FROM demo_requests WHERE LOWER(email) = ? OR LOWER(COALESCE(user_email, '')) = ? ORDER BY rowid DESC"
   );
 
   function checkAndRecordRateLimit(clientIp: string): boolean {
@@ -96,6 +134,46 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
       entry.message ?? null,
       entry.createdAt
     );
+  }
+
+  function recordDemoRequest(entry: DemoRequestRecord) {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      insertDemoRequestStmt.run(
+        entry.id,
+        entry.name,
+        entry.company,
+        entry.email,
+        entry.phone,
+        entry.erp,
+        entry.teamSize,
+        entry.focus ?? null,
+        entry.status,
+        entry.userEmail ?? null,
+        entry.createdAt
+      );
+      insertLeadStmt.run(
+        entry.id,
+        'demo',
+        entry.name,
+        entry.email,
+        entry.phone,
+        entry.company,
+        entry.erp,
+        entry.teamSize,
+        entry.focus ?? null,
+        null,
+        entry.createdAt
+      );
+      db.exec('COMMIT');
+    } catch (err) {
+      try {
+        db.exec('ROLLBACK');
+      } catch {
+        // ignore rollback failure
+      }
+      throw err;
+    }
   }
 
   function submitContact(
@@ -155,7 +233,8 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
       teamSize?: unknown;
       focus?: unknown;
     },
-    clientIp = 'unknown'
+    clientIp = 'unknown',
+    authenticatedUserEmail?: string
   ) {
     if (!checkAndRecordRateLimit(clientIp)) {
       return {
@@ -171,6 +250,9 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
     const rawErp = sanitizeText(input.erp, 32);
     const rawScale = sanitizeText(input.teamSize, 40);
     const focus = sanitizeText(input.focus, 80);
+    const normalizedUserEmail = authenticatedUserEmail
+      ? normalizeEmail(authenticatedUserEmail)
+      : undefined;
 
     const error = validateDemoForm({ name, company, email, phone });
     if (error || !isValidEmail(email)) {
@@ -185,9 +267,8 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
 
     const id = `DEM-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
     const createdAt = new Date(now()).toISOString();
-    recordLead({
+    const demoRecord: DemoRequestRecord = {
       id,
-      type: 'demo',
       name,
       company,
       email,
@@ -195,12 +276,28 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
       erp,
       teamSize,
       focus: focus || undefined,
+      status: 'confirmed',
+      userEmail: normalizedUserEmail,
       createdAt,
-    });
+    };
+    recordDemoRequest(demoRecord);
 
     return {
       status: 200 as const,
-      body: { ok: true as const, referenceId: id, receivedAt: createdAt },
+      body: {
+        ok: true as const,
+        referenceId: id,
+        receivedAt: createdAt,
+        demoRequest: {
+          id: demoRecord.id,
+          company: demoRecord.company,
+          erp: demoRecord.erp,
+          teamSize: demoRecord.teamSize,
+          focus: demoRecord.focus,
+          status: demoRecord.status,
+          createdAt: demoRecord.createdAt,
+        },
+      },
     };
   }
 
@@ -221,9 +318,35 @@ export function createLeadsService(options: { db?: AppDatabase; dbPath?: string;
     }));
   }
 
+  function listDemoRequests(userEmail?: string): DemoRequestRecord[] {
+    let rows: DemoRequestRow[];
+    if (userEmail !== undefined) {
+      const normalized = normalizeEmail(userEmail);
+      if (!normalized) return [];
+      rows = listDemoRequestsByEmailStmt.all(normalized, normalized) as unknown as DemoRequestRow[];
+    } else {
+      rows = listAllDemoRequestsStmt.all() as unknown as DemoRequestRow[];
+    }
+
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      company: row.company,
+      email: row.email,
+      phone: row.phone,
+      erp: row.erp,
+      teamSize: row.team_size,
+      focus: row.focus ?? undefined,
+      status: row.status,
+      userEmail: row.user_email ?? undefined,
+      createdAt: row.created_at,
+    }));
+  }
+
   return {
     submitContact,
     submitDemo,
     listSubmissions,
+    listDemoRequests,
   };
 }

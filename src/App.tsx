@@ -39,10 +39,20 @@ export default function App() {
 
   const isSignedIn = Boolean(signedInUser);
 
+  const scrollToTop = () => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
   const navigateToPage = (page: PageView) => {
     setJustSignedOut(false);
     setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const handleOpenDemo = (product?: string) => {
@@ -85,7 +95,7 @@ export default function App() {
         headers: { Authorization: `Bearer ${tokenToRevoke}` },
       }).catch(() => {});
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   if (activePage === 'auth') {
@@ -94,6 +104,7 @@ export default function App() {
         <AuthPage
           mode={authMode}
           signedInUser={signedInUser}
+          authToken={authToken}
           justSignedOut={justSignedOut}
           onChangeMode={(nextMode) => {
             setJustSignedOut(false);
@@ -110,7 +121,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh flex flex-col bg-white text-[#091B46] overflow-x-clip">
+      <div className="min-h-dvh dvh-screen flex flex-col bg-white text-[#091B46] overflow-x-clip">
         <Header
           activePage={activePage}
           activeProductId={activeProductId}
@@ -235,6 +246,8 @@ export default function App() {
         <DemoModal
           isOpen={demoModalOpen}
           initialFocus={preselectedProduct}
+          authToken={authToken}
+          signedInUser={signedInUser}
           onClose={() => setDemoModalOpen(false)}
         />
       </div>

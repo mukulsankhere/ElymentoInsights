@@ -45,7 +45,8 @@ export function validateDemoForm(fields: {
   if (!isValidEmail(fields.email)) {
     return 'Please enter a valid work email address.';
   }
-  if (fields.phone.trim().length < 7) {
+  const phoneDigits = fields.phone.replace(/\D/g, '');
+  if (fields.phone.trim().length < 7 || phoneDigits.length < 7) {
     return 'Please enter a valid phone number.';
   }
   return null;
@@ -62,7 +63,8 @@ export function validateContactForm(fields: {
   if (!isValidEmail(fields.email)) {
     return 'Please enter a valid email address.';
   }
-  if (fields.phone.trim().length < 7) {
+  const phoneDigits = fields.phone.replace(/\D/g, '');
+  if (fields.phone.trim().length < 7 || phoneDigits.length < 7) {
     return 'Please enter a valid phone number.';
   }
   return null;

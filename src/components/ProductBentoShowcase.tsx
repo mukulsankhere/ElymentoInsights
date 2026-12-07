@@ -83,7 +83,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
       case 'insights': {
         const bars = INSIGHTS_QUARTER_BARS[insightsPeriod];
         return (
-          <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
+          <div className="@container rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
@@ -98,7 +98,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                     type="button"
                     aria-pressed={insightsPeriod === period}
                     onClick={() => setInsightsPeriod(period)}
-                    className={`px-3 py-2 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[36px] px-3 py-2 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                       insightsPeriod === period
                         ? 'bg-[#091B46] text-white'
                         : 'text-[#4E5E7A] hover:text-[#091B46]'
@@ -126,7 +126,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#5C6B84] mb-2">
                   <span>ERP Billing vs Target ({insightsPeriod})</span>
                   <span className="font-semibold text-[#15803D] inline-flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3" />
+                    <TrendingUp aria-hidden="true" className="w-3 h-3 shrink-0" />
                     +18.4%
                   </span>
                 </div>
@@ -324,21 +324,21 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
           return (
             <div className="relative w-20 h-20 rounded-full border border-white/25 flex items-center justify-center">
               <div className="w-12 h-12 rounded-full border border-white/35 flex items-center justify-center">
-                <MapPin className="w-6 h-6 text-[#93C5FD]" />
+                <MapPin aria-hidden="true" className="w-6 h-6 text-[#93C5FD] shrink-0" />
               </div>
             </div>
           );
         case 'workflow':
           return (
             <div className="w-20 h-20 rounded-2xl border border-white/25 bg-white/10 flex flex-col items-center justify-center">
-              <ShieldCheck className="w-7 h-7 text-[#86EFAC]" />
+              <ShieldCheck aria-hidden="true" className="w-7 h-7 text-[#86EFAC] shrink-0" />
               <span className="text-[11px] font-bold text-white mt-1 tabular-nums">96.4%</span>
             </div>
           );
         case 'dms':
           return (
             <div className="w-20 h-20 rounded-2xl border border-white/20 bg-[#B91C1C]/20 flex items-center justify-center">
-              <AlertTriangle className="w-9 h-9 fill-[#B91C1C] stroke-white" />
+              <AlertTriangle aria-hidden="true" className="w-9 h-9 fill-[#B91C1C] stroke-white shrink-0" />
             </div>
           );
       }
@@ -379,7 +379,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                 type="button"
                 aria-pressed={activeSignalIdx === i}
                 onClick={() => onSelectSignal(i)}
-                className={`px-3 py-2 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
                   activeSignalIdx === i
                     ? 'bg-white text-[#091B46] border-white font-semibold'
                     : 'bg-white/10 border-white/20 text-[#DCE7FA] hover:bg-white/20'
@@ -389,14 +389,14 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               </button>
             ))}
           </div>
-          <div className="rounded-xl bg-white/12 border border-white/15 px-3.5 py-2.5 text-[11.5px] text-white flex flex-wrap items-center justify-between gap-2">
+          <div className="rounded-xl bg-white/12 border border-white/15 px-3.5 py-2 text-[11.5px] text-white flex flex-wrap items-center justify-between gap-2">
             <span className="min-w-0 truncate">
               Active signal: <strong>{spec.bento.signalBadges[activeSignalIdx]}</strong>
             </span>
             <button
               type="button"
               onClick={onInspect}
-              className="py-1 text-[11px] font-semibold text-[#AEC7F3] hover:text-white underline shrink-0 cursor-pointer"
+              className="min-h-[44px] inline-flex items-center px-1.5 -my-1 text-[11px] font-semibold text-[#AEC7F3] hover:text-white underline shrink-0 cursor-pointer"
             >
               Inspect
             </button>
@@ -474,7 +474,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                           : 'border-slate-300'
                       }`}
                     >
-                      {t.done && <Check className="w-2.5 h-2.5" />}
+                      {t.done && <Check aria-hidden="true" className="w-2.5 h-2.5 shrink-0" />}
                     </span>
                     <span className={`truncate ${t.done ? 'line-through text-slate-400' : ''}`}>
                       {t.label}
@@ -563,7 +563,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                   role="checkbox"
                   aria-checked={t.done}
                   onClick={() => onToggleTask(t.id)}
-                  className="w-full text-left rounded-xl border border-[#DCE7FA] bg-[#F8FAFE] hover:border-[#2865B0] px-3 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] text-left rounded-xl border border-[#DCE7FA] bg-[#F8FAFE] hover:border-[#2865B0] px-3 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
@@ -573,7 +573,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                           : 'border-[#2865B0] bg-white'
                       }`}
                     >
-                      {t.done && <Check className="w-2.5 h-2.5" />}
+                      {t.done && <Check aria-hidden="true" className="w-2.5 h-2.5 shrink-0" />}
                     </span>
                     <span className={`text-[12px] truncate ${t.done ? 'text-[#5C6B84] line-through' : 'font-medium text-[#091B46]'}`}>
                       {t.label}
@@ -617,7 +617,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                       {t.label}
                     </div>
                     <div className="text-[10.5px] text-[#5C6B84] flex items-center gap-1.5 mt-0.5">
-                      <Clock className="w-3 h-3 text-[#2865B0] shrink-0" />
+                      <Clock aria-hidden="true" className="w-3 h-3 text-[#2865B0] shrink-0" />
                       <span>SLA Window: {idx === 0 ? '8 mins' : idx === 1 ? '14 mins' : '22 mins'}</span>
                     </div>
                   </div>
@@ -626,7 +626,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                     role="checkbox"
                     aria-checked={t.done}
                     onClick={() => onToggleTask(t.id)}
-                    className={`px-3 py-2 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 ${
                       t.done
                         ? 'bg-[#E2F6E7] text-[#15803D]'
                         : 'bg-[#091B46] hover:bg-[#12346A] text-white'
@@ -725,9 +725,10 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                     role="checkbox"
                     aria-checked={t.done}
                     onClick={() => onToggleTask(t.id)}
-                    className="w-full text-left flex items-center gap-2.5 rounded-xl border border-[#DCE7FA] px-3 py-2 text-[11.5px] hover:border-[#2865B0] transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] text-left flex items-center gap-2.5 rounded-xl border border-[#DCE7FA] px-3 py-2 text-[11.5px] hover:border-[#2865B0] transition-colors cursor-pointer"
                   >
                     <CheckCircle2
+                      aria-hidden="true"
                       className={`w-4 h-4 shrink-0 ${
                         t.done ? 'text-[#15803D]' : 'text-[#8FB3EA]'
                       }`}
@@ -753,7 +754,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               key={`top-${spec.id}`}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{ duration: 0.45 }}
               className="flex-1 flex flex-col"
             >
@@ -764,7 +765,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
               key={`bottom-${spec.id}`}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{ duration: 0.45, delay: 0.08 }}
               className="flex-1 flex flex-col"
             >
@@ -776,7 +777,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
             key={`right-${spec.id}`}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-6 min-w-0 rounded-[24px] bg-[#DCE7FA]/75 border border-[#C2D4F6] p-4 sm:p-8 flex items-center justify-center overflow-hidden"
           >

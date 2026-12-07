@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   Sparkles,
   Eye,
@@ -14,6 +14,7 @@ import {
 } from '../data/elymentoData';
 
 export const FundamentalsSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [activePillarId, setActivePillarId] = useState<
     'growth' | 'capital' | 'control'
   >('control');
@@ -40,7 +41,7 @@ export const FundamentalsSection: React.FC = () => {
     type: FundamentalCardSignal['iconType'],
     isFocused: boolean
   ) => {
-    const cls = `w-5 h-5 ${isFocused ? 'text-white' : 'text-[#091B46]'}`;
+    const cls = `w-5 h-5 shrink-0 ${isFocused ? 'text-white' : 'text-[#091B46]'}`;
     switch (type) {
       case 'eye':
         return (
@@ -50,7 +51,7 @@ export const FundamentalsSection: React.FC = () => {
             }
             transition={{ duration: 1.4, ease: 'easeInOut' }}
           >
-            <Eye className={cls} />
+            <Eye aria-hidden="true" className={cls} />
           </motion.div>
         );
       case 'chart':
@@ -59,7 +60,7 @@ export const FundamentalsSection: React.FC = () => {
             animate={isFocused ? { y: [0, -3, 0, -2, 0] } : { y: 0 }}
             transition={{ duration: 1.1, ease: 'easeInOut' }}
           >
-            <BarChart3 className={cls} />
+            <BarChart3 aria-hidden="true" className={cls} />
           </motion.div>
         );
       case 'gear':
@@ -68,7 +69,7 @@ export const FundamentalsSection: React.FC = () => {
             animate={{ rotate: isFocused ? 180 : 0 }}
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Settings className={cls} />
+            <Settings aria-hidden="true" className={cls} />
           </motion.div>
         );
       case 'bell':
@@ -81,7 +82,7 @@ export const FundamentalsSection: React.FC = () => {
             }
             transition={{ duration: 0.9, ease: 'easeInOut' }}
           >
-            <Bell className={cls} />
+            <Bell aria-hidden="true" className={cls} />
           </motion.div>
         );
     }
@@ -103,7 +104,7 @@ export const FundamentalsSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -117,9 +118,9 @@ export const FundamentalsSection: React.FC = () => {
             >
               {/* Card Header */}
               <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-2.5">
-                  <Sparkles className="w-5 h-5 text-[#091B46] fill-[#091B46]" />
-                  <h3 className="font-display font-semibold text-[22px] text-[#091B46]">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Sparkles aria-hidden="true" className="w-5 h-5 text-[#091B46] fill-[#091B46] shrink-0" />
+                  <h3 className="font-display font-semibold text-[20px] sm:text-[22px] text-[#091B46]">
                     {activePillar.panelTitle}
                   </h3>
                 </div>
@@ -133,12 +134,14 @@ export const FundamentalsSection: React.FC = () => {
                     <motion.span
                       key={i}
                       className="w-[2px] rounded-full bg-[#2865B0]"
-                      animate={{
-                        scaleY: [base, 1, base * 0.6, 0.95, base],
-                      }}
+                      animate={
+                        prefersReducedMotion
+                          ? { scaleY: base }
+                          : { scaleY: [base, 1, base * 0.6, 0.95, base] }
+                      }
                       transition={{
                         duration: 1.4 + i * 0.18,
-                        repeat: Infinity,
+                        repeat: prefersReducedMotion ? 0 : Infinity,
                         ease: 'easeInOut',
                       }}
                       style={{ height: '14px', transformOrigin: 'center' }}
@@ -156,7 +159,7 @@ export const FundamentalsSection: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22 }}
-                    className="space-y-3 sm:space-y-4 max-w-[340px] sm:max-w-[390px] mx-auto px-5 sm:px-6"
+                    className="space-y-3 sm:space-y-4 max-w-[360px] sm:max-w-[390px] mx-auto px-5 sm:px-7"
                   >
                     {activePillar.cards.map((card, idx) => {
                       const wave = floatWaves[idx] || floatWaves[0];
@@ -167,23 +170,27 @@ export const FundamentalsSection: React.FC = () => {
                           initial={{ opacity: 0, y: 16 }}
                           animate={{
                             opacity: 1,
-                            x: wave.x,
-                            y: wave.y,
+                            x: prefersReducedMotion ? 0 : wave.x,
+                            y: prefersReducedMotion ? 0 : wave.y,
                             scale: isFocused ? 1.02 : 1,
                           }}
                           transition={{
                             opacity: { duration: 0.36, delay: idx * 0.07 },
                             scale: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                            x: {
-                              duration: wave.duration,
-                              repeat: Infinity,
-                              ease: 'easeInOut',
-                            },
-                            y: {
-                              duration: wave.duration * 0.85,
-                              repeat: Infinity,
-                              ease: 'easeInOut',
-                            },
+                            x: prefersReducedMotion
+                              ? { duration: 0 }
+                              : {
+                                  duration: wave.duration,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                },
+                            y: prefersReducedMotion
+                              ? { duration: 0 }
+                              : {
+                                  duration: wave.duration * 0.85,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                },
                           }}
                           onMouseEnter={() => setActiveSignalIdx(idx)}
                           onClick={() => setActiveSignalIdx(idx)}
@@ -231,7 +238,7 @@ export const FundamentalsSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
               <h2 className="font-display font-semibold text-[clamp(1.625rem,3.5vw,2.625rem)] leading-[1.12] tracking-[-0.02em] text-[#091B46] text-balance">
@@ -252,7 +259,7 @@ export const FundamentalsSection: React.FC = () => {
                         type="button"
                         onClick={() => setActivePillarId(pillar.id)}
                         aria-expanded={isOpen}
-                        className="w-full min-h-[44px] text-left flex items-center justify-between gap-4 group cursor-pointer focus:outline-none"
+                        className="w-full min-h-[44px] text-left flex items-center justify-between gap-4 group cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0]"
                       >
                         <span
                           className={`min-w-0 font-display font-semibold text-[19px] sm:text-[22px] transition-colors ${
@@ -264,6 +271,7 @@ export const FundamentalsSection: React.FC = () => {
                           {pillar.title}
                         </span>
                         <ChevronRight
+                          aria-hidden="true"
                           className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
                             isOpen
                               ? 'rotate-90 text-[#091B46]'

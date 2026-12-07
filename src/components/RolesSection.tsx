@@ -23,14 +23,14 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
   );
 
   const renderRoleIcon = (type: RoleItem['iconType']) => {
-    const cls = 'w-4 h-4 text-[#091B46]';
+    const cls = 'w-4 h-4 text-[#091B46] shrink-0';
     switch (type) {
       case 'leaders':
-        return <PhoneCall className={cls} />;
+        return <PhoneCall aria-hidden="true" className={cls} />;
       case 'sales':
-        return <Activity className={cls} />;
+        return <Activity aria-hidden="true" className={cls} />;
       case 'operations':
-        return <FileSpreadsheet className={cls} />;
+        return <FileSpreadsheet aria-hidden="true" className={cls} />;
     }
   };
 
@@ -41,7 +41,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[760px] mx-auto"
         >
@@ -59,7 +59,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                 key={role.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.01 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
                 whileHover={{ y: -3 }}
                 onMouseEnter={() => setActiveRoleId(role.id)}
@@ -102,7 +102,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                         expandedRoleDetail?.id === role.id ? null : role
                       );
                     }}
-                    className={`group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
+                    className={`group min-h-[44px] inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#091B46] hover:bg-[#12346A] text-white shadow-[0_8px_20px_-6px_rgba(9,27,70,0.35)]'
                         : 'border border-[#B9CEF4] text-[#091B46] hover:border-[#091B46]'
@@ -114,13 +114,13 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                         : 'See How Elymento Works'}
                     </span>
                     <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                         isActive
                           ? 'bg-white text-[#091B46]'
                           : 'bg-[#DCE7FA] text-[#091B46]'
                       }`}
                     >
-                      <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                      <ArrowUpRight aria-hidden="true" className="w-4 h-4 stroke-[2.2]" />
                     </span>
                   </button>
                 </div>
@@ -162,25 +162,28 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                   type="button"
                   onClick={() => {
                     onSelectRoleDashboard(expandedRoleDetail.recommendedTab);
+                    const prefersReducedMotion =
+                      typeof window !== 'undefined' &&
+                      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
                     document
                       .getElementById('home')
-                      ?.scrollIntoView({ behavior: 'smooth' });
+                      ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
                   }}
-                  className="px-5 py-2.5 rounded-full bg-[#091B46] text-white text-[13.5px] font-semibold hover:bg-[#12346A] transition-colors whitespace-nowrap cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#091B46] text-white text-[13.5px] font-semibold hover:bg-[#12346A] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Preview Live View
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenDemo(expandedRoleDetail.title)}
-                  className="px-4 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#091B46] text-[#091B46] hover:bg-[#091B46] hover:text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Book Role Demo
                 </button>
                 <button
                   type="button"
                   onClick={() => setExpandedRoleDetail(null)}
-                  className="text-[13px] text-[#4E5E7A] hover:text-[#091B46] cursor-pointer"
+                  className="min-h-[44px] px-3 text-[13px] text-[#4E5E7A] hover:text-[#091B46] cursor-pointer"
                 >
                   Close
                 </button>

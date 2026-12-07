@@ -74,13 +74,37 @@ export function createApiApp(options: CreateApiAppOptions = {}) {
   });
 
   app.post('/api/contact', (req: Request, res: Response) => {
-    const result = leadsService.submitContact(req.body ?? {}, req.ip || 'unknown');
-    return res.status(result.status).json(result.body);
+    try {
+      const result = leadsService.submitContact(req.body ?? {}, req.ip || 'unknown');
+      return res.status(result.status).json(result.body);
+    } catch {
+      return res.status(500).json({ error: 'Could not save inquiry right now. Please try again.' });
+    }
   });
 
   app.post('/api/demo', (req: Request, res: Response) => {
-    const result = leadsService.submitDemo(req.body ?? {}, req.ip || 'unknown');
-    return res.status(result.status).json(result.body);
+    try {
+      const session = authService.getSession(req.headers.authorization);
+      const authenticatedEmail =
+        session.status === 200 ? session.body.user.email : undefined;
+      const result = leadsService.submitDemo(
+        req.body ?? {},
+        req.ip || 'unknown',
+        authenticatedEmail
+      );
+      return res.status(result.status).json(result.body);
+    } catch {
+      return res.status(500).json({ error: 'Could not save demo request right now. Please try again.' });
+    }
+  });
+
+  app.get('/api/demo', (req: Request, res: Response) => {
+    const session = authService.getSession(req.headers.authorization);
+    if (session.status !== 200) {
+      return res.status(session.status).json(session.body);
+    }
+    const demoRequests = leadsService.listDemoRequests(session.body.user.email);
+    return res.json({ ok: true, demoRequests });
   });
 
   app.use('/api', (_req: Request, res: Response) => {

@@ -26,7 +26,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-[700px] mx-auto"
         >
@@ -47,7 +47,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                 aria-label={`Explore ${product.title}`}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.01 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 onMouseEnter={() => setHoveredId(product.id)}
                 onFocus={() => setHoveredId(product.id)}
@@ -58,7 +58,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                     onOpenProductPage(product.id as ProductPageId);
                   }
                 }}
-                className={`min-w-0 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-5 sm:p-6 sm:min-h-[248px] lg:min-h-[268px] ${
+                className={`@container min-w-0 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-5 sm:p-6 sm:min-h-[248px] lg:min-h-[268px] ${
                   isHovered
                     ? 'bg-[#DCE7FA]/65 border-[#2865B0] shadow-[0_20px_48px_-16px_rgba(9,27,70,0.18)] -translate-y-1'
                     : 'bg-[#F2F6FE] border-[#C2D4F6] hover:border-[#2865B0]'
@@ -70,7 +70,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                       isHovered ? 'bg-white border border-[#B9CEF4]' : 'bg-[#DCE7FA]'
                     }`}
                   >
-                    <Icon className="w-5 h-5 text-[#091B46]" />
+                    <Icon aria-hidden="true" className="w-5 h-5 text-[#091B46] shrink-0" />
                   </div>
 
                   <h3 className="font-display font-semibold text-[21px] leading-snug text-[#091B46] mt-5">
@@ -93,7 +93,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                     }`}
                   >
                     <span>Explore more</span>
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                    <ArrowUpRight aria-hidden="true" className="w-4 h-4 stroke-[2.2] shrink-0" />
                   </span>
                 </div>
               </motion.div>

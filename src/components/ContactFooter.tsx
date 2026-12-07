@@ -14,7 +14,13 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
   onOpenInfoDoc,
 }) => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   };
 
   const handleDocClick = (doc: FooterDocKey) => {
@@ -23,7 +29,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#DCE7FA] border-t border-[#B9CEF4]/80 text-[#091B46]">
+    <footer className="relative overflow-hidden bg-[#DCE7FA] border-t border-[#B9CEF4]/80 text-[#091B46] safe-pb">
       {/* Subtle centered circular grid accent */}
       <div
         aria-hidden="true"
@@ -46,7 +52,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
               onNavigate('home');
               scrollToTop();
             }}
-            className="flex items-center cursor-pointer"
+            className="min-h-[44px] flex items-center cursor-pointer"
           >
             <BrandLogo />
           </button>
@@ -69,7 +75,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
                 </h3>
                 <a
                   href="mailto:info@elymento.ai"
-                  className="inline-flex items-center min-h-[40px] py-1.5 mt-0.5 text-[14px] text-[#2865B0] hover:underline break-words"
+                  className="inline-flex items-center min-h-[44px] py-1.5 mt-0.5 text-[14px] text-[#2865B0] hover:underline break-words"
                 >
                   info@elymento.ai
                 </a>
@@ -77,7 +83,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
 
               <div className="min-w-0 flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-white/85 border border-[#B9CEF4] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4 stroke-[1.9]" />
+                  <MapPin aria-hidden="true" className="w-4 h-4 stroke-[1.9] shrink-0" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-sans text-[15px] font-semibold text-[#091B46] leading-tight">
@@ -99,7 +105,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
               aria-label="Scroll back to top"
               className="w-11 h-11 rounded-full bg-[#091B46] hover:bg-[#12346A] text-white flex items-center justify-center shadow-[0_8px_18px_-4px_rgba(9,27,70,0.4)] transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4 stroke-[2.2]" />
+              <ArrowUp aria-hidden="true" className="w-4 h-4 stroke-[2.2] shrink-0" />
             </button>
           </div>
 
@@ -117,7 +123,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDocClick(label)}
-                  className="min-h-[40px] py-1.5 inline-flex items-center hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
+                  className="min-h-[44px] py-1.5 inline-flex items-center hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
                 >
                   {label}
                 </button>
@@ -134,7 +140,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDocClick(label)}
-                  className="min-h-[40px] py-1.5 inline-flex items-center hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
+                  className="min-h-[44px] py-1.5 inline-flex items-center hover:text-[#2865B0] hover:underline cursor-pointer transition-colors"
                 >
                   {label}
                 </button>

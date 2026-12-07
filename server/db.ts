@@ -85,10 +85,44 @@ export function createDatabase(dbPath?: string): AppDatabase {
       created_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS demo_requests (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      company TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      erp TEXT NOT NULL,
+      team_size TEXT NOT NULL,
+      focus TEXT,
+      status TEXT NOT NULL DEFAULT 'confirmed',
+      user_email TEXT,
+      created_at TEXT NOT NULL
+    );
+
+    INSERT OR IGNORE INTO demo_requests (
+      id, name, company, email, phone, erp, team_size, focus, status, created_at
+    )
+    SELECT
+      id,
+      name,
+      COALESCE(company, ''),
+      email,
+      phone,
+      COALESCE(erp, 'Tally'),
+      COALESCE(team_size, '15–50 Distributors'),
+      focus,
+      'confirmed',
+      created_at
+    FROM leads
+    WHERE type = 'demo';
+
     CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at);
     CREATE INDEX IF NOT EXISTS idx_otp_expires_at ON otp_challenges(expires_at);
     CREATE INDEX IF NOT EXISTS idx_login_events_email ON login_events(email);
     CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads(created_at);
+    CREATE INDEX IF NOT EXISTS idx_demo_requests_email ON demo_requests(email);
+    CREATE INDEX IF NOT EXISTS idx_demo_requests_user_email ON demo_requests(user_email);
+    CREATE INDEX IF NOT EXISTS idx_demo_requests_created_at ON demo_requests(created_at);
   `);
 
   return db;

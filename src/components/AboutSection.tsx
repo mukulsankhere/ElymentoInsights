@@ -89,7 +89,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               >
                 <span>View Pricing Plans</span>
                 <span className="w-7 h-7 rounded-full bg-white text-[#091B46] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                  <ArrowUpRight aria-hidden="true" className="w-4 h-4 stroke-[2.2] shrink-0" />
                 </span>
               </button>
 
@@ -119,7 +119,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   viewport={{ once: true, amount: 0.01 }}
                   transition={{ duration: 0.32, delay: idx * 0.04 }}
                   onClick={() => setSelectedPillarId(pillar.id)}
-                  className={`w-full text-left rounded-2xl border p-4 transition-all flex items-start gap-3.5 cursor-pointer ${
+                  className={`w-full min-h-[44px] text-left rounded-2xl border p-4 transition-all flex items-start gap-3.5 cursor-pointer ${
                     isSelected
                       ? 'bg-white border-[#091B46]/50 ring-1 ring-[#091B46]/20 shadow-[0_18px_40px_-14px_rgba(9,27,70,0.2)]'
                       : 'bg-white/80 border-slate-200/80 hover:border-[#091B46]/35'
@@ -132,7 +132,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                         : 'bg-[#DCE7FA] text-[#091B46]'
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon aria-hidden="true" className="w-5 h-5 shrink-0" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
@@ -140,7 +140,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                         {pillar.title}
                       </h3>
                       {isSelected && (
-                        <CheckCircle2 className="w-4 h-4 text-[#091B46] shrink-0" />
+                        <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[#091B46] shrink-0" />
                       )}
                     </div>
                     <p className="text-[13.5px] leading-[1.55] text-slate-600 mt-1">

@@ -79,7 +79,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             Compare Plans at a Glance
           </h2>
 
-          <div className="max-w-full rounded-2xl bg-white border border-[#DCE7FA] overflow-x-auto shadow-[0_12px_32px_-16px_rgba(9,27,70,0.12)]">
+          <div
+            tabIndex={0}
+            aria-label="Compare plans at a glance table"
+            className="max-w-full rounded-2xl bg-white border border-[#DCE7FA] overflow-x-auto overscroll-x-contain shadow-[0_12px_32px_-16px_rgba(9,27,70,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0]"
+          >
             <table className="w-full text-left border-collapse min-w-[480px] sm:min-w-[560px]">
               <thead>
                 <tr className="border-b border-[#DCE7FA] bg-[#F8FAFE]">
@@ -128,6 +132,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                   >
                     <span className="min-w-0">{faq.q}</span>
                     <ChevronDown
+                      aria-hidden="true"
                       className={`w-4 h-4 text-[#2865B0] shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}

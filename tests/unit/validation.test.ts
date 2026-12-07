@@ -56,6 +56,9 @@ describe('validation utilities (unit)', () => {
       validateDemoForm({ name: 'Aarav', company: 'Apex', email: 'a@b.com', phone: '123' })
     ).toBe('Please enter a valid phone number.');
     expect(
+      validateDemoForm({ name: 'Aarav', company: 'Apex', email: 'a@b.com', phone: '-------' })
+    ).toBe('Please enter a valid phone number.');
+    expect(
       validateDemoForm({ name: 'Aarav', company: 'Apex', email: 'a@b.com', phone: '+91 98200 11223' })
     ).toBeNull();
   });

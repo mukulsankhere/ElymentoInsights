@@ -52,7 +52,7 @@ export const TestimonialsSection: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setFilter(option.id)}
-                  className={`px-3 py-2 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] px-3 py-2 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
                       ? 'bg-[#091B46] text-white'
                       : 'text-[#4E5E7A] hover:text-[#091B46] hover:bg-[#F2F6FE]'
@@ -77,7 +77,7 @@ export const TestimonialsSection: React.FC = () => {
               key={item.id}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
               className="min-w-0 rounded-2xl bg-white border border-[#DCE7FA] shadow-[0_10px_28px_-16px_rgba(9,27,70,0.12)] p-4 sm:p-5 flex flex-col justify-between gap-4"
             >
