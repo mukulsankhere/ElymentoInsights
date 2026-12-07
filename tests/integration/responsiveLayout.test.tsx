@@ -167,16 +167,22 @@ describe('cross-device viewport fitting & responsive container guards', () => {
     expect(css).toContain('"Ubuntu"');
     expect(css).toContain('@media (forced-colors: active)');
     expect(css).toContain('@media (min-width: 1024px) and (max-height: 760px)');
-    expect(css).toContain('min-height: clamp(520px, calc(100dvh - 104px), 780px);');
+    expect(css).toContain('min-height: clamp(480px, calc(100dvh - 96px), 660px);');
 
     const user = userEvent.setup();
     const { container } = render(<App />);
 
-    // 2. Hero console uses flexible min-height (prevents clipping at Windows 125%-150% DPI & Linux font metrics)
+    // 2. Hero console uses compact flexible min-height for 100% front-page fit without overlapping ERP connector lines
     const heroSection = container.querySelector('#home') as HTMLElement;
     const heroConsole = heroSection.querySelector('.dvh-hero-console') as HTMLElement;
-    expect(heroConsole.className).toContain('lg:min-h-[clamp(520px,calc(100dvh-104px),780px)]');
+    expect(heroConsole.className).toContain('lg:min-h-[clamp(480px,calc(100dvh-96px),660px)]');
     expect(heroConsole.className).not.toContain('lg:h-[clamp(560px');
+
+    const erpTreeSvg = heroConsole.querySelector('svg[viewBox="0 0 540 32"]') as SVGSVGElement;
+    expect(erpTreeSvg).not.toBeNull();
+    expect(erpTreeSvg.getAttribute('class')).toContain('overflow-hidden');
+    expect(erpTreeSvg.getAttribute('class')).not.toContain('overflow-visible');
+    expect(erpTreeSvg.querySelector('circle[cx="270"][cy="6"]')).not.toBeNull();
 
     // 3. DemoModal locks root scroll while open, restores scroll + focus on Escape, and forces light select contrast
     const header = screen.getByRole('banner');
@@ -201,11 +207,12 @@ describe('cross-device viewport fitting & responsive container guards', () => {
     await user.keyboard('{Escape}');
     expect(document.documentElement.style.overflow).toBe('');
 
-    // 5. Product 5-column cards break long titles cleanly at 1024px desktop width
+    // 5. Product 5-column cards break long titles cleanly at 1024px desktop width & Bento uses non-overlapping flex header
     await user.click(within(header).getByRole('button', { name: /Products/i }));
     await user.click(within(header).getByRole('menuitem', { name: /Elymento Insights/i }));
     const fifthWinningHeading = await screen.findByRole('heading', { name: /Stronger Accountability/i });
     expect(fifthWinningHeading.className).toContain('break-words');
+    expect(container.innerHTML).not.toContain('absolute right-7 top-8');
 
     // 6. AuthPage places form pane first on mobile/tablet while keeping desktop 2-column layout
     await user.click(within(header).getAllByRole('button', { name: /Sign up/i })[0]);

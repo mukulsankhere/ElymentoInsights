@@ -22,6 +22,7 @@ import { DemoModal } from './components/DemoModal';
 import { AuthPage, AuthMode, SignedInUser } from './components/AuthPage';
 import { DashboardTabId } from './data/elymentoData';
 import { ProductPageId } from './data/productPagesData';
+import { apiUrl } from './lib/api';
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageView>('home');
@@ -90,7 +91,7 @@ export default function App() {
     setActivePage('auth');
 
     if (tokenToRevoke) {
-      fetch('/api/auth/signout', {
+      fetch(apiUrl('/api/auth/signout'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${tokenToRevoke}` },
       }).catch(() => {});

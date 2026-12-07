@@ -219,7 +219,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="home"
-      className="scroll-mt-[72px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-5 pb-8 lg:py-3.5 lg:min-h-[calc(100dvh-72px)] dvh-hero-section lg:flex lg:items-center"
+      className="scroll-mt-[64px] relative overflow-hidden bg-gradient-to-br from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] hero-grid-bg pt-4 pb-6 lg:py-2 xl:py-3 lg:min-h-[calc(100dvh-64px)] dvh-hero-section lg:flex lg:items-center"
     >
       {/* Architectural Circuit Traces */}
       <svg
@@ -249,15 +249,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </svg>
 
       <div className="relative w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 xl:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center">
           {/* LEFT COLUMN */}
-          <div className="lg:col-span-6 min-w-0 space-y-4 sm:space-y-5 xl:space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-3.5 sm:space-y-4 xl:space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h1 className="font-display font-semibold text-[clamp(1.75rem,3.6vw,4rem)] leading-[1.07] tracking-[-0.025em] text-[#091B46] text-balance">
+              <h1 className="font-display font-semibold text-[clamp(1.75rem,3.4vw,3.6rem)] leading-[1.07] tracking-[-0.025em] text-[#091B46] text-balance">
                 The Intelligence Layer for Your Distribution Business
               </h1>
             </motion.div>
@@ -295,7 +295,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="pt-4 space-y-3"
+              className="pt-2 sm:pt-3 space-y-2.5"
             >
               <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 {(
@@ -370,13 +370,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-3 sm:p-4 2xl:p-5 text-[#091B46] lg:min-h-[clamp(520px,calc(100dvh-104px),780px)] dvh-hero-console lg:flex lg:flex-col lg:justify-between"
+              className="relative w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#DCE7FA] shadow-[0_24px_64px_-20px_rgba(9,27,70,0.16)] p-2.5 sm:p-3.5 xl:p-4 text-[#091B46] lg:min-h-[clamp(480px,calc(100dvh-96px),660px)] dvh-hero-console lg:flex lg:flex-col lg:justify-between"
             >
-              <div className="space-y-1.5 mb-2 lg:mb-2.5 shrink-0">
+              <div className="space-y-1.5 mb-2 shrink-0">
                 <div
                   role="tablist"
                   aria-label="Elymento workspace modules"
-                  className="flex items-center justify-center flex-wrap gap-1 pt-0.5"
+                  className="flex items-center justify-center flex-wrap gap-0.5 sm:gap-1 pt-0.5"
                 >
                   {DASHBOARD_TABS.map((tab, idx) => {
                     const isActive = activeTab === tab.id;
@@ -389,7 +389,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         tabIndex={isActive ? 0 : -1}
                         onKeyDown={(e) => handleTabKeyDown(e, idx)}
                         onClick={() => onChangeTab(tab.id)}
-                        className={`relative min-h-[36px] px-2.5 sm:px-3 xl:px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
+                        className={`relative min-h-[34px] px-2.5 sm:px-3 py-1 rounded-full text-[11px] xl:text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
                           isActive
                             ? 'text-white font-semibold'
                             : 'text-[#091B46]/80 hover:text-[#091B46] hover:bg-[#F2F6FE]'
@@ -408,7 +408,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   })}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1.5 border-t border-[#EBF1FD]">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 border-t border-[#EBF1FD]">
                   <div className="flex items-center gap-1 bg-[#F2F6FE] p-0.5 rounded-lg border border-[#DCE7FA]">
                     {(['7d', '30d', 'qtd'] as TimeframeKey[]).map((tf) => (
                       <button
@@ -454,7 +454,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 2xl:gap-3 lg:h-full lg:grid-rows-[minmax(0,1.22fr)_minmax(0,1fr)]"
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 xl:gap-2.5 lg:h-full lg:grid-rows-[minmax(0,1.15fr)_minmax(0,1fr)]"
                     >
                       {/* India Map Card */}
                       <div className="sm:col-span-7 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between overflow-hidden">
@@ -474,7 +474,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
 
                         <div className="relative flex-1 min-h-0 flex flex-col min-[420px]:flex-row items-center justify-between gap-2.5">
-                          <div className="w-[124px] h-[134px] min-[420px]:w-[44%] min-[420px]:max-w-[176px] min-[420px]:h-full min-[420px]:max-h-[196px] flex items-center justify-center shrink-0">
+                          <div className="w-[120px] h-[126px] min-[420px]:w-[42%] min-[420px]:max-w-[162px] min-[420px]:h-full min-[420px]:max-h-[156px] xl:max-h-[176px] flex items-center justify-center shrink-0">
                             <svg
                               viewBox="0 0 252 276"
                               preserveAspectRatio="xMidYMid meet"
@@ -619,7 +619,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </div>
                           </div>
 
-                          <div className="flex items-end gap-2 xl:gap-2.5 h-[88px] lg:h-[clamp(84px,13dvh,152px)] pr-0.5 shrink-0">
+                          <div className="flex items-end gap-2 xl:gap-2.5 h-[76px] lg:h-[clamp(72px,10.5dvh,120px)] pr-0.5 shrink-0">
                             <div className="h-full flex flex-col justify-end items-center gap-1">
                               <motion.div
                                 initial={{ height: 0 }}
@@ -648,7 +648,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           Where am I Losing Money?
                         </h2>
                         <div className="flex-1 flex flex-col min-[380px]:flex-row items-center gap-2 xl:gap-2.5 2xl:gap-3.5">
-                          <div className="relative w-[76px] h-[76px] lg:w-[68px] lg:h-[68px] xl:w-[88px] xl:h-[88px] 2xl:w-[112px] 2xl:h-[112px] shrink-0">
+                          <div className="relative w-[70px] h-[70px] lg:w-[66px] lg:h-[66px] xl:w-[82px] xl:h-[82px] 2xl:w-[96px] 2xl:h-[96px] shrink-0">
                             <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
                               {segments.map((seg, idx) => (
                                 <motion.circle
@@ -1107,7 +1107,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </button>
                       </form>
 
-                      <div className="lg:flex-1 lg:min-h-0 lg:max-h-none max-h-[240px] overflow-y-auto overscroll-contain space-y-2 2xl:space-y-2.5 pr-0.5">
+                      <div className="lg:flex-1 lg:min-h-0 max-h-[210px] lg:max-h-[240px] overflow-y-auto overscroll-contain space-y-2 2xl:space-y-2.5 pr-0.5">
                         {tasks.map((task) => (
                           <button
                             key={task.id}
@@ -1150,12 +1150,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {/* Bottom Interactive ERP Connector Tree */}
-              <div className="relative pt-1">
-                <div className="relative hidden sm:flex h-5 w-full items-start justify-center">
+              <div className="relative pt-1 shrink-0">
+                <div className="relative hidden sm:flex h-7 w-full max-w-[540px] mx-auto items-center justify-center mb-1">
                   <svg
-                    viewBox="0 0 460 44"
+                    viewBox="0 0 540 32"
+                    preserveAspectRatio="none"
                     fill="none"
-                    className="w-full max-w-[460px] h-5 overflow-visible"
+                    className="w-full h-7 overflow-hidden"
                     aria-hidden="true"
                   >
                     {CONNECTOR_BRANCHES.map((branch, idx) => (
@@ -1186,8 +1187,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ))}
                     {!prefersReducedMotion && (
                       <motion.circle
-                        cx="230"
-                        cy="4"
+                        cx="270"
+                        cy="6"
                         r="7"
                         fill="#091B46"
                         fillOpacity="0.22"
@@ -1195,7 +1196,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                       />
                     )}
-                    <circle cx="230" cy="4" r="4" fill="#091B46" />
+                    <circle cx="270" cy="6" r="4" fill="#091B46" />
                   </svg>
                 </div>
 

@@ -21,6 +21,7 @@ import {
   isSafePreviewUrl,
   validateAuthForm,
 } from '../lib/validation';
+import { apiUrl } from '../lib/api';
 
 export type AuthMode = 'signin' | 'signup';
 
@@ -128,7 +129,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     }
 
     let cancelled = false;
-    fetch('/api/demo', {
+    fetch(apiUrl('/api/demo'), {
       method: 'GET',
       headers: { Authorization: `Bearer ${authToken}` },
     })
@@ -165,7 +166,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   };
 
   const requestOtpFromServer = async (): Promise<boolean> => {
-    const res = await fetch('/api/auth/send-otp', {
+    const res = await fetch(apiUrl('/api/auth/send-otp'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -188,14 +189,21 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       if (typeof data.retryAfterSeconds === 'number') {
         setResendCooldown(data.retryAfterSeconds);
       }
-      if (res.status === 404) {
+      const hasApiError = typeof data.error === 'string' && data.error.trim().length > 0;
+      if (res.status === 404 && mode === 'signin' && hasApiError) {
         setSuggestedMode('signup');
-      } else if (res.status === 409) {
+      } else if (res.status === 409 && mode === 'signup' && hasApiError) {
         setSuggestedMode('signin');
       } else {
         setSuggestedMode(null);
       }
-      setFormError(data.error || 'Could not send verification email. Please try again.');
+      setFormError(
+        hasApiError
+          ? data.error!
+          : res.status === 404 || res.status >= 500
+            ? 'Verification service is temporarily unavailable. Please refresh the page and try again.'
+            : 'Could not send verification email. Please try again.'
+      );
       return false;
     }
 
@@ -247,7 +255,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     setFormError('');
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/auth/verify-otp', {
+      const res = await fetch(apiUrl('/api/auth/verify-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), otp: cleaned }),
@@ -259,7 +267,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       };
 
       if (!res.ok || !data.user || !data.token) {
-        setFormError(data.error || 'Verification failed. Please check the code.');
+        const hasApiError = typeof data.error === 'string' && data.error.trim().length > 0;
+        setFormError(
+          hasApiError
+            ? data.error!
+            : res.status === 404 || res.status >= 500
+              ? 'Verification service is temporarily unavailable. Please refresh the page and try again.'
+              : 'Verification failed. Please check the code.'
+        );
         return;
       }
 
@@ -295,7 +310,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     <div className="min-h-dvh dvh-screen grid grid-cols-1 lg:grid-cols-2 bg-white overflow-x-clip">
       {/* Left Split Pane */}
       <div
-        className="order-2 lg:order-1 relative min-w-0 overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-7 sm:py-10 safe-pt text-white"
+        className="order-2 lg:order-1 relative min-w-0 overflow-hidden flex flex-col justify-between px-5 sm:px-10 lg:px-10 xl:px-12 py-6 sm:py-8 lg:py-7 safe-pt text-white"
         style={{
           background:
             'radial-gradient(circle at 82% 28%, rgba(40, 101, 176, 0.45) 0%, rgba(18, 52, 106, 0.85) 38%, #091B46 88%)',
@@ -311,13 +326,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </button>
         </div>
 
-        <div className="relative z-10 my-6 sm:my-10 lg:my-auto max-w-[440px]">
+        <div className="relative z-10 my-5 sm:my-8 lg:my-auto max-w-[440px]">
           <h1 className="font-display text-[clamp(1.875rem,3.6vw,2.75rem)] leading-[1.08] tracking-[-0.02em] font-semibold">
             <span className="block text-white">Track. Decide.</span>
             <span className="block text-[#8FB3EA]">Make It Happen.</span>
           </h1>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-5 lg:mt-6 space-y-3.5">
             {AUTH_VALUE_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
@@ -340,31 +355,31 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <div className="relative max-w-full flex items-center justify-center">
             <div
               aria-hidden="true"
-              className="w-[180px] max-w-full h-[180px] rounded-full border border-dashed border-[#8FB3EA]/35 flex items-center justify-center"
+              className="w-[152px] h-[152px] xl:w-[180px] xl:h-[180px] max-w-full rounded-full border border-dashed border-[#8FB3EA]/35 flex items-center justify-center"
             />
-            <div className="absolute w-[112px] h-[164px] rounded-[22px] bg-gradient-to-b from-[#12346A] to-[#091B46] p-2 shadow-[0_24px_50px_-10px_rgba(0,0,0,0.65)] border border-[#2865B0]/65">
+            <div className="absolute w-[100px] h-[144px] xl:w-[112px] xl:h-[164px] rounded-[22px] bg-gradient-to-b from-[#12346A] to-[#091B46] p-2 shadow-[0_24px_50px_-10px_rgba(0,0,0,0.65)] border border-[#2865B0]/65">
               <div className="w-full h-full rounded-[15px] bg-white p-2.5 flex flex-col justify-between text-[#091B46]">
                 <div className="flex items-center justify-between">
                   <span className="w-6 h-1.5 rounded-full bg-[#091B46]/20" />
                   <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
                 </div>
-                <div className="grid grid-cols-4 items-end gap-1.5 h-14 px-1">
-                  <div className="h-6 rounded-sm bg-[#DCE7FA]" />
-                  <div className="h-9 rounded-sm bg-[#6896D8]" />
-                  <div className="h-7 rounded-sm bg-[#2865B0]" />
-                  <div className="h-12 rounded-sm bg-[#091B46]" />
+                <div className="grid grid-cols-4 items-end gap-1.5 h-12 xl:h-14 px-1">
+                  <div className="h-5 xl:h-6 rounded-sm bg-[#DCE7FA]" />
+                  <div className="h-8 xl:h-9 rounded-sm bg-[#6896D8]" />
+                  <div className="h-6 xl:h-7 rounded-sm bg-[#2865B0]" />
+                  <div className="h-10 xl:h-12 rounded-sm bg-[#091B46]" />
                 </div>
                 <div className="text-center">
-                  <div className="text-[9.5px] font-bold tracking-wider text-[#091B46] uppercase">
+                  <div className="text-[9px] xl:text-[9.5px] font-bold tracking-wider text-[#091B46] uppercase">
                     ELYMENTO LIVE
                   </div>
-                  <div className="text-[7.5px] text-slate-500 mt-0.5">Real-time ERP sync</div>
+                  <div className="text-[7px] xl:text-[7.5px] text-slate-500 mt-0.5">Real-time ERP sync</div>
                 </div>
               </div>
             </div>
             <div
               aria-hidden="true"
-              className="absolute -right-4 sm:-right-8 bottom-4 w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2865B0] to-[#12346A] border border-[#AEC7F3]/40 shadow-xl flex items-center justify-center text-white"
+              className="absolute -right-4 sm:-right-7 bottom-3 w-11 h-11 xl:w-12 xl:h-12 rounded-2xl bg-gradient-to-br from-[#2865B0] to-[#12346A] border border-[#AEC7F3]/40 shadow-xl flex items-center justify-center text-white"
             >
               <ShieldCheck aria-hidden="true" className="w-5 h-5 shrink-0" />
             </div>
@@ -374,7 +389,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
       {/* Right Split Pane */}
       <div
-        className="order-1 lg:order-2 relative min-w-0 flex flex-col justify-between px-5 sm:px-10 lg:px-12 py-6 sm:py-10 safe-pt lg:safe-pb"
+        className="order-1 lg:order-2 relative min-w-0 flex flex-col justify-between px-5 sm:px-10 lg:px-10 xl:px-12 py-5 sm:py-8 lg:py-7 safe-pt lg:safe-pb"
         style={{
           background: 'radial-gradient(circle at 90% 10%, rgba(220, 231, 250, 0.9) 0%, #FFFFFF 48%)',
         }}
@@ -416,7 +431,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </div>
         </div>
 
-        <div className="w-full max-w-[400px] mx-auto my-6 sm:my-12 min-w-0">
+        <div className="w-full max-w-[400px] mx-auto my-5 sm:my-8 lg:my-auto min-w-0">
           <AnimatePresence mode="wait">
             {signedInUser ? (
               <motion.div

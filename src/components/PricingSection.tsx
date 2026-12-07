@@ -106,7 +106,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         </motion.div>
 
         {/* 3 Pricing Cards */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-5 items-stretch">
+        <div className="mt-9 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-5 items-stretch">
           {PRICING_TIERS.map((tier, idx) => {
             const isSelected = selectedTierId === tier.id;
             const isPopular = Boolean(tier.popular);

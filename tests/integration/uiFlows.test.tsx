@@ -2,63 +2,152 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../src/App';
-import { createAuthService } from '../../server/authService';
-import { createLeadsService } from '../../server/leadsService';
 
 function setupApiFetchMock(fixedOtp = '739104') {
-  const authService = createAuthService({
-    generateOtp: () => fixedOtp,
-    mailer: async () => ({
-      delivery: 'test-inbox',
-      previewUrl: 'https://ethereal.email/message/mock-otp-preview',
-    }),
-  });
-  const leadsService = createLeadsService();
+  const users = new Map<string, { fullName: string; companyName: string; email: string }>();
+  const challenges = new Map<
+    string,
+    { otp: string; mode: 'signin' | 'signup'; fullName: string; companyName: string }
+  >();
+  const sessions = new Map<
+    string,
+    { fullName: string; companyName: string; email: string; signedInAt: string }
+  >();
+  const demos: Array<{
+    id: string;
+    company: string;
+    erp: string;
+    teamSize: string;
+    focus?: string;
+    status: string;
+    createdAt: string;
+    email: string;
+  }> = [];
 
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input.toString();
-    const body = init?.body ? JSON.parse(String(init.body)) : {};
+    const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, string>) : {};
+    const headers = new Headers(init?.headers);
+    const authHeader = headers.get('Authorization') || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
 
     if (url.endsWith('/api/auth/send-otp')) {
-      const res = await authService.requestOtp(body);
-      return new Response(JSON.stringify(res.body), { status: res.status });
+      const email = (body.email || '').trim().toLowerCase();
+      const mode = body.mode === 'signup' ? 'signup' : 'signin';
+      const existing = users.get(email);
+      if (mode === 'signin' && !existing) {
+        return new Response(
+          JSON.stringify({ error: 'No account found for this email. Please sign up first to create your account.' }),
+          { status: 404 }
+        );
+      }
+      if (mode === 'signup' && existing) {
+        return new Response(
+          JSON.stringify({ error: 'An account with this email already exists. Please sign in instead.' }),
+          { status: 409 }
+        );
+      }
+      challenges.set(email, {
+        otp: fixedOtp,
+        mode,
+        fullName: mode === 'signup' ? body.fullName : existing!.fullName,
+        companyName: mode === 'signup' ? body.companyName : existing!.companyName,
+      });
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          delivery: 'test-inbox',
+          previewUrl: 'https://ethereal.email/message/mock-otp-preview',
+          expiresInSeconds: 300,
+          cooldownSeconds: 30,
+        }),
+        { status: 200 }
+      );
     }
+
     if (url.endsWith('/api/auth/verify-otp')) {
-      const res = authService.verifyOtp(body);
-      return new Response(JSON.stringify(res.body), { status: res.status });
+      const email = (body.email || '').trim().toLowerCase();
+      const ch = challenges.get(email);
+      if (!ch || ch.otp !== body.otp) {
+        return new Response(JSON.stringify({ error: 'Incorrect verification code.' }), { status: 401 });
+      }
+      challenges.delete(email);
+      const userProfile = {
+        fullName: ch.fullName,
+        companyName: ch.companyName,
+        email,
+      };
+      users.set(email, userProfile);
+      const sessionToken = `mock-session-${email}`;
+      const signedUser = { ...userProfile, signedInAt: '7 Dec 2026' };
+      sessions.set(sessionToken, signedUser);
+      return new Response(JSON.stringify({ ok: true, token: sessionToken, user: signedUser }), {
+        status: 200,
+      });
     }
+
     if (url.endsWith('/api/auth/me')) {
-      const headers = new Headers(init?.headers);
-      const res = authService.getSession(headers.get('Authorization') ?? undefined);
-      return new Response(JSON.stringify(res.body), { status: res.status });
+      const sessionUser = sessions.get(token);
+      if (!sessionUser) {
+        return new Response(JSON.stringify({ error: 'Unauthorized session.' }), { status: 401 });
+      }
+      return new Response(JSON.stringify({ ok: true, user: sessionUser }), { status: 200 });
     }
+
     if (url.endsWith('/api/auth/signout')) {
-      const headers = new Headers(init?.headers);
-      const res = authService.signOut(headers.get('Authorization') ?? undefined);
-      return new Response(JSON.stringify(res.body), { status: res.status });
+      sessions.delete(token);
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
+
     if (url.endsWith('/api/contact')) {
-      const res = leadsService.submitContact(body);
-      return new Response(JSON.stringify(res.body), { status: res.status });
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          referenceId: 'CNT-10293847',
+          receivedAt: new Date().toISOString(),
+        }),
+        { status: 200 }
+      );
     }
+
     if (url.endsWith('/api/demo')) {
       if ((init?.method || 'GET').toUpperCase() === 'GET') {
-        const headers = new Headers(init?.headers);
-        const session = authService.getSession(headers.get('Authorization') ?? undefined);
-        if (session.status !== 200) {
-          return new Response(JSON.stringify(session.body), { status: session.status });
+        const sessionUser = sessions.get(token);
+        if (!sessionUser) {
+          return new Response(JSON.stringify({ error: 'Unauthorized session.' }), { status: 401 });
         }
         return new Response(
           JSON.stringify({
             ok: true,
-            demoRequests: leadsService.listDemoRequests(session.body.user.email),
+            demoRequests: demos.filter((d) => d.email === sessionUser.email),
           }),
           { status: 200 }
         );
       }
-      const res = leadsService.submitDemo(body);
-      return new Response(JSON.stringify(res.body), { status: res.status });
+      const createdAt = new Date().toISOString();
+      const id = `DEM-${String(demos.length + 1).padStart(8, '0')}`;
+      const demoRequest = {
+        id,
+        company: body.company,
+        erp: body.erp || 'Tally',
+        teamSize: body.teamSize || '15–50 Distributors',
+        focus: body.focus,
+        status: 'confirmed',
+        createdAt,
+        email: (body.email || '').toLowerCase(),
+      };
+      demos.unshift(demoRequest);
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          referenceId: id,
+          receivedAt: createdAt,
+          demoRequest,
+        }),
+        { status: 200 }
+      );
     }
+
     return new Response(JSON.stringify({ error: 'Not found' }), { status: 404 });
   });
 
@@ -346,5 +435,40 @@ describe('full-site user flow integration tests', () => {
       ).not.toBeInTheDocument();
     });
     expect(screen.getByText(/Filtered: \(Tally\)/i)).toBeInTheDocument();
+  });
+
+  it('handles non-JSON 404 API responses cleanly on DemoModal and AuthPage Sign up without misleading suggestions', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('<html>404 Not Found</html>', { status: 404, headers: { 'Content-Type': 'text/html' } }))
+    );
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    // DemoModal non-JSON 404
+    await user.click(within(screen.getByRole('banner')).getAllByRole('button', { name: /Book a Demo/i })[0]);
+    const dialog = await screen.findByRole('dialog');
+    await user.type(within(dialog).getByLabelText(/Full Name/i), 'Mukul Sankhere');
+    await user.type(within(dialog).getByLabelText(/Company Name/i), 'Meridian Distributors');
+    await user.type(within(dialog).getByLabelText(/Work Email/i), 'mukul@meridian.in');
+    await user.type(within(dialog).getByLabelText(/Phone Number/i), '8574574734');
+    await user.click(within(dialog).getByRole('button', { name: /Confirm Demo Request/i }));
+    expect(
+      await within(dialog).findByText(/Demo booking service is temporarily unavailable/i)
+    ).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+
+    // AuthPage Sign up non-JSON 404 must not show "Create an account with this email"
+    await user.click(within(screen.getByRole('banner')).getAllByRole('button', { name: /Sign up/i })[0]);
+    await user.type(await screen.findByLabelText(/Full name/i), 'Mukul Sankhere');
+    await user.type(screen.getByLabelText(/Company name/i), 'Meridian Distributors');
+    await user.type(screen.getByLabelText(/^Email$/i), 'mukul@meridian.in');
+    await user.click(screen.getByRole('button', { name: /Create account/i }));
+
+    expect(
+      await screen.findByText(/Verification service is temporarily unavailable/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Create an account with this email/i })).not.toBeInTheDocument();
   });
 });

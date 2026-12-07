@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { validateDemoForm } from '../lib/validation';
+import { apiUrl } from '../lib/api';
 
 interface DemoModalProps {
   isOpen: boolean;
@@ -87,7 +88,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
       if (authToken) {
         headers.Authorization = `Bearer ${authToken}`;
       }
-      const res = await fetch('/api/demo', {
+      const res = await fetch(apiUrl('/api/demo'), {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -106,7 +107,14 @@ export const DemoModal: React.FC<DemoModalProps> = ({
         referenceId?: string;
       };
       if (!res.ok || !data.ok || !data.referenceId) {
-        setError(data.error || 'Could not submit demo request. Please try again.');
+        const hasApiError = typeof data.error === 'string' && data.error.trim().length > 0;
+        setError(
+          hasApiError
+            ? data.error!
+            : res.status === 404 || res.status >= 500
+              ? 'Demo booking service is temporarily unavailable. Please refresh the page and try again.'
+              : 'Could not submit demo request. Please try again.'
+        );
         return;
       }
       setReferenceId(data.referenceId);

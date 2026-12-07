@@ -136,21 +136,21 @@
 
 @media (min-width: 1024px) {
   .dvh-hero-section {
-    min-height: calc(100vh - 72px);
-    min-height: calc(100dvh - 72px);
+    min-height: calc(100vh - 64px);
+    min-height: calc(100dvh - 64px);
   }
 
   .dvh-hero-console {
-    min-height: clamp(520px, calc(100vh - 104px), 780px);
-    min-height: clamp(520px, calc(100dvh - 104px), 780px);
+    min-height: clamp(480px, calc(100vh - 96px), 660px);
+    min-height: clamp(480px, calc(100dvh - 96px), 660px);
   }
 }
 
 /* Compact desktop height adjustment for 720p/768p laptops & 125%-150% OS DPI scaling */
 @media (min-width: 1024px) and (max-height: 760px) {
   .dvh-hero-console {
-    min-height: clamp(470px, calc(100vh - 96px), 660px);
-    min-height: clamp(470px, calc(100dvh - 96px), 660px);
+    min-height: clamp(460px, calc(100vh - 88px), 600px);
+    min-height: clamp(460px, calc(100dvh - 88px), 600px);
   }
 }
 

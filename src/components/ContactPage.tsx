@@ -11,6 +11,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { validateContactForm } from '../lib/validation';
+import { apiUrl } from '../lib/api';
 
 type ContactDetailTab = 'phone' | 'email' | 'location';
 
@@ -42,7 +43,7 @@ export const ContactPage: React.FC = () => {
     setError('');
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -57,7 +58,14 @@ export const ContactPage: React.FC = () => {
         referenceId?: string;
       };
       if (!res.ok) {
-        setError(data.error || 'Could not submit inquiry. Please try again.');
+        const hasApiError = typeof data.error === 'string' && data.error.trim().length > 0;
+        setError(
+          hasApiError
+            ? data.error!
+            : res.status === 404 || res.status >= 500
+              ? 'Contact service is temporarily unavailable. Please refresh the page and try again.'
+              : 'Could not submit inquiry. Please try again.'
+        );
         return;
       }
       setReferenceId(data.referenceId || '');

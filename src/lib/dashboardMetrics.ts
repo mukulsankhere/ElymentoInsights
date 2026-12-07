@@ -57,11 +57,11 @@ export const LEAKAGE_ITEMS = [
 ] as const;
 
 export const CONNECTOR_BRANCHES = [
-  { d: 'M48 40 C48 16, 230 24, 230 8', delay: 0 },
-  { d: 'M138 40 C138 18, 230 24, 230 8', delay: 0.45 },
-  { d: 'M230 40 V8', delay: 0.9 },
-  { d: 'M322 40 C322 18, 230 24, 230 8', delay: 1.35 },
-  { d: 'M412 40 C412 16, 230 24, 230 8', delay: 1.8 },
+  { d: 'M54 28 C54 12, 270 18, 270 6', delay: 0 },
+  { d: 'M162 28 C162 14, 270 18, 270 6', delay: 0.45 },
+  { d: 'M270 28 V6', delay: 0.9 },
+  { d: 'M378 28 C378 14, 270 18, 270 6', delay: 1.35 },
+  { d: 'M486 28 C486 12, 270 18, 270 6', delay: 1.8 },
 ] as const;
 
 export function computeZoneDealerStats(

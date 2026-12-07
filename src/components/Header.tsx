@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-white/90 border-b border-slate-100'
       }`}
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 h-[64px] sm:h-[72px] flex items-center justify-between gap-2.5 sm:gap-5 lg:gap-5 xl:gap-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 h-[64px] flex items-center justify-between gap-2.5 sm:gap-5 lg:gap-5 xl:gap-8">
         <button
           type="button"
           onClick={() => closeMenusAndRun(() => onNavigate('home'))}
@@ -270,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-slate-100 bg-white overflow-y-auto max-h-[calc(100dvh-68px)] sm:max-h-[calc(100dvh-72px)] dvh-drawer-panel safe-pb overscroll-contain"
+            className="lg:hidden border-t border-slate-100 bg-white overflow-y-auto max-h-[calc(100dvh-68px)] sm:max-h-[calc(100dvh-64px)] dvh-drawer-panel safe-pb overscroll-contain"
           >
             <div className="px-4 sm:px-5 py-4 space-y-2">
               <button
