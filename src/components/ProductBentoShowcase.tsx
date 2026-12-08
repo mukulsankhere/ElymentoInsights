@@ -86,7 +86,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
           <div className="@container rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
+                <h3 className="font-display font-semibold text-[21px] sm:text-[24px] leading-tight text-[#091B46]">
                   {spec.bento.visibilityTitle}
                 </h3>
                 <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -157,7 +157,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
         return (
           <div className="rounded-[24px] bg-[#F2F6FE] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
             <div className="min-w-0">
-              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
+              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] leading-tight text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
               <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -201,7 +201,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
         return (
           <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
             <div className="min-w-0">
-              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
+              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] leading-tight text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
               <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -243,7 +243,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
         return (
           <div className="rounded-[24px] bg-[#EBF1FD] border border-[#DCE7FA] p-5 sm:p-8 flex-1 flex flex-col justify-between min-w-0">
             <div className="min-w-0">
-              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] text-[#091B46]">
+              <h3 className="font-display font-semibold text-[21px] sm:text-[24px] leading-tight text-[#091B46]">
                 {spec.bento.visibilityTitle}
               </h3>
               <p className="text-[14px] sm:text-[14.5px] text-[#4E5E7A] mt-1.5">{spec.bento.visibilityCopy}</p>
@@ -697,7 +697,7 @@ export const ProductBentoShowcase: React.FC<ProductBentoShowcaseProps> = ({
                 </div>
                 {DMS_DEPOT_HEALTH.map((item) => (
                   <div key={item.depot} className="flex items-center gap-2 sm:gap-2.5 text-[11px]">
-                    <span className="w-20 sm:w-28 shrink-0 text-[#4E5E7A] truncate">{item.depot}</span>
+                    <span className="w-24 sm:w-28 shrink-0 text-[#4E5E7A] truncate">{item.depot}</span>
                     <div className="flex-1 min-w-0 h-1.5 rounded-full bg-[#EBF1FD] overflow-hidden">
                       <div
                         className={`h-full rounded-full ${

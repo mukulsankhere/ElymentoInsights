@@ -125,7 +125,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => setSelectedTierId(tier.id)}
-                className={`relative rounded-[20px] p-5 pt-6 sm:p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer min-w-0 ${
+                className={`relative w-full max-w-[500px] mx-auto lg:max-w-none rounded-[20px] p-5 pt-7 sm:p-6 sm:pt-7 flex flex-col justify-between transition-all duration-300 cursor-pointer min-w-0 ${
                   isSelected
                     ? 'bg-[#F2F6FE] border-2 border-[#091B46] ring-2 ring-[#091B46]/15 shadow-[0_20px_48px_-18px_rgba(9,27,70,0.26)]'
                     : isPopular
@@ -143,7 +143,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                 <div className="min-w-0">
                   {/* Plan Header + Sync Tag */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-h-[30px] flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display font-semibold text-[20px] leading-snug text-[#091B46]">
                       {tier.name}
                     </h3>
@@ -180,7 +180,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     {tier.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2 text-[12.5px] text-[#24395E] leading-tight"
+                        className="flex items-start gap-2 text-[12.5px] text-[#24395E] leading-[1.45]"
                       >
                         <span
                           className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
@@ -214,7 +214,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   >
                     <span>{tier.ctaLabel}</span>
                     <span
-                      className={`w-5.5 h-5.5 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                         isSelected
                           ? 'bg-white text-[#091B46]'
                           : 'bg-[#091B46] text-white group-hover:bg-white group-hover:text-[#091B46]'

@@ -75,7 +75,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
                 </h3>
                 <a
                   href="mailto:info@elymento.ai"
-                  className="inline-flex items-center min-h-[44px] py-1.5 mt-0.5 text-[14px] text-[#2865B0] hover:underline break-words"
+                  className="inline-flex items-center min-h-[44px] py-1.5 mt-0.5 text-[14px] text-[#2865B0] hover:underline break-all"
                 >
                   info@elymento.ai
                 </a>

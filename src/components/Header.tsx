@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-white/90 border-b border-slate-100'
       }`}
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-14 h-[64px] flex items-center justify-between gap-2.5 sm:gap-5 lg:gap-5 xl:gap-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-14 h-[64px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-4 xl:gap-8">
         <button
           type="button"
           onClick={() => closeMenusAndRun(() => onNavigate('home'))}
@@ -113,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 text-[14.5px] xl:text-[15px] font-medium text-[#12346A]">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-6 text-[14px] xl:text-[15px] font-medium text-[#12346A]">
           <button
             type="button"
             onClick={primaryNavItems[0].onSelect}

@@ -1,9 +1,39 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Plus Jakarta Fallback";
+  src:
+    local("Noto Sans"),
+    local("Liberation Sans"),
+    local("Segoe UI"),
+    local("Ubuntu"),
+    local("DejaVu Sans"),
+    local("Arial");
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  src:
+    local("Noto Sans"),
+    local("Liberation Sans"),
+    local("Segoe UI"),
+    local("Ubuntu"),
+    local("DejaVu Sans"),
+    local("Arial");
+  size-adjust: 98%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Liberation Sans", sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", "Ubuntu", "Cantarell", sans-serif;
   --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "Cantarell", "Liberation Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", "Ubuntu", "Cantarell", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
 
   --color-brand-navy: #091B46;
@@ -15,8 +45,16 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     color-scheme: light;
+    font-size: 16px;
+    font-synthesis: style;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scrollbar-gutter: stable;
@@ -28,6 +66,7 @@
   html,
   body {
     font-family: var(--font-sans);
+    line-height: 1.5;
     color: var(--color-brand-navy);
     background-color: #ffffff;
     overflow-x: clip;
@@ -88,6 +127,7 @@
 
   svg {
     max-width: 100%;
+    vertical-align: middle;
   }
 
   a,
@@ -101,11 +141,14 @@
   [role="switch"],
   [role="checkbox"] {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   select,
   input,
-  textarea {
+  textarea,
+  button {
+    font-family: inherit;
     color-scheme: light;
   }
 

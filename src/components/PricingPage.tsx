@@ -88,9 +88,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
               <thead>
                 <tr className="border-b border-[#DCE7FA] bg-[#F8FAFE]">
                   <th className="py-3.5 px-4 sm:py-4 sm:px-5 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46]">Capability</th>
-                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46] text-center">Starter</th>
-                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#2865B0] text-center">Professional</th>
-                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46] text-center">Enterprise</th>
+                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46] text-center whitespace-nowrap">Starter</th>
+                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#2865B0] text-center whitespace-nowrap">Professional</th>
+                  <th className="py-3.5 px-3 sm:py-4 sm:px-4 text-[12.5px] sm:text-[13px] font-semibold text-[#091B46] text-center whitespace-nowrap">Enterprise</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EBF1FD]">

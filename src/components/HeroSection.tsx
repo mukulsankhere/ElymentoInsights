@@ -249,9 +249,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </svg>
 
       <div className="relative w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 xl:gap-12 items-center">
           {/* LEFT COLUMN */}
-          <div className="lg:col-span-6 min-w-0 space-y-3.5 sm:space-y-4 xl:space-y-5">
+          <div className="lg:col-span-5 xl:col-span-6 min-w-0 space-y-3.5 sm:space-y-4 xl:space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -365,7 +365,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* RIGHT COLUMN: Interactive Console */}
-          <div className="lg:col-span-6 min-w-0">
+          <div className="lg:col-span-7 xl:col-span-6 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -454,10 +454,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 xl:gap-2.5 lg:h-full lg:grid-rows-[minmax(0,1.15fr)_minmax(0,1fr)]"
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 xl:gap-2.5 lg:h-full lg:grid-rows-[minmax(max-content,1.15fr)_minmax(max-content,1fr)]"
                     >
                       {/* India Map Card */}
-                      <div className="sm:col-span-7 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between overflow-hidden">
+                      <div className="sm:col-span-7 min-w-0 min-h-0 bg-[#F2F6FE] rounded-2xl border border-[#E5EEFD] p-2.5 sm:p-3 2xl:p-4 flex flex-col justify-between">
                         <div className="flex items-center justify-between gap-2 mb-1.5 shrink-0">
                           <h2 className="font-sans text-[13px] 2xl:text-[14.5px] font-semibold text-[#091B46] leading-tight">
                             Where can I Grow?
@@ -474,7 +474,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
 
                         <div className="relative flex-1 min-h-0 flex flex-col min-[420px]:flex-row items-center justify-between gap-2.5">
-                          <div className="w-[120px] h-[126px] min-[420px]:w-[42%] min-[420px]:max-w-[162px] min-[420px]:h-full min-[420px]:max-h-[156px] xl:max-h-[176px] flex items-center justify-center shrink-0">
+                          <div className="w-[120px] min-[420px]:w-[40%] max-w-[156px] xl:max-w-[172px] aspect-[252/276] flex items-center justify-center shrink-0">
                             <svg
                               viewBox="0 0 252 276"
                               preserveAspectRatio="xMidYMid meet"
@@ -597,13 +597,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             with Last Year
                           </h2>
                           {erpFilter !== 'all' && (
-                            <div className="text-[10px] font-semibold text-[#2865B0] mt-0.5">
+                            <div className="text-[10px] font-semibold text-[#2865B0] mt-0.5 leading-snug">
                               Filtered:{erpMod.revScale}
                             </div>
                           )}
                         </div>
 
-                        <div className="flex items-end justify-between gap-2 mt-2">
+                        <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-2 mt-2">
                           <div className="pb-0.5 min-w-0">
                             <motion.div
                               key={`${timeframe}-${erpFilter}`}
@@ -619,24 +619,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </div>
                           </div>
 
-                          <div className="flex items-end gap-2 xl:gap-2.5 h-[76px] lg:h-[clamp(72px,10.5dvh,120px)] pr-0.5 shrink-0">
+                          <div className="flex items-end gap-2 xl:gap-2.5 h-[76px] lg:h-[clamp(72px,10.5dvh,116px)] pr-0.5 shrink-0">
                             <div className="h-full flex flex-col justify-end items-center gap-1">
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: `${snap.lyHeight}%` }}
-                                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-5 xl:w-6 2xl:w-7 rounded-t-lg bg-[#6896D8]"
-                              />
-                              <span className="text-[9.5px] font-semibold text-[#5C6B84] shrink-0">LY</span>
+                              <div className="w-full flex-1 min-h-0 flex items-end justify-center">
+                                <motion.div
+                                  initial={{ height: 0 }}
+                                  animate={{ height: `${snap.lyHeight}%` }}
+                                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                                  className="w-5 xl:w-6 2xl:w-7 rounded-t-lg bg-[#6896D8]"
+                                />
+                              </div>
+                              <span className="text-[9.5px] font-semibold text-[#5C6B84] leading-none shrink-0">LY</span>
                             </div>
                             <div className="h-full flex flex-col justify-end items-center gap-1">
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: `${snap.cyHeight}%` }}
-                                transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                                className="w-5 xl:w-6 2xl:w-7 rounded-t-lg bg-[#091B46]"
-                              />
-                              <span className="text-[9.5px] font-semibold text-[#091B46] shrink-0">CY</span>
+                              <div className="w-full flex-1 min-h-0 flex items-end justify-center">
+                                <motion.div
+                                  initial={{ height: 0 }}
+                                  animate={{ height: `${snap.cyHeight}%` }}
+                                  transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                                  className="w-5 xl:w-6 2xl:w-7 rounded-t-lg bg-[#091B46]"
+                                />
+                              </div>
+                              <span className="text-[9.5px] font-semibold text-[#091B46] leading-none shrink-0">CY</span>
                             </div>
                           </div>
                         </div>
@@ -923,12 +927,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               key={visit.rep}
                               className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-2.5 2xl:p-3.5 rounded-xl bg-white border border-[#DCE7FA]"
                             >
-                              <div className="flex items-start gap-2.5 min-w-0">
+                              <div className="flex items-start gap-2.5 min-w-0 flex-1">
                                 <div className="w-7 h-7 rounded-full bg-[#DCE7FA] text-[#091B46] flex items-center justify-center shrink-0 mt-0.5">
                                   <MapPin aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                                 </div>
-                                <div className="min-w-0">
-                                  <div className="text-[12px] 2xl:text-[13px] font-semibold text-[#091B46]">
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-[12px] 2xl:text-[13px] font-semibold text-[#091B46] truncate">
                                     {visit.rep}
                                   </div>
                                   <div className="text-[11px] text-[#5C6B84] truncate">{visit.outlet}</div>
@@ -978,11 +982,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               key={wf.id}
                               className="p-3 2xl:p-4 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                             >
-                              <div className="min-w-0">
-                                <div className="text-[12.5px] 2xl:text-[13.5px] font-semibold text-[#091B46]">
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[12.5px] 2xl:text-[13.5px] font-semibold text-[#091B46] break-words">
                                   {wf.title}
                                 </div>
-                                <div className="text-[11px] 2xl:text-[12px] text-[#5C6B84] mt-0.5">{wf.detail}</div>
+                                <div className="text-[11px] 2xl:text-[12px] text-[#5C6B84] mt-0.5 break-words">{wf.detail}</div>
                               </div>
                               <button
                                 type="button"
@@ -1035,11 +1039,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             key={rule.id}
                             className="p-3 2xl:p-4 rounded-xl bg-white border border-[#DCE7FA] flex flex-wrap min-[380px]:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
                           >
-                            <div className="min-w-0">
-                              <div className="text-[12.5px] 2xl:text-[13.5px] font-semibold text-[#091B46]">
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[12.5px] 2xl:text-[13.5px] font-semibold text-[#091B46] break-words">
                                 {rule.name}
                               </div>
-                              <div className="text-[11px] 2xl:text-[12px] text-[#5C6B84] mt-0.5">
+                              <div className="text-[11px] 2xl:text-[12px] text-[#5C6B84] mt-0.5 break-words">
                                 Trigger channel: {rule.channel}
                               </div>
                             </div>
@@ -1222,7 +1226,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         aria-haspopup={isMore ? 'dialog' : undefined}
                         aria-expanded={isMore ? showAllErps : undefined}
                         aria-label={isMore ? 'View all 21+ supported ERPs (& 15 more)' : undefined}
-                        className={`px-2.5 py-2 min-h-[44px] rounded-full border text-center flex flex-col items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
+                        className={`min-w-0 px-2.5 py-2 min-h-[44px] rounded-full border text-center flex flex-col items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2865B0] ${
                           canToggleErp ? 'cursor-pointer' : 'cursor-default'
                         } ${isMore ? 'col-span-2 sm:col-span-1' : ''} ${
                           isMore
@@ -1232,7 +1236,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                               : 'bg-white text-[#091B46] border-[#DCE7FA] hover:border-[#2865B0]'
                         }`}
                       >
-                        <div className="text-[11px] font-bold leading-tight truncate max-w-full">
+                        <div className={`text-[11px] font-bold leading-tight max-w-full ${isMore ? 'whitespace-nowrap' : 'truncate'}`}>
                           {erp.name}
                         </div>
                         {!isMore && (

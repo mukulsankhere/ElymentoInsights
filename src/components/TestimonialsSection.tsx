@@ -101,7 +101,7 @@ export const TestimonialsSection: React.FC = () => {
                 >
                   {item.initials}
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="text-[13.5px] font-semibold text-[#091B46] truncate">
                     {item.author}
                   </div>

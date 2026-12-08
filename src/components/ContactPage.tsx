@@ -129,7 +129,7 @@ export const ContactPage: React.FC = () => {
         <a
           href={`mailto:${SUPPORT_EMAIL}`}
           onClick={(e) => e.stopPropagation()}
-          className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors"
+          className="inline-block mt-1.5 text-[14.5px] text-[#5C6B84] hover:text-[#2865B0] transition-colors break-all"
         >
           {SUPPORT_EMAIL}
         </a>
@@ -387,8 +387,8 @@ export const ContactPage: React.FC = () => {
                   >
                     <Icon aria-hidden="true" className="w-5 h-5 stroke-[1.8] shrink-0" />
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display font-semibold text-[20px] sm:text-[21px] text-[#091B46]">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display font-semibold text-[20px] sm:text-[21px] leading-snug text-[#091B46]">
                       {card.title}
                     </h3>
                     {card.primary}

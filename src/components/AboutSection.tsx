@@ -136,7 +136,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display font-semibold text-[18.5px] text-[#091B46]">
+                      <h3 className="font-display font-semibold text-[18.5px] leading-snug text-[#091B46]">
                         {pillar.title}
                       </h3>
                       {isSelected && (

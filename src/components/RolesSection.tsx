@@ -102,7 +102,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
                         expandedRoleDetail?.id === role.id ? null : role
                       );
                     }}
-                    className={`group min-h-[44px] inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
+                    className={`group min-h-[44px] max-w-full inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#091B46] hover:bg-[#12346A] text-white shadow-[0_8px_20px_-6px_rgba(9,27,70,0.35)]'
                         : 'border border-[#B9CEF4] text-[#091B46] hover:border-[#091B46]'
@@ -137,7 +137,7 @@ export const RolesSection: React.FC<RolesSectionProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 sm:mt-7 rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6"
+              className="mt-6 sm:mt-7 rounded-2xl bg-[#DCE7FA] border border-[#AEC7F3] p-4 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-5 sm:gap-6"
             >
               <div className="min-w-0">
                 <div className="text-[12px] font-semibold uppercase tracking-wider text-[#2865B0]">

@@ -151,7 +151,7 @@ export const ErpDirectoryModal: React.FC<ErpDirectoryModalProps> = ({
                       type="button"
                       onClick={() => setSelectedCategory(category)}
                       aria-pressed={isActive}
-                      className={`min-h-[44px] px-3.5 py-2 rounded-lg text-[12px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46] ${
+                      className={`min-h-[44px] px-3.5 py-2 rounded-lg text-[12px] font-medium transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#091B46] ${
                         isActive
                           ? 'bg-[#091B46] text-white'
                           : 'bg-white text-[#24395E] border border-[#DCE7FA] hover:border-[#2865B0]'

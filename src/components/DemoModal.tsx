@@ -257,7 +257,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         id="demo-erp"
                         value={erp}
                         onChange={(e) => setErp(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-[14px] rounded-xl border border-[#C2D4F6] bg-white text-[#091B46] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
+                        className="w-full min-h-[44px] pl-3.5 pr-8 py-2.5 text-base sm:text-[14px] rounded-xl border border-[#C2D4F6] bg-white text-[#091B46] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       >
                         <option className="bg-white text-[#091B46]" value="Tally">Tally Prime / ERP 9</option>
                         <option className="bg-white text-[#091B46]" value="Busy">Busy Accounting</option>
@@ -274,7 +274,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         id="demo-scale"
                         value={teamSize}
                         onChange={(e) => setTeamSize(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-[14px] rounded-xl border border-[#C2D4F6] bg-white text-[#091B46] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
+                        className="w-full min-h-[44px] pl-3.5 pr-8 py-2.5 text-base sm:text-[14px] rounded-xl border border-[#C2D4F6] bg-white text-[#091B46] focus:border-[#2865B0] focus:outline-none focus:ring-2 focus:ring-[#2865B0]/15 transition"
                       >
                         <option className="bg-white text-[#091B46]" value="15–50 Distributors">15–50 Distributors</option>
                         <option className="bg-white text-[#091B46]" value="50–250 Distributors">50–250 Distributors</option>

@@ -223,6 +223,15 @@ describe('cross-device viewport fitting & responsive container guards', () => {
     expect(leftPane.className).toContain('lg:order-1');
     expect(rightPane.className).toContain('order-1');
     expect(rightPane.className).toContain('lg:order-2');
+
+    // 7. Cross-OS fallback typography metrics, base line-height, and bounded bar track guards
+    expect(css).toContain('font-family: "Plus Jakarta Fallback";');
+    expect(css).toContain('font-family: "Bricolage Fallback";');
+    expect(css).toContain('line-height: 1.5;');
+    expect(css).toContain('font-synthesis: style;');
+    expect(heroConsole.querySelector('.aspect-\\[252\\/276\\]')).not.toBeNull();
+    const cyLabel = within(heroConsole).getByText('CY');
+    expect(cyLabel.parentElement?.querySelector('.flex-1.min-h-0')).not.toBeNull();
   });
 });
 

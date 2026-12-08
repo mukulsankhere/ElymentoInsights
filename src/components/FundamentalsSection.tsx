@@ -89,10 +89,10 @@ export const FundamentalsSection: React.FC = () => {
   };
 
   const floatWaves = [
-    { x: [6, 16, 6, -4, 6], y: [0, -3, 0, 2, 0], duration: 7.5 },
-    { x: [16, 6, 16, 24, 16], y: [0, 2, 0, -3, 0], duration: 8.2 },
-    { x: [0, 10, 0, -6, 0], y: [0, -2.5, 0, 2.5, 0], duration: 7.8 },
-    { x: [-14, -4, -14, -22, -14], y: [0, 3, 0, -2, 0], duration: 8.5 },
+    { x: [2, 6, 2, -3, 2], y: [0, -3, 0, 2, 0], duration: 7.5 },
+    { x: [5, -2, 5, 8, 5], y: [0, 2, 0, -3, 0], duration: 8.2 },
+    { x: [0, 5, 0, -4, 0], y: [0, -2.5, 0, 2.5, 0], duration: 7.8 },
+    { x: [-5, 2, -5, -8, -5], y: [0, 3, 0, -2, 0], duration: 8.5 },
   ];
 
   return (
@@ -151,7 +151,7 @@ export const FundamentalsSection: React.FC = () => {
               </div>
 
               {/* Inner Lavender-Ice Canvas */}
-              <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-4 sm:p-7 overflow-hidden">
+              <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#EBF1FD] via-[#DCE7FA] to-[#CDDCF8] p-3.5 sm:p-6 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePillar.id}
@@ -159,7 +159,7 @@ export const FundamentalsSection: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.22 }}
-                    className="space-y-3 sm:space-y-4 max-w-[360px] sm:max-w-[390px] mx-auto px-5 sm:px-7"
+                    className="space-y-3 sm:space-y-4 max-w-[420px] mx-auto px-1.5 sm:px-3"
                   >
                     {activePillar.cards.map((card, idx) => {
                       const wave = floatWaves[idx] || floatWaves[0];

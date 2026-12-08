@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
 const BrandLogosSet: React.FC = () => (
-  <div className="flex items-center shrink-0">
+  <div className="flex items-center flex-nowrap whitespace-nowrap shrink-0">
     {/* Brand 1: Velqor Supply */}
     <div className="flex items-center justify-center px-9 border-r border-slate-200/90">
       <div className="flex items-center gap-2">
@@ -23,10 +23,10 @@ const BrandLogosSet: React.FC = () => (
     {/* Brand 2: Krovia */}
     <div className="flex items-center justify-center px-9 border-r border-slate-200/90">
       <div className="flex items-center gap-1.5">
-        <span className="px-2 py-0.5 bg-[#D94626] text-white font-black italic text-[12.5px] tracking-tight rounded-sm">
+        <span className="px-2 py-0.5 bg-[#D94626] text-white font-extrabold italic text-[12.5px] tracking-tight rounded-sm">
           KV
         </span>
-        <span className="text-[15.5px] font-black tracking-tight text-slate-900 border-b-2 border-[#D94626] leading-tight">
+        <span className="text-[15.5px] font-extrabold tracking-tight text-slate-900 border-b-2 border-[#D94626] leading-tight">
           KROVIA
         </span>
       </div>
@@ -55,7 +55,7 @@ const BrandLogosSet: React.FC = () => (
     {/* Brand 5: Trenlo Co. */}
     <div className="flex items-center justify-center px-9 border-r border-slate-200/90">
       <div className="px-3.5 py-1 rounded-lg bg-[#BE123C] text-white shadow-sm border-b-[3px] border-[#15803D]">
-        <span className="block text-[12.5px] font-black italic tracking-wide leading-none">
+        <span className="block text-[12.5px] font-extrabold italic tracking-wide leading-none">
           T.M.
         </span>
         <span className="block text-[8px] font-semibold tracking-wider text-rose-100 leading-tight">

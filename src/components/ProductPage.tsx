@@ -320,7 +320,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             </h2>
           </motion.div>
 
-          <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4">
+          <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 xl:gap-4">
             {spec.winningCards.map((item, idx) => {
               const Icon = WINNING_ICONS[idx] ?? Tv;
               return (
@@ -331,7 +331,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   viewport={{ once: true, amount: 0.01 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
                   whileHover={{ y: -4 }}
-                  className="min-w-0 last:sm:col-span-2 last:lg:col-span-1 rounded-2xl border border-[#2865B0]/35 bg-[#12346A]/65 hover:border-[#AEC7F3]/60 p-5 lg:p-4 xl:p-6 flex flex-col justify-between min-h-0 lg:min-h-[240px] transition-colors"
+                  className="min-w-0 last:sm:col-span-2 last:lg:col-span-1 rounded-2xl border border-[#2865B0]/35 bg-[#12346A]/65 hover:border-[#AEC7F3]/60 p-5 lg:p-5 xl:p-6 flex flex-col justify-between min-h-0 lg:min-h-[240px] transition-colors"
                 >
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center ${
