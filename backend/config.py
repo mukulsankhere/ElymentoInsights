@@ -11,6 +11,7 @@ def _parse_cors_origins(raw: str | None) -> list[str]:
         "http://127.0.0.1:3000",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "frontend-dun-ten-2wfkh0grz0.vercel.app"
     ]
     if not raw or not raw.strip():
         return defaults
